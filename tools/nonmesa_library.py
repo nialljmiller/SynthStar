@@ -27,8 +27,9 @@ import traceback
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-OUT=ROOT/'outputs/nonmesa_library_20261020'
-MANIFEST=ROOT/'data/library/nonmesa_20261020.json'
+DEFAULT=ROOT/'data/library/nonmesa_20261020.json'
+MANIFEST=Path(os.environ.get('NONMESA_MANIFEST',DEFAULT)).resolve()  # --manifest (the workers read it from here)
+OUT=ROOT/'outputs/nonmesa_library_20261020' if MANIFEST==DEFAULT.resolve() else ROOT/'outputs'/MANIFEST.stem
 SOURCE_FAILURES={}
 TEMPLATE_CACHE=None
 
@@ -251,7 +252,7 @@ def run(jobs,pilot=False):
             'transient':deque(interleave([j for j in todo if j['definition']['generator'] not in ('W UMa','detached EB')])),
         }
         ctx=multiprocessing.get_context('spawn')
-        capacity={'binary':1 if pilot else 2,'transient':1}
+        capacity={'binary':1 if pilot else 2,'transient':1 if pilot else WORKERS}
         pools={lane:ProcessPoolExecutor(max_workers=capacity[lane],mp_context=ctx,initializer=initialise_worker) for lane in lanes}
         active={}
         try:
@@ -278,7 +279,13 @@ def run(jobs,pilot=False):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('command',choices=['status','run','pilot','validate-existing'])
+    p.add_argument('--manifest',type=Path,default=MANIFEST,help='the design (default %(default)s)')
+    p.add_argument('--workers',type=int,default=1,help='transient lane workers (default 1)')
     args=p.parse_args()
+    WORKERS=args.workers
+    if args.manifest.resolve()!=MANIFEST:
+        os.environ['NONMESA_MANIFEST']=str(args.manifest.resolve())
+        os.execv(sys.executable,[sys.executable,*sys.argv])  # again, with every process reading the same manifest
     if args.command=='validate-existing':
         import tomllib
         for n in ['test_wuma','test_detached_eb','test_microlensing','test_dwarf_nova','test_sn_ia','test_sn_iip']:

@@ -231,13 +231,14 @@ observed back in. Gaia queries are cached in `data/gaia/<pointing>/`.
 | `W UMa` | periodic | PHOEBE | contact binary from period, q, inclination, Teffs, fillout factor, distance |
 | `detached EB` | periodic | PHOEBE | detached binary from period, inclination, Teffs, radii (masses optional), distance |
 | `Gaia variable` | periodic | MESA RSP / PHOEBE | a real Gaia DR3 variable, modelled as itself |
-| `supernova` | transient | sncosmo | any sncosmo model at a redshift and peak absolute magnitude |
+| `supernova` | transient | sncosmo | any sncosmo model at rest (10 pc), scaled to a peak absolute magnitude, explosion to faded |
 | `microlensing` | transient | point lens | point or uniform-disc source, a MESA template SED |
 | `dwarf nova` | transient | steady disc | accretion disc with a rising and decaying accretion rate, plus the white dwarf |
 | `Gaia field` | set | Gaia DR3 | every Gaia star around a pointing, as constant stars |
 
 Microlensing and dwarf nova are parametric models written in this repo (equations and references in
-`synthstar/transients.py`). MESA RSP models take ~0.5–2 h each and PHOEBE a few minutes.
+`synthstar/transients.py`). Every model is intrinsic: its light at 10 pc, at rest, without dust;
+where it is (distance, a supernova's redshift) and the dust in front of it are the observation's (the image maker's). MESA RSP models take ~0.5–2 h each and PHOEBE a few minutes.
 
 **Adding a generator:** a module in `synthstar/sources/` with a list `GENERATORS` of `Generator(name, timing,
 engine, about, keys, make)`, added to `MODULES` in `all_generators()` (`synthstar/sources/__init__.py`). Its keys

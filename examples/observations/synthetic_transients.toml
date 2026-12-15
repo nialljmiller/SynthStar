@@ -19,12 +19,14 @@ seed = 1
 [[place]]
 star = "microlensing_te02"
 t0 = "start+0.15"
+distance = 5000           # pc (its source star: 10 pc; unchecked guess for about rho 19)
 x = 30
 y = 70
 
 [[place]]
 star = "dwarf_nova_400pc"
 t0 = "start+0.02"
+distance = 400            # pc (its template: 10 pc)
 x = 70
 y = 30
 

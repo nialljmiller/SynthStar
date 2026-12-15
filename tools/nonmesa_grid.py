@@ -3,6 +3,7 @@
 
 These are template coverage samples, NOT occurrence-rate or population priors.
 Generate on Newton, which has the five baseline evolutionary SED tracks.
+`python tools/nonmesa_grid.py intrinsic`: the 2026-12-15 intrinsic transients (intrinsic()), no MESA tracks needed.
 """
 import hashlib
 import json
@@ -26,10 +27,10 @@ def logspan(u, low, high):
     return float(np.exp(np.log(low) + u * np.log(high/low)))
 
 
-def item(family, draw, definition, **info):
+def item(family, draw, definition, prefix="libnm", **info):
     definition = {k: float(v) if isinstance(v, np.floating) else v for k, v in definition.items()}
     key = hashlib.sha256(json.dumps(definition, sort_keys=True).encode()).hexdigest()[:14]
-    definition = dict(name=f"libnm_{family}_{key}", **definition)
+    definition = dict(name=f"{prefix}_{family}_{key}", **definition)
     return dict(family=family, definition=definition, draw=draw, **info)
 
 
@@ -190,6 +191,25 @@ def supernovae():
     return result,excluded
 
 
+PLACEMENT = dict(sncosmo="z", salt_shape="z", microlensing="base", dwarf_nova="d")  # 2026-10-20 keys the observation owns
+
+
+def intrinsic():
+    """The 2026-12-15 intrinsic transients (Niall: synthstar makes intrinsic light only; the image maker places it):
+    the 2026-10-20 design points of the four transient families without their redshift, apparent source brightness or
+    distance (PLACEMENT), named libin_<family>_<key> so they never mix with the libnm_ templates."""
+    jobs = []
+    for j in parametrics() + supernovae()[0]:
+        definition = {k: v for k, v in j["definition"].items() if k not in ("name", PLACEMENT[j["family"]])}
+        info = {k: v for k, v in j.items() if k not in ("family", "definition", "draw")}
+        jobs.append(item(j["family"], j["draw"], definition, prefix="libin", from_design_point=j["definition"]["name"], **info))
+    assert len({j["definition"]["name"] for j in jobs}) == len(jobs)
+    return dict(version=1, created="2026-12-15", jobs=jobs,
+                population_warning="Space-filling template coverage, not astrophysical occurrence probabilities; "
+                                   "intrinsic light at 10 pc and at rest: distance, redshift, dust, cadence and selection "
+                                   "are the observation's.")
+
+
 def generate():
     all_items=binaries()+parametrics()
     sn,excluded=supernovae();all_items+=sn
@@ -204,7 +224,15 @@ def generate():
                 population_warning='Space-filling template coverage, not astrophysical occurrence probabilities; distance/dust/cadence/selection must be applied separately.')
 
 
-if __name__=='__main__':
+if __name__=='__main__' and sys.argv[1:] == ['intrinsic']:
+    from collections import Counter
+    out = ROOT/'data/library/intrinsic_20261215.json'
+    m = intrinsic()
+    if out.exists() and json.loads(out.read_text()) != m:
+        raise SystemExit(f'refusing to change existing manifest {out}')
+    out.write_text(json.dumps(m, indent=1)+'\n')
+    print(out, json.dumps(Counter(j['family'] for j in m['jobs'])), 'TOTAL', len(m['jobs']))
+elif __name__=='__main__':
     from collections import Counter
     m=generate()
     out=ROOT/'data/library/nonmesa_20261020.json';out.parent.mkdir(parents=True,exist_ok=True)

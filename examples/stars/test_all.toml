@@ -113,7 +113,6 @@ source = 1001448801332222848
 name = "test_sn_ia"
 generator = "supernova"
 model = "salt3"
-z = 0.02
 M = -19.3
 params = {x1 = 0.0, c = 0.0}
 
@@ -121,7 +120,6 @@ params = {x1 = 0.0, c = 0.0}
 name = "test_sn_iip"
 generator = "supernova"
 model = "nugent-sn2p"
-z = 0.005
 M = -17.0
 
 [[star]]
@@ -129,14 +127,12 @@ name = "test_microlensing"
 generator = "microlensing"
 tE = 0.2
 u0 = 0.02
-base = 19.06
 bp_rp = 1.0
 rho = 0.01
 
 [[star]]
 name = "test_dwarf_nova"
 generator = "dwarf nova"
-d = 400
 mdot_q = 1e-11
 mdot_peak = 3e-9
 t_rise = 0.5

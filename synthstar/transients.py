@@ -1,13 +1,18 @@
-"""Transients: SEDs against time (days since t0), at the observer, before Milky Way dust.
+"""Transients: intrinsic SEDs against time (days since t0), at 10 pc, at rest, before Milky Way dust.
 
     python -m synthstar.transients --list                                  # the sncosmo models
-    python -m synthstar.transients salt3 out.h5 --z 0.03 --peak-absmag -19.3
+    python -m synthstar.transients salt3 out.h5 --peak-absmag -19.3
 
-supernova     sncosmo templates (built from real supernova spectra), at redshift z, scaled to a peak absolute magnitude
+supernova     sncosmo templates (built from real supernova spectra), rest frame, scaled to a peak absolute magnitude
 microlensing  a point lens magnifying a MESA template star (Paczynski 1986)
 dwarf nova    a steady accretion disc whose accretion rate rises and decays, plus the white dwarf (Shakura & Sunyaev 1973)
 
-t0 and the dust are the observation's (observe.py); here t0 = 0 and there is no dust.
+Every model here is intrinsic (Niall, 2026-12-15): its light as seen from 10 pc (distance_pc = 10), at rest (z = 0),
+with no Milky Way dust; t0 = 0. Placing it (distance, redshift, dust, when) is the observation's: the image maker
+(argus_image.timed) moves it to a distance and, for a supernova (an extragalactic model, z stored), to the redshift of
+that luminosity distance. Before 2026-12-15 supernovae were written at a redshift z, dwarf novae at a distance d and
+microlensing sources at an apparent rho; those templates (stars/libnm_*_ of the 2026-10-20 library) keep their own
+attributes and are read as before.
 """
 import argparse
 from pathlib import Path
@@ -19,6 +24,10 @@ import numpy as np
 from synthstar.seds import Templates
 
 WAVE = np.arange(3000.0, 10500.0 + 1e-6, 5.0)  # A: the SED panel's 300-1000 nm, 5 A steps
+DISTANCE_PC = 10.0  # every model's light is as seen from here (absolute)
+SN_WAVE_MIN = 1000.0  # A: a supernova keeps its rest-frame spectrum from here (or its model's start) to WAVE[-1], so
+#                       moved to redshift z it still covers the Argus bands up to z = 3592 A / its first wavelength - 1
+SN_FADE = (0.01, 1e-4)  # a supernova's tail: fades at least 0.01 mag/day, to 1e-4 of its peak light
 BAND_RANGE = (3600.0, 8300.0)  # A: where the Argus beta and rho responses are non-zero
 
 # cgs
@@ -60,31 +69,63 @@ def catalogue():
             for m in _SOURCES.get_loaders_metadata()]
 
 
-def make_sncosmo(out, name, z, peak_absmag, peak_band="bessellb", magsys="ab", params=None, host_ebv=0.0, version=None):
-    """t0 is the model's phase 0 (B maximum for SALT and Hsiao, the explosion for Nugent)."""
+def whole_life(time, flux, fade=SN_FADE):
+    """A supernova template's light from explosion until it has faded (one rule for every template, Niall 2026-12-15):
+    negative light (template noise at its edges) set to 0; before its first step, a fireball rise from zero,
+    L ~ (t - t_explosion)^2 in the first step's spectrum, t_explosion where that rise meets the first step's light and
+    its rate of change over the first day (0.25 to 20 days before; none if it starts dark; Riess et al. 1999);
+    after its last step, the last step's spectrum fading at the template's rate over its last 10 days (at least fade[0]
+    mag/day) until it is fade[1] of its peak light. (time, flux, t_explosion)."""
+    flux = np.clip(flux, 0.0, None)
+    light = flux.sum(axis=1)
+    peak = light.max()
+    early = time <= time[0] + 1.0
+    rate = np.polyfit(time[early], light[early], 1)[0] if early.sum() > 1 else 0.0
+    rise = float(np.clip(2 * light[0] / rate if rate > 0 else 20.0, 0.25, 20.0)) if light[0] > 0 else 0.0
+    t_exp = time[0] - rise
+    t_rise = np.linspace(t_exp, time[0], 21)[:-1] if rise > 0 else np.empty(0)
+    before = ((t_rise - t_exp) / (time[0] - t_exp))[:, None] ** 2 * flux[0]
+    late = time >= time[-1] - 10.0
+    keep = late & (light > 0)
+    slope = -2.5 * np.polyfit(time[keep], np.log10(light[keep]), 1)[0] if keep.sum() > 1 else 0.0
+    slope = max(slope, fade[0])  # mag/day
+    to_go = -2.5 * np.log10(fade[1] * peak / light[-1]) if light[-1] > fade[1] * peak else 0.0
+    t_fade = time[-1] + np.arange(1, int(np.ceil(to_go / 0.05)) + 1) * 0.05 / slope  # 0.05 mag steps
+    after = 10 ** (-0.4 * slope * (t_fade - time[-1]))[:, None] * flux[-1]
+    return np.r_[t_rise, time, t_fade], np.vstack([before, flux, after]), float(t_exp)
+
+
+def make_sncosmo(out, name, peak_absmag, peak_band="bessellb", magsys="ab", params=None, host_ebv=0.0, version=None):
+    """Rest frame at 10 pc: the model's light scaled to peak_absmag in peak_band, through its host galaxy's dust (CCM89,
+    R_V 3.1, rest frame: the host is part of the supernova as it leaves its galaxy), over its whole life (whole_life).
+    t0 is the model's phase 0 (B maximum for SALT and Hsiao, the explosion for Nugent). Redshift, distance and Milky Way
+    dust are the observation's (argus_image.timed); z = 0 is stored to mark it as extragalactic (movable in redshift)."""
     import sncosmo
 
     found = [r for r in catalogue() if r[0] == name and (version is None or r[1] == version)]
     if not found:
         raise SystemExit(f"no sncosmo model {name!r} {version or ''}")
     name, version, kind, reference = found[-1]  # the latest version, as sncosmo
+    source = sncosmo.get_source(name, version=version)  # (sncosmo.Model copies it)
     if host_ebv > 0:
-        model = sncosmo.Model(sncosmo.get_source(name, version=version), effects=[sncosmo.CCM89Dust()],
-                              effect_names=["host"], effect_frames=["rest"])
+        model = sncosmo.Model(source, effects=[sncosmo.CCM89Dust()], effect_names=["host"], effect_frames=["rest"])
         model.set(hostebv=host_ebv, hostr_v=3.1)
     else:
-        model = sncosmo.Model(sncosmo.get_source(name, version=version))
-    model.set(z=z, t0=0.0, **(params or {}))
-    model.set_source_peakabsmag(peak_absmag, peak_band, magsys)  # sncosmo's default cosmology (WMAP9)
-    lo, hi = max(model.minwave(), WAVE[0]), min(model.maxwave(), WAVE[-1])
+        model = sncosmo.Model(source)
+    model.set(z=0.0, t0=0.0, **(params or {}))
+    model.source.set_peakmag(peak_absmag, peak_band, magsys)  # at 10 pc (z = 0: no distance, no redshift); the model's
+    #                                                            own copy of the source, before the host's dust
+    lo, hi = max(model.minwave(), SN_WAVE_MIN), min(model.maxwave(), WAVE[-1])
     if lo > BAND_RANGE[0] or hi < BAND_RANGE[1]:
-        raise SystemExit(f"{name} at z = {z} covers {model.minwave():.0f}-{model.maxwave():.0f} A; the Argus bands need "
+        raise SystemExit(f"{name} covers {model.minwave():.0f}-{model.maxwave():.0f} A at rest; the Argus bands need "
                          f"{BAND_RANGE[0]:.0f}-{BAND_RANGE[1]:.0f} A")
     wave = np.arange(np.ceil(lo / 5.0) * 5.0, hi + 1e-6, 5.0)
     time = np.arange(model.mintime(), model.maxtime() + 1e-9, 0.25)
-    flux = np.asarray(model.flux(time, wave), float)
-    attrs = dict(kind=kind, model=name, model_version=str(version), reference=reference, z=float(z),
-                 peak_days=float(model.source.peakphase("bessellb")) * (1 + z),
+    negative = float(np.mean(np.asarray(model.flux(time, wave)) < 0))
+    time, flux, t_exp = whole_life(time, np.asarray(model.flux(time, wave), float))
+    attrs = dict(kind=kind, model=name, model_version=str(version), reference=reference, z=0.0, distance_pc=DISTANCE_PC,
+                 peak_days=float(model.source.peakphase("bessellb")), explosion_days=t_exp,
+                 model_days=f"{model.mintime():g} to {model.maxtime():g}", negative_fraction_set_to_0=negative,
                  params=", ".join(f"{k} = {model.get(k):.6g}" for k in model.param_names if k not in ("z", "t0")))
     return write(out, wave, time, flux, attrs)
 
@@ -114,13 +155,14 @@ def magnification(separation, rho=0.0):
     return out
 
 
-def make_microlensing(out, t_e, u0, base_mag, bp_rp, rho=0.0, fs=1.0):
-    """The MESA template star of colour bp_rp at rho = base_mag, magnified: light = (fs A + 1 - fs) x the star.
-    fs: the source's share of the baseline light (the rest an unlensed blend)."""
+def make_microlensing(out, t_e, u0, bp_rp, rho=0.0, fs=1.0):
+    """The MESA template star of colour bp_rp (its own light, at 10 pc), magnified: light = (fs A + 1 - fs) x the star.
+    fs: the source's share of the baseline light (the rest an unlensed blend). How far and how bright: the
+    observation's (it places the whole system, source and blend, at one distance)."""
     templates = Templates()
     i = templates.index(bp_rp)
-    sed = np.interp(WAVE, templates.wave.value, templates.flux[i])
-    sed *= 10 ** (-0.4 * (base_mag - rho_mag(WAVE, sed)))
+    sed = np.interp(WAVE, templates.wave.value, templates.flux[i])  # f_lambda at 10 pc (seds.Templates)
+    base_mag = rho_mag(WAVE, sed)
     # time steps fine near t0, coarse far from it; at least +-10 d, so a week's observation fits wherever t0 is in it
     width = t_e * max(u0, rho, 1e-3)
     s = np.arcsinh(max(10 * t_e, 10.0) / width)
@@ -129,7 +171,8 @@ def make_microlensing(out, t_e, u0, base_mag, bp_rp, rho=0.0, fs=1.0):
     flux = (fs * A + 1 - fs)[:, None] * sed[None, :]
     peak_mag = rho_mag(WAVE, sed * (fs * A.max() + 1 - fs))
     attrs = dict(kind="microlensing", model="microlensing", reference="Paczynski 1986", z=float("nan"), peak_days=0.0,
-                 params=f"t_E {t_e:g} d, u0 {u0:g}, rho {rho:g}, fs {fs:g}; source rho {base_mag:g} (AB, before dust), "
+                 distance_pc=DISTANCE_PC,
+                 params=f"t_E {t_e:g} d, u0 {u0:g}, rho {rho:g}, fs {fs:g}; source rho {base_mag:.2f} at 10 pc (AB), "
                         f"BP-RP {bp_rp:g} (template {templates.colour[i]:.2f}); peak A {A.max():.1f} (rho {peak_mag:.2f})")
     return write(out, WAVE, time, flux, attrs)
 
@@ -158,7 +201,7 @@ def disc_flux(wave, mdot, m_wd, r_in, r_out, incl, d_pc):
     return np.cos(np.radians(incl)) / (d_pc * PC) ** 2 * np.sum(planck(wave[None, :], t[:, None]) * area[:, None], axis=0)
 
 
-def make_dwarf_nova(out, d_pc, mdot_q, mdot_peak, t_rise, plateau, tau_decay, r_out, t_wd, m_wd=0.8, incl=60.0):
+def make_dwarf_nova(out, mdot_q, mdot_peak, t_rise, plateau, tau_decay, r_out, t_wd, m_wd=0.8, incl=60.0):
     """Mdot (Msun/yr): mdot_q, then from t0 an exponential rise to mdot_peak over t_rise days, plateau days at the peak,
     an exponential decay (e-folding tau_decay) back to mdot_q. Light: the disc (white dwarf to r_out Rsun) plus the
     white dwarf as a blackbody. From 3 days before t0 until Mdot is within 1% of mdot_q."""
@@ -171,14 +214,14 @@ def make_dwarf_nova(out, d_pc, mdot_q, mdot_peak, t_rise, plateau, tau_decay, r_
                         np.where(time <= t_rise, mdot_q * (mdot_peak / mdot_q) ** (time / t_rise),
                                  np.where(time <= end_peak, mdot_peak,
                                           np.maximum(mdot_peak * np.exp(-(time - end_peak) / tau_decay), mdot_q))))
-    white_dwarf = np.pi * planck(WAVE, t_wd) * (r_in / (d_pc * PC)) ** 2
-    flux = np.array([disc_flux(WAVE, m * MSUN / YEAR, m_wd, r_in, r_out * RSUN, incl, d_pc) for m in mdot]) + white_dwarf
+    white_dwarf = np.pi * planck(WAVE, t_wd) * (r_in / (DISTANCE_PC * PC)) ** 2
+    flux = np.array([disc_flux(WAVE, m * MSUN / YEAR, m_wd, r_in, r_out * RSUN, incl, DISTANCE_PC) for m in mdot]) + white_dwarf
     rho_q, rho_p = rho_mag(WAVE, flux[0]), rho_mag(WAVE, flux[int(np.argmax(mdot))])
     attrs = dict(kind="dwarf nova", model="dwarf_nova", reference="Shakura & Sunyaev 1973; Nauenberg 1972",
-                 z=float("nan"), peak_days=float(t_rise), distance_pc=float(d_pc),  # observe.py: the dust in front of it
+                 z=float("nan"), peak_days=float(t_rise), distance_pc=float(DISTANCE_PC),
                  params=f"Mdot {mdot_q:g} -> {mdot_peak:g} Msun/yr (rise {t_rise:g} d, plateau {plateau:g} d, decay e-fold "
                         f"{tau_decay:g} d); M_wd {m_wd:g}, T_wd {t_wd:g} K, r_out {r_out:g} Rsun, i {incl:g} deg, "
-                        f"d {d_pc:g} pc; rho {rho_q:.2f} quiescent, {rho_p:.2f} peak")
+                        f"at 10 pc: rho {rho_q:.2f} quiescent, {rho_p:.2f} peak")
     return write(out, WAVE, time, flux, attrs)
 
 
@@ -187,7 +230,6 @@ if __name__ == "__main__":
     p.add_argument("model", nargs="?")
     p.add_argument("out", nargs="?", type=Path)
     p.add_argument("--list", action="store_true")
-    p.add_argument("--z", type=float)
     p.add_argument("--peak-absmag", type=float)
     p.add_argument("--peak-band", default="bessellb")
     p.add_argument("--magsys", default="ab")
@@ -199,4 +241,4 @@ if __name__ == "__main__":
             print(f"{kind:10s} {name:22s} {version:8s} {ref}")
     else:
         params = {k: float(v) for k, v in (s.split("=") for s in a.param)}
-        print(make_sncosmo(a.out, a.model, a.z, a.peak_absmag, a.peak_band, a.magsys, params, a.host_ebv))
+        print(make_sncosmo(a.out, a.model, a.peak_absmag, a.peak_band, a.magsys, params, a.host_ebv))

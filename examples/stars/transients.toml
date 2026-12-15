@@ -6,13 +6,11 @@ name = "microlensing_te02"
 generator = "microlensing"
 tE = 0.2                     # Einstein time (days): a short event
 u0 = 0.02
-base = 19.06229637473923     # the source's apparent rho before dust (= 19.5 through E(B-V) 0.186, as at f294)
 bp_rp = 1.0
 
 [[star]]
-name = "dwarf_nova_400pc"
+name = "dwarf_nova_400pc"           # (2026-10 name; now built at 10 pc, the observation places it)
 generator = "dwarf nova"
-d = 400
 mdot_q = 1e-11
 mdot_peak = 3e-9
 t_rise = 0.5
@@ -22,9 +20,8 @@ r_out = 0.3
 t_wd = 20000
 
 [[star]]
-name = "sn_ia_z002"
+name = "sn_ia_z002"                # (2026-10 name; now built at rest, the observation places it)
 generator = "supernova"
 model = "salt3"
-z = 0.02
 M = -19.3
 params = {x1 = 0.0, c = 0.0}
