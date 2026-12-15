@@ -2,6 +2,51 @@
 
 Reusable stars that observations draw from (`stars/lib_*`, `stars/libnm_*`): the MESA library (evolutionary tracks, Cepheids, HADS, RR Lyrae; built on newton by `tools/newton_queue.sh` from `queue/`) and the non-MESA templates (eclipsing and contact binaries, microlensing, dwarf novae, supernovae; built by `tools/nonmesa_library.py`, run on newton as `tools/argus-nonmesa-library.service`). The number of templates per type is coverage, not the abundance of that type on the sky. `[inject]` (README) draws from them for real/bogus training data.
 
+## Where the library lives, and how to rebuild it (2026-12-15)
+
+- **Master copy: `/Lab_NAS/data/njm/synthstar/`** (on Wren). `stars/` holds the built objects (68 GB, one folder
+  per object: `sed.h5`, `star.toml`, `meta.json`, `summary.md`, and `coverage.json` for the non-MESA ones), `runs/`
+  the 64 MESA evolutionary tracks (`runs/*_sed/seds.h5`) the plan generator and the microlensing source spectra need,
+  `data/` the other inputs, `code/` a git bundle of the code at copy time. `MANIFEST.txt` there says what came from
+  where. Other copies (longleaf, Mac, vega) are working copies; newton's build area no longer exists.
+- **Design lists, in git under `data/library/`** (no longer ignored): `nonmesa_20261020.json` (the non-MESA plan:
+  5,584 design points), `sky_library_20261019.json` (the MESA queue plan), and the two input catalogues
+  `gaia_cepheids_population.ecsv` and `asassn_hads_population.ecsv`. `nonmesa_20261020_built.csv` records which
+  built object belongs to which design point (below). These files are the plan of record: do not regenerate them.
+- **Rebuild or extend.** Clone the repository, point `stars/` and `runs/` at copies of the NAS folders (a scratch copy,
+  never the master itself), and set `config.toml` from `config.toml.example`. Then
+  `python tools/nonmesa_library.py run` builds every design point of `nonmesa_20261020.json` not yet in `stars/`
+  (existing objects are validated, not rebuilt); `python make_stars.py <star file>` builds single objects or other
+  star files; the MESA library's queue files (`queue/`, made by `tools/expand_library_queue.py --enqueue`) were run
+  by `tools/newton_queue.sh` on newton, which is gone; run its `make_stars.py` batches under Slurm instead.
+- **Census.** `python tools/library_census.py data/library/nonmesa_20261020.json --stars <stars folder> --out <csv>`
+  lists every built object with its design point, and every design point with no object.
+
+### Why ~900 built objects are not named in the design list (investigated 2026-12-15)
+
+Each non-MESA object's name is a hash of its exact definition (`item()` in `tools/nonmesa_grid.py`). The plan was
+first generated on newton (2026-10-20) and the objects were built from it there. Newton's copy of the plan is lost;
+the surviving `nonmesa_20261020.json` was generated again on vega on 2026-11-04 (file time; the Mac copy is
+byte-identical). Same seeds, same Sobol draws, same design points, but in 863 of 5,584 points one value differs in its
+last binary digit (relative difference ~1e-16), which changes the hash and so the name. Evidence: every built object's
+name is the hash of its own `star.toml` values (5,479 of 5,479); every built object not named in the plan has a design
+point whose values agree to 2e-15 or better; and only values computed through `exp`, `log`, `arccos` or `sqrt` differ
+(the log-uniform draws, inclinations, periods, supernova redshifts), never those computed with plain arithmetic
+(`plateau`, `t_wd`, `base`, `bp_rp`, `M`, `host_ebv`, `q`, `fillout`). The Mac (numpy 2.5.3) reproduces the vega
+plan exactly. Newton has an AVX-512 processor (Xeon Gold 6130), vega does not (i7-8700); numpy's AVX-512 versions of
+these functions can round differently in the last digit, which is the likely cause (not reproduced on newton itself).
+
+Census of the built library (`nonmesa_20261020_built.csv`, NAS `stars/` of 2026-12-15): 5,479 objects; 4,583 carry
+their design point's name, 863 are last-digit twins of a design point, 33 are a second build of a contact-binary
+design point (built on newton in October under the twin name and again on vega on 2026-11-04 under the plan name:
+these 33 pairs are the same object twice, and the reason there are 535 contact binaries for 512 design points).
+138 design points have no object: 69 evolved detached binaries, 51 supernovae, 10 contact and 8 main-sequence
+binaries (the build logs that would say why were on newton and are lost).
+
+Going forward each design point records the Sobol seed and row it came from (`draw` in the plan), and
+`tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
+A new plan must get a new file name; the existing one stays as it is.
+
 ## General Argus stellar library: Newton expansion, 2026-10-19
 
 Goal: reusable intrinsic MESA models from which to synthesize observed Argus fields.
@@ -219,8 +264,9 @@ journalctl --user -u argus-nonmesa-library -n 30
 ```
 
 Definitions are also exported as normal star TOMLs in
-`examples/stars/nonmesa_20261020/`. `tools/nonmesa_grid.py` reproduces the manifest
-and refuses to replace it with a changed design. The systemd unit source is
+`examples/stars/nonmesa_20261020/`. `tools/nonmesa_grid.py` generated the manifest
+and refuses to replace it with a changed design; it does not reproduce newton's names bit for bit (see "Why ~900
+built objects are not named in the design list"). The systemd unit source is
 `tools/argus-nonmesa-library.service`.
 
 These template counts are **not occurrence rates**. A sky sampler still needs

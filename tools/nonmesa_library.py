@@ -15,6 +15,7 @@ from concurrent.futures import ProcessPoolExecutor,wait,FIRST_COMPLETED
 from contextlib import redirect_stdout,redirect_stderr
 from datetime import datetime
 import fcntl
+import hashlib
 import json
 import multiprocessing
 from pathlib import Path
@@ -284,6 +285,8 @@ if __name__=='__main__':
             d=tomllib.loads((ROOT/'stars'/n/'star.toml').read_text())['star']
             print(n,validate(ROOT/'stars'/n/'sed.h5',d))
     else:
-        jobs=json.loads(MANIFEST.read_text())['jobs']
+        text=MANIFEST.read_bytes();jobs=json.loads(text)['jobs']
+        plan=dict(file=str(MANIFEST.relative_to(ROOT)),sha256=hashlib.sha256(text).hexdigest())
+        for i,j in enumerate(jobs): j['plan']=dict(plan,index=i)  # written into each object's coverage.json
         if args.command=='status': print(json.dumps(snapshot(jobs),indent=1))
         else: run(jobs,pilot=args.command=='pilot')

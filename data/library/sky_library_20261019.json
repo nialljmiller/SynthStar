@@ -1,0 +1,1079 @@
+{
+  "created": "2026-10-19",
+  "existing_evolution_tracks": [
+    "M01.00_MH+0.0_a1.98_sed",
+    "M03.00_MH+0.0_a1.98_sed",
+    "M05.00_MH+0.0_a1.98_sed",
+    "M10.00_MH+0.0_a1.98_sed",
+    "M00.80_MH-2.0_a1.98_sed"
+  ],
+  "new_models": {
+    "MESA evolution track": 62,
+    "Gaia variable": 48
+  },
+  "batches": {
+    "sky_20261019_00_evolution_pilot": [
+      {
+        "name": "lib_evol_M00.80_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.80_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.20_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.20_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M02.00_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M02.00_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M08.00_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M08.00_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.80_MH+0.3_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.80_MH+0.3_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.80_MH-1.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.80_MH-1.5_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_10_cepheids_000": [
+      {
+        "name": "lib_gaia_cep_3324153371114695680",
+        "generator": "Gaia variable",
+        "source": 3324153371114695680
+      },
+      {
+        "name": "lib_gaia_cep_4240272953377646592",
+        "generator": "Gaia variable",
+        "source": 4240272953377646592
+      },
+      {
+        "name": "lib_gaia_cep_200708636406382720",
+        "generator": "Gaia variable",
+        "source": 200708636406382720
+      },
+      {
+        "name": "lib_gaia_cep_6060173364074372352",
+        "generator": "Gaia variable",
+        "source": 6060173364074372352
+      },
+      {
+        "name": "lib_gaia_cep_1820309639468685824",
+        "generator": "Gaia variable",
+        "source": 1820309639468685824
+      },
+      {
+        "name": "lib_gaia_cep_2031776202613700480",
+        "generator": "Gaia variable",
+        "source": 2031776202613700480
+      }
+    ],
+    "sky_20261019_10_cepheids_001": [
+      {
+        "name": "lib_gaia_cep_2200153454733285248",
+        "generator": "Gaia variable",
+        "source": 2200153454733285248
+      },
+      {
+        "name": "lib_gaia_cep_1853025642297186688",
+        "generator": "Gaia variable",
+        "source": 1853025642297186688
+      },
+      {
+        "name": "lib_gaia_cep_3409635486731094400",
+        "generator": "Gaia variable",
+        "source": 3409635486731094400
+      },
+      {
+        "name": "lib_gaia_cep_4175017625462647168",
+        "generator": "Gaia variable",
+        "source": 4175017625462647168
+      },
+      {
+        "name": "lib_gaia_cep_4475421897432191616",
+        "generator": "Gaia variable",
+        "source": 4475421897432191616
+      },
+      {
+        "name": "lib_gaia_cep_541716257882226560",
+        "generator": "Gaia variable",
+        "source": 541716257882226560
+      }
+    ],
+    "sky_20261019_10_cepheids_002": [
+      {
+        "name": "lib_gaia_cep_5523162573544337408",
+        "generator": "Gaia variable",
+        "source": 5523162573544337408
+      },
+      {
+        "name": "lib_gaia_cep_2036471357742521728",
+        "generator": "Gaia variable",
+        "source": 2036471357742521728
+      },
+      {
+        "name": "lib_gaia_cep_6303152720661307648",
+        "generator": "Gaia variable",
+        "source": 6303152720661307648
+      },
+      {
+        "name": "lib_gaia_cep_1964855904803120640",
+        "generator": "Gaia variable",
+        "source": 1964855904803120640
+      },
+      {
+        "name": "lib_gaia_cep_4265371574109405824",
+        "generator": "Gaia variable",
+        "source": 4265371574109405824
+      },
+      {
+        "name": "lib_gaia_cep_403012071468592640",
+        "generator": "Gaia variable",
+        "source": 403012071468592640
+      }
+    ],
+    "sky_20261019_10_cepheids_003": [
+      {
+        "name": "lib_gaia_cep_5620098679741674496",
+        "generator": "Gaia variable",
+        "source": 5620098679741674496
+      },
+      {
+        "name": "lib_gaia_cep_6217308590845895680",
+        "generator": "Gaia variable",
+        "source": 6217308590845895680
+      },
+      {
+        "name": "lib_gaia_cep_3283721030024735360",
+        "generator": "Gaia variable",
+        "source": 3283721030024735360
+      },
+      {
+        "name": "lib_gaia_cep_6037442713485254272",
+        "generator": "Gaia variable",
+        "source": 6037442713485254272
+      },
+      {
+        "name": "lib_gaia_cep_5653136461526964224",
+        "generator": "Gaia variable",
+        "source": 5653136461526964224
+      },
+      {
+        "name": "lib_gaia_cep_3434939338094495360",
+        "generator": "Gaia variable",
+        "source": 3434939338094495360
+      }
+    ],
+    "sky_20261019_10_cepheids_004": [
+      {
+        "name": "lib_gaia_cep_4188140876549643008",
+        "generator": "Gaia variable",
+        "source": 4188140876549643008
+      },
+      {
+        "name": "lib_gaia_cep_4253353396643672448",
+        "generator": "Gaia variable",
+        "source": 4253353396643672448
+      },
+      {
+        "name": "lib_gaia_cep_3637042116582796544",
+        "generator": "Gaia variable",
+        "source": 3637042116582796544
+      },
+      {
+        "name": "lib_gaia_cep_5715241619915091584",
+        "generator": "Gaia variable",
+        "source": 5715241619915091584
+      },
+      {
+        "name": "lib_gaia_cep_3127239222359293184",
+        "generator": "Gaia variable",
+        "source": 3127239222359293184
+      },
+      {
+        "name": "lib_gaia_cep_6143459892364148608",
+        "generator": "Gaia variable",
+        "source": 6143459892364148608
+      }
+    ],
+    "sky_20261019_10_cepheids_005": [
+      {
+        "name": "lib_gaia_cep_5932284528150696704",
+        "generator": "Gaia variable",
+        "source": 5932284528150696704
+      },
+      {
+        "name": "lib_gaia_cep_3425576270732293632",
+        "generator": "Gaia variable",
+        "source": 3425576270732293632
+      },
+      {
+        "name": "lib_gaia_cep_2168683473441151872",
+        "generator": "Gaia variable",
+        "source": 2168683473441151872
+      },
+      {
+        "name": "lib_gaia_cep_5546476927338700416",
+        "generator": "Gaia variable",
+        "source": 5546476927338700416
+      },
+      {
+        "name": "lib_gaia_cep_1857884212378132096",
+        "generator": "Gaia variable",
+        "source": 1857884212378132096
+      },
+      {
+        "name": "lib_gaia_cep_5506374096132016512",
+        "generator": "Gaia variable",
+        "source": 5506374096132016512
+      }
+    ],
+    "sky_20261019_15_hads_000": [
+      {
+        "name": "lib_gaia_hads_6647762200502135936",
+        "generator": "Gaia variable",
+        "source": 6647762200502135936
+      },
+      {
+        "name": "lib_gaia_hads_2073765172933035008",
+        "generator": "Gaia variable",
+        "source": 2073765172933035008
+      },
+      {
+        "name": "lib_gaia_hads_1908957558274608128",
+        "generator": "Gaia variable",
+        "source": 1908957558274608128
+      },
+      {
+        "name": "lib_gaia_hads_2770756112153106432",
+        "generator": "Gaia variable",
+        "source": 2770756112153106432
+      },
+      {
+        "name": "lib_gaia_hads_2948882562135152000",
+        "generator": "Gaia variable",
+        "source": 2948882562135152000
+      },
+      {
+        "name": "lib_gaia_hads_4475773809868887936",
+        "generator": "Gaia variable",
+        "source": 4475773809868887936
+      }
+    ],
+    "sky_20261019_15_hads_001": [
+      {
+        "name": "lib_gaia_hads_1521421933302910848",
+        "generator": "Gaia variable",
+        "source": 1521421933302910848
+      },
+      {
+        "name": "lib_gaia_hads_2578241178135420800",
+        "generator": "Gaia variable",
+        "source": 2578241178135420800
+      },
+      {
+        "name": "lib_gaia_hads_1907924704538612608",
+        "generator": "Gaia variable",
+        "source": 1907924704538612608
+      },
+      {
+        "name": "lib_gaia_hads_182071570715713024",
+        "generator": "Gaia variable",
+        "source": 182071570715713024
+      },
+      {
+        "name": "lib_gaia_hads_1160986392332702720",
+        "generator": "Gaia variable",
+        "source": 1160986392332702720
+      },
+      {
+        "name": "lib_gaia_hads_5924661476501498368",
+        "generator": "Gaia variable",
+        "source": 5924661476501498368
+      }
+    ],
+    "sky_20261019_20_evolution_000": [
+      {
+        "name": "lib_evol_M00.60_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.60_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.70_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.70_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.90_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.90_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.50_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.50_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M02.00_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M02.00_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M02.50_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M02.50_MH+0.0_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_20_evolution_001": [
+      {
+        "name": "lib_evol_M04.00_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M04.00_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M08.00_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M08.00_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M15.00_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M15.00_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M20.00_MH+0.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M20.00_MH+0.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.60_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.60_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.80_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.80_MH-0.5_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_20_evolution_002": [
+      {
+        "name": "lib_evol_M00.90_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.90_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.00_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.00_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.20_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.20_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.50_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.50_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M03.00_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M03.00_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M05.00_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M05.00_MH-0.5_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_20_evolution_003": [
+      {
+        "name": "lib_evol_M10.00_MH-0.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M10.00_MH-0.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.60_MH+0.3_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.60_MH+0.3_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.00_MH+0.3_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.00_MH+0.3_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.20_MH+0.3_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.20_MH+0.3_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.50_MH+0.3_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.50_MH+0.3_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M02.00_MH+0.3_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M02.00_MH+0.3_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_20_evolution_004": [
+      {
+        "name": "lib_evol_M03.00_MH+0.3_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M03.00_MH+0.3_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M05.00_MH+0.3_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M05.00_MH+0.3_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.60_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.60_MH-1.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.70_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.70_MH-1.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.80_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.80_MH-1.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.85_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.85_MH-1.0_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_20_evolution_005": [
+      {
+        "name": "lib_evol_M00.90_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.90_MH-1.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.00_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.00_MH-1.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.50_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.50_MH-1.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M02.00_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M02.00_MH-1.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M03.00_MH-1.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M03.00_MH-1.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.60_MH-1.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.60_MH-1.5_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_20_evolution_006": [
+      {
+        "name": "lib_evol_M00.70_MH-1.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.70_MH-1.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.85_MH-1.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.85_MH-1.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.90_MH-1.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.90_MH-1.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.00_MH-1.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.00_MH-1.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.50_MH-1.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.50_MH-1.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M02.00_MH-1.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M02.00_MH-1.5_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_20_evolution_007": [
+      {
+        "name": "lib_evol_M00.60_MH-2.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.60_MH-2.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.70_MH-2.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.70_MH-2.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.85_MH-2.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.85_MH-2.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.90_MH-2.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.90_MH-2.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.00_MH-2.0_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.00_MH-2.0_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.60_MH-2.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.60_MH-2.5_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_20_evolution_008": [
+      {
+        "name": "lib_evol_M00.70_MH-2.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.70_MH-2.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.80_MH-2.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.80_MH-2.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.85_MH-2.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.85_MH-2.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M00.90_MH-2.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.90_MH-2.5_a1.98_sky_sed"
+      },
+      {
+        "name": "lib_evol_M01.00_MH-2.5_a1.98_sky_sed",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.00_MH-2.5_a1.98_sky_sed"
+      }
+    ],
+    "sky_20261019_30_hb_pilot": [
+      {
+        "name": "lib_evol_M01.00_MH+0.0_a1.98_sky_hb_pilot",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M01.00_MH+0.0_a1.98_sky_hb_pilot"
+      },
+      {
+        "name": "lib_evol_M00.90_MH-1.0_a1.98_sky_hb_pilot",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.90_MH-1.0_a1.98_sky_hb_pilot"
+      },
+      {
+        "name": "lib_evol_M00.80_MH-1.5_a1.98_sky_hb_pilot",
+        "generator": "MESA evolution track",
+        "grid": "sky_library",
+        "track": "M00.80_MH-1.5_a1.98_sky_hb_pilot"
+      }
+    ]
+  },
+  "cepheid_occupancy": [
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 11,
+      "mh_bin": "unknown",
+      "catalogue_count": 284,
+      "representative_source": 3324153371114695680,
+      "period_days": 15.229709339395576,
+      "G": 8.015863
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 8,
+      "mh_bin": "unknown",
+      "catalogue_count": 220,
+      "representative_source": 4240272953377646592,
+      "period_days": 7.177249726398162,
+      "G": 3.6499314
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 10,
+      "mh_bin": "unknown",
+      "catalogue_count": 204,
+      "representative_source": 200708636406382720,
+      "period_days": 11.62400752131378,
+      "G": 7.3478837
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 6,
+      "mh_bin": 0,
+      "catalogue_count": 183,
+      "representative_source": 6060173364074372352,
+      "period_days": 4.689797153353072,
+      "G": 6.3741703
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 9,
+      "mh_bin": "unknown",
+      "catalogue_count": 167,
+      "representative_source": 1820309639468685824,
+      "period_days": 8.381965517362739,
+      "G": 5.3955994
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 5,
+      "mh_bin": 0,
+      "catalogue_count": 165,
+      "representative_source": 2031776202613700480,
+      "period_days": 3.8456303178137623,
+      "G": 6.7086453
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 7,
+      "mh_bin": 0,
+      "catalogue_count": 157,
+      "representative_source": 2200153454733285248,
+      "period_days": 5.366153535514798,
+      "G": 3.7536542
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": 3,
+      "mh_bin": "unknown",
+      "catalogue_count": 156,
+      "representative_source": 1853025642297186688,
+      "period_days": 2.499202209660283,
+      "G": 5.634497
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": 4,
+      "mh_bin": "unknown",
+      "catalogue_count": 156,
+      "representative_source": 3409635486731094400,
+      "period_days": 3.148107871605843,
+      "G": 6.252103
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 12,
+      "mh_bin": "unknown",
+      "catalogue_count": 155,
+      "representative_source": 4175017625462647168,
+      "period_days": 17.117679601051407,
+      "G": 5.5369325
+    },
+    {
+      "kind": "W_VIR",
+      "log_period_bin": 11,
+      "mh_bin": "unknown",
+      "catalogue_count": 144,
+      "representative_source": 4475421897432191616,
+      "period_days": 13.662887298286881,
+      "G": 11.462303
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": 2,
+      "mh_bin": "unknown",
+      "catalogue_count": 141,
+      "representative_source": 541716257882226560,
+      "period_days": 1.9493672837801972,
+      "G": 5.7359586
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 13,
+      "mh_bin": "unknown",
+      "catalogue_count": 118,
+      "representative_source": 5523162573544337408,
+      "period_days": 20.428878290964814,
+      "G": 6.7244577
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": 1,
+      "mh_bin": "unknown",
+      "catalogue_count": 101,
+      "representative_source": 2036471357742521728,
+      "period_days": 1.4903885345363663,
+      "G": 6.003446
+    },
+    {
+      "kind": "W_VIR",
+      "log_period_bin": 10,
+      "mh_bin": "unknown",
+      "catalogue_count": 101,
+      "representative_source": 6303152720661307648,
+      "period_days": 10.309880852943023,
+      "G": 9.38453
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": 5,
+      "mh_bin": "unknown",
+      "catalogue_count": 99,
+      "representative_source": 1964855904803120640,
+      "period_days": 3.332412236071468,
+      "G": 5.7384977
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 4,
+      "mh_bin": 0,
+      "catalogue_count": 95,
+      "representative_source": 4265371574109405824,
+      "period_days": 2.9878514658540816,
+      "G": 10.5271015
+    },
+    {
+      "kind": "W_VIR",
+      "log_period_bin": 9,
+      "mh_bin": "unknown",
+      "catalogue_count": 93,
+      "representative_source": 403012071468592640,
+      "period_days": 8.068640026577391,
+      "G": 9.413451
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 14,
+      "mh_bin": "unknown",
+      "catalogue_count": 86,
+      "representative_source": 5620098679741674496,
+      "period_days": 25.97135479006247,
+      "G": 7.63837
+    },
+    {
+      "kind": "BL_HER",
+      "log_period_bin": 3,
+      "mh_bin": "unknown",
+      "catalogue_count": 84,
+      "representative_source": 6217308590845895680,
+      "period_days": 2.0605995616074977,
+      "G": 8.305386
+    },
+    {
+      "kind": "BL_HER",
+      "log_period_bin": 1,
+      "mh_bin": "unknown",
+      "catalogue_count": 80,
+      "representative_source": 3283721030024735360,
+      "period_days": 1.5835936314258459,
+      "G": 9.534989
+    },
+    {
+      "kind": "W_VIR",
+      "log_period_bin": 8,
+      "mh_bin": "unknown",
+      "catalogue_count": 78,
+      "representative_source": 6037442713485254272,
+      "period_days": 7.161577194307801,
+      "G": 10.70058
+    },
+    {
+      "kind": "BL_HER",
+      "log_period_bin": 0,
+      "mh_bin": "unknown",
+      "catalogue_count": 77,
+      "representative_source": 5653136461526964224,
+      "period_days": 1.2399228501332633,
+      "G": 7.0975747
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": 0,
+      "mh_bin": "unknown",
+      "catalogue_count": 77,
+      "representative_source": 3434939338094495360,
+      "period_days": 1.0926320594214183,
+      "G": 9.952277
+    },
+    {
+      "kind": "BL_HER",
+      "log_period_bin": 2,
+      "mh_bin": "unknown",
+      "catalogue_count": 74,
+      "representative_source": 4188140876549643008,
+      "period_days": 1.6244584785680503,
+      "G": 11.795952
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": 6,
+      "mh_bin": "unknown",
+      "catalogue_count": 71,
+      "representative_source": 4253353396643672448,
+      "period_days": 4.752862416496367,
+      "G": 4.912304
+    },
+    {
+      "kind": "W_VIR",
+      "log_period_bin": 12,
+      "mh_bin": "unknown",
+      "catalogue_count": 69,
+      "representative_source": 3637042116582796544,
+      "period_days": 17.279882921556304,
+      "G": 9.728455
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": -2,
+      "mh_bin": "unknown",
+      "catalogue_count": 66,
+      "representative_source": 5715241619915091584,
+      "period_days": 0.7362907639151278,
+      "G": 10.778406
+    },
+    {
+      "kind": "DCEP 1O",
+      "log_period_bin": -1,
+      "mh_bin": "unknown",
+      "catalogue_count": 62,
+      "representative_source": 3127239222359293184,
+      "period_days": 0.8154092898858437,
+      "G": 11.044527
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 15,
+      "mh_bin": "unknown",
+      "catalogue_count": 55,
+      "representative_source": 6143459892364148608,
+      "period_days": 32.36639818842499,
+      "G": 8.739931
+    },
+    {
+      "kind": "BL_HER",
+      "log_period_bin": 4,
+      "mh_bin": "unknown",
+      "catalogue_count": 50,
+      "representative_source": 5932284528150696704,
+      "period_days": 2.6432055231477345,
+      "G": 11.673793
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 4,
+      "mh_bin": -1,
+      "catalogue_count": 50,
+      "representative_source": 3425576270732293632,
+      "period_days": 2.6347163155921187,
+      "G": 11.561804
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 3,
+      "mh_bin": 0,
+      "catalogue_count": 48,
+      "representative_source": 2168683473441151872,
+      "period_days": 2.4183064049149037,
+      "G": 11.36463
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 16,
+      "mh_bin": "unknown",
+      "catalogue_count": 47,
+      "representative_source": 5546476927338700416,
+      "period_days": 41.48539046921597,
+      "G": 6.472739
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 6,
+      "mh_bin": 1,
+      "catalogue_count": 47,
+      "representative_source": 1857884212378132096,
+      "period_days": 4.435740532673853,
+      "G": 5.5919194
+    },
+    {
+      "kind": "DCEP F",
+      "log_period_bin": 7,
+      "mh_bin": "unknown",
+      "catalogue_count": 47,
+      "representative_source": 5506374096132016512,
+      "period_days": 5.694735343932434,
+      "G": 5.468684
+    }
+  ],
+  "hads_occupancy": [
+    {
+      "log_period_bin": -22,
+      "catalogue_count": 438,
+      "representative_source": 6647762200502135936,
+      "period_days": 0.08873499929904938,
+      "V": 11.039999961853027
+    },
+    {
+      "log_period_bin": -21,
+      "catalogue_count": 381,
+      "representative_source": 2073765172933035008,
+      "period_days": 0.09980499744415283,
+      "V": 10.329999923706055
+    },
+    {
+      "log_period_bin": -23,
+      "catalogue_count": 373,
+      "representative_source": 1908957558274608128,
+      "period_days": 0.07860299944877625,
+      "V": 10.829999923706055
+    },
+    {
+      "log_period_bin": -24,
+      "catalogue_count": 355,
+      "representative_source": 2770756112153106432,
+      "period_days": 0.06337899714708328,
+      "V": 11.0
+    },
+    {
+      "log_period_bin": -16,
+      "catalogue_count": 349,
+      "representative_source": 2948882562135152000,
+      "period_days": 0.16268999874591827,
+      "V": 11.029999732971191
+    },
+    {
+      "log_period_bin": -17,
+      "catalogue_count": 335,
+      "representative_source": 4475773809868887936,
+      "period_days": 0.14632000029087067,
+      "V": 10.979999542236328
+    },
+    {
+      "log_period_bin": -20,
+      "catalogue_count": 318,
+      "representative_source": 1521421933302910848,
+      "period_days": 0.10583999752998352,
+      "V": 10.149999618530273
+    },
+    {
+      "log_period_bin": -25,
+      "catalogue_count": 298,
+      "representative_source": 2578241178135420800,
+      "period_days": 0.06278300285339355,
+      "V": 11.359999656677246
+    },
+    {
+      "log_period_bin": -18,
+      "catalogue_count": 295,
+      "representative_source": 1907924704538612608,
+      "period_days": 0.13012999296188354,
+      "V": 11.050000190734863
+    },
+    {
+      "log_period_bin": -19,
+      "catalogue_count": 277,
+      "representative_source": 182071570715713024,
+      "period_days": 0.11421000212430954,
+      "V": 6.849999904632568
+    },
+    {
+      "log_period_bin": -30,
+      "catalogue_count": 2,
+      "representative_source": 1160986392332702720,
+      "period_days": 0.0327330008149147,
+      "V": 15.210000038146973
+    },
+    {
+      "log_period_bin": -14,
+      "catalogue_count": 6,
+      "representative_source": 5924661476501498368,
+      "period_days": 0.2002599984407425,
+      "V": 12.34000015258789
+    }
+  ],
+  "caveat": "Coverage library, not a probability sample. Gaia observed counts are not completeness corrected; apply age/SFH/IMF, spatial distribution, dust and Argus selection."
+}

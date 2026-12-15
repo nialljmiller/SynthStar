@@ -26,9 +26,8 @@ demo/argus_demo.html
 # built stars (make_stars.py): rebuilt from the star files
 /stars/
 
-# newton job queue (tools/newton_queue.sh) and the Gaia catalogues the library grid is drawn from
+# newton job queue (tools/newton_queue.sh); the library's design lists in data/library/ ARE kept in git
 /queue/
-data/library/
 # GalSim COSMOS catalogues the galaxy shapes library is built from (downloaded by make_stars.py)
 data/cosmos/
 .claude/

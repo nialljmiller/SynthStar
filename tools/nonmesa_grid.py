@@ -17,18 +17,20 @@ sys.path.insert(0, str(ROOT))
 
 
 def samples(n, d, seed):
-    return qmc.Sobol(d, scramble=True, seed=seed).random_base2(int(np.ceil(np.log2(n))))[:n]
+    """[(draw, u)]: n scrambled-Sobol points u in [0, 1)^d; draw = dict(seed, row) is recorded with each design point."""
+    u = qmc.Sobol(d, scramble=True, seed=seed).random_base2(int(np.ceil(np.log2(n))))[:n]
+    return [(dict(seed=seed, row=i), row) for i, row in enumerate(u)]
 
 
 def logspan(u, low, high):
     return float(np.exp(np.log(low) + u * np.log(high/low)))
 
 
-def item(family, definition, **info):
+def item(family, draw, definition, **info):
     definition = {k: float(v) if isinstance(v, np.floating) else v for k, v in definition.items()}
     key = hashlib.sha256(json.dumps(definition, sort_keys=True).encode()).hexdigest()[:14]
     definition = dict(name=f"libnm_{family}_{key}", **definition)
-    return dict(family=family, definition=definition, **info)
+    return dict(family=family, definition=definition, draw=draw, **info)
 
 
 def dwarf_relation():
@@ -76,16 +78,16 @@ def binaries():
     at = dwarf_relation()
     from synthstar.binary import ms_mass, sma_rsun
     result = []
-    for u in samples(512,7,203):
+    for draw, u in samples(512,7,203):
         m1 = logspan(u[0],0.65,12)
         m2 = 0.65+(m1-0.65)*u[1]
         t1,r1 = at(m1); t2,r2 = at(m2)
         p = orbit(m1,m2,r1,r2,u[2:6])
-        result.append(item('detached_ms',dict(generator='detached EB',m1=m1,m2=m2,
+        result.append(item('detached_ms',draw,dict(generator='detached EB',m1=m1,m2=m2,
                            teff1=t1,teff2=t2,r1=r1,r2=r2,distance=10.0,mh=0.0,**p),
                            physics='paired empirical solar-metallicity unevolved main-sequence stars'))
     contact = []
-    for u in samples(8192,7,204):
+    for draw, u in samples(8192,7,204):
         t1 = float(4400+3100*u[0]); t2 = float(t1*(0.88+0.14*u[1]))
         q = float(0.12+0.88*u[2]); period=logspan(u[3],0.22,1.0)
         m1 = ms_mass(t1); sma=sma_rsun(period,m1*(1+q))
@@ -94,7 +96,7 @@ def binaries():
         if not 0.65 <= rl/ms_r <= 2.0:
             continue
         incl = float(np.degrees(np.arccos(0.35*u[4] if u[4]<0.8 else 0.3+0.6*(u[4]-0.8)/0.2)))
-        contact.append(item('contact',dict(generator='W UMa',period=period,q=q,incl=incl,
+        contact.append(item('contact',draw,dict(generator='W UMa',period=period,q=q,incl=incl,
                             teff1=t1,teff2=t2,fillout=float(0.02+0.78*u[5]),distance=10.0,mh=0.0),
                             physics='Roche contact; common-envelope temperatures; approximate MS-density prefilter'))
         if len(contact)==512:
@@ -113,7 +115,7 @@ def binaries():
                           ['star_age','star_mass','Teff','log_R','mh','phase','inside_atm_grid','log_g']}
     pairs=[(a,b) for a in sorted(tracks) for b in sorted(tracks) if a>b and a>=3]
     evolved=[]
-    for u in samples(8192,7,205):
+    for draw, u in samples(8192,7,205):
         m1,m2=pairs[min(int(u[0]*len(pairs)),len(pairs)-1)]
         a,b=tracks[m1],tracks[m2]
         good=np.flatnonzero((a['phase']>0)&(a['inside_atm_grid']>0))
@@ -128,7 +130,7 @@ def binaries():
         mm1=float(a['star_mass'][i]);mm2=interp('star_mass')
         p=orbit(mm1,mm2,r1,r2,u[2:6])
         if p['period']>3000: continue
-        evolved.append(item('detached_evolved',dict(generator='detached EB',m1=mm1,m2=mm2,
+        evolved.append(item('detached_evolved',draw,dict(generator='detached EB',m1=mm1,m2=mm2,
                             teff1=float(a['Teff'][i]),teff2=interp('Teff'),r1=r1,r2=r2,
                             distance=10.0,mh=float(a['mh'][i]),**p),
                             physics='coeval components from existing solar-metallicity MESA tracks',age_years=age))
@@ -139,16 +141,16 @@ def binaries():
 
 def parametrics():
     result=[]
-    for u in samples(1024,7,206):
-        result.append(item('microlensing',dict(generator='microlensing',tE=logspan(u[0],0.01,500),
+    for draw, u in samples(1024,7,206):
+        result.append(item('microlensing',draw,dict(generator='microlensing',tE=logspan(u[0],0.01,500),
                            u0=logspan(u[1],0.001,3),base=float(8+17*u[2]),bp_rp=float(-0.3+2.6*u[3]),
                            rho=0.0 if u[4]<0.25 else logspan((u[4]-0.25)/0.75,1e-5,0.1),
                            fs=logspan(u[5],0.01,1))))
-    for u in samples(512,10,207):
+    for draw, u in samples(512,10,207):
         mdq=logspan(u[0],1e-13,3e-11)
         mdp=max(10*mdq,logspan(u[1],1e-10,3e-8))
         incl=float(np.degrees(np.arccos(1-u[9]*(1-np.cos(np.radians(80))))))
-        result.append(item('dwarf_nova',dict(generator='dwarf nova',d=logspan(u[2],100,10000),
+        result.append(item('dwarf_nova',draw,dict(generator='dwarf nova',d=logspan(u[2],100,10000),
                            mdot_q=mdq,mdot_peak=mdp,t_rise=logspan(u[3],0.05,3),plateau=float(20*u[4]),
                            tau_decay=logspan(u[5],0.1,20),r_out=logspan(u[6],0.1,0.8),
                            t_wd=float(7000+43000*u[7]),m_wd=float(0.5+0.8*u[8]),
@@ -172,15 +174,15 @@ def supernovae():
         if '91t' in n: peak=-19.5
         if 'superc' in n: peak=-20.0
         seed=int(hashlib.sha256(n.encode()).hexdigest()[:7],16)
-        for u in samples(16,3,seed)[:12]:
-            result.append(item('sncosmo',dict(generator='supernova',model=n,version=str(version),
+        for draw, u in samples(16,3,seed)[:12]:
+            result.append(item('sncosmo',draw,dict(generator='supernova',model=n,version=str(version),
                                z=logspan(u[0],0.001,0.3),M=float(peak+(u[1]-0.5)*(1.2 if kind=='SN Ia' else 3.0)),
                                host_ebv=float(0.7*u[2]),band='bessellb',magsys='ab',params={}),
                                source_type=kind,reference=ref))
         if n.startswith('salt'):
-            for u in samples(64,5,seed+1):
+            for draw, u in samples(64,5,seed+1):
                 x1=float(-3+6*u[0]);c=float(-0.25+0.65*u[1])
-                result.append(item('salt_shape',dict(generator='supernova',model=n,version=str(version),
+                result.append(item('salt_shape',draw,dict(generator='supernova',model=n,version=str(version),
                                    z=logspan(u[2],0.001,0.3),M=float(-19.3-0.14*x1+3*c+0.5*(u[3]-0.5)),
                                    host_ebv=float(0.5*u[4]),params=dict(x1=x1,c=c),band='bessellb',magsys='ab'),
                                    source_type=kind,reference=ref,
