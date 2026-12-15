@@ -111,14 +111,20 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   Gaia (or ASAS-SN) period, run to the limit cycle, then one cycle with an SED every ≤ 25 s from MESA's colors module.
   Placed on the night with the catalogue period and epoch, so the timing of each maximum is a prediction with the
   catalogue's propagated uncertainty. Amplitudes and shapes are the models' predictions, not fitted. RR Lyrae
-  amplitudes, checked 2026-12-15 in Gaia G against 40,000 Gaia DR3 RR Lyrae (median peak-to-peak G per 0.05 d of
+  amplitudes, checked 2026-12-15 in Gaia G against 40,000 Gaia DR3 RR Lyrae (the first 40,000 rows of the archive table with
+  a fundamental period and a G amplitude, which follow sky position, not a random sample; median peak-to-peak G per 0.05 d of
   period): the library's RRab at [M/H] -1.5 give 1.05, 0.87, 0.72, 0.64, 0.49 mag at 0.44, 0.47, 0.50, 0.56, 0.60 d
   (Gaia 0.82, 0.90, 0.82, 0.69, 0.51-0.69: close), but 0.28, 0.18, 0.24, 0.12 mag at 0.63, 0.69, 0.74, 0.80 d (Gaia
   0.51, 0.53, 0.50, 0.40: two to three times too small); at [M/H] 0 and -0.5 the 0.50-0.51 d models give 0.38-0.49
   mag. The ten Gaia RRab modelled as themselves (`gaia_*`) give 0.37-1.22 mag against their own Gaia 0.34-1.19 mag
   (median ratio 0.83, but not correlated star by star). The small amplitudes are the models' (bolometric amplitude
-  equals the G amplitude to 0.1 mag, so neither the bolometric correction nor the atmosphere grid causes them): those
-  models end up near the red edge of the instability strip, where RSP's convection set A damps the pulsation. In the
+  equals the G amplitude to 0.1 mag, so neither the bolometric correction nor the atmosphere grid causes them). Cause:
+  the library grid (tools/library_grid.py) gives every RRab of one [M/H] the same L and mass (e.g. 44 Lsun, 0.68 Msun
+  at [M/H] -1.5; 28 Lsun, 0.55 Msun at 0) and varies only the period, so a longer period is reached only by a cooler
+  model: static Teff falls from ~6900 K at 0.44 d to ~6100 K at 0.65-0.80 d (196 of 320 models at the L asked for,
+  121 at 1.05-1.5x it, 3 at 0.95x), i.e. to the cool edge of the region where stars pulsate, where RSP's convection
+  (set A) damps the pulsation. Real long-period RRab are more luminous (evolved off the horizontal branch); a grid
+  that raises L with period would put them back inside the strip (not done: it needs a new grid and MESA runs). In the
   Argus bands a model's blue (beta) amplitude is ~1.3x and its red (rho) amplitude ~0.88x its G amplitude. Mass assumptions
   by class: RR Lyrae from [M/H]; classical Cepheids from the Bono et al. (2000) mass–luminosity relation; Type II
   Cepheids 0.55 M☉; HADS from the Gaia FLAME mass, radiative (convection off).
@@ -136,7 +142,8 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   low gravity integrate to less than sigma Teff^4 (measured in the built cube at [M/H] 0, 2600-3400 K: 0.43-0.56 at
   log g -0.5, 0.65-0.74 at 0, 0.77-0.84 at 0.5, 0.97-1.01 at log g >= 3; also found in the SED_Tools grid audit of
   October 2026), so absolute surface fluxes of cool giants are low. The Mira generator uses only the spectral shape
-  (each phase is scaled to its luminosity), so it is not affected; anything that scales a surface flux by radius
+  (each phase is scaled to its luminosity), so its brightness level is not affected; whether the missing flux is
+  missing evenly across wavelengths was not checked, so the Mira amplitudes below are indicative; anything that scales a surface flux by radius
   (binaries with a cool giant) would be. MESA runs with the extended grid are untested. Test (2026-12-15, Wren job
   5431): five Miras / semiregulars built with both grids; with Kurucz alone the blue-minus-red colour is constant
   below 3500 K and the G amplitude equals the bolometric one (1.0 mag for a 1.0 mag bolometric cycle); with the
@@ -149,7 +156,7 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   between their pivot wavelengths (510 and 777 nm), held at the BP value below 510 nm (the Argus blue band) and at the
   RP value above 777 nm. PHOEBE runs with blackbody intensities and the same (default, manual) limb darkening in
   both bands, so BP and RP visible fractions differ only through temperature differences across each star's surface
-  (gravity darkening), and the colour PHOEBE adds is small. What is missing is real limb darkening, which is stronger
+  (gravity darkening), and the colour PHOEBE adds is expected to be small (not measured: that needs PHOEBE runs). What is missing is real limb darkening, which is stronger
   in the blue: a real eclipse is somewhat deeper in Argus blue than modelled (by a few per cent of the depth; a
   literature-level estimate, not computed here). A fix needs wavelength-dependent limb darkening (PHOEBE model
   atmospheres or per-band coefficients), not a change to the BP/RP interpolation.

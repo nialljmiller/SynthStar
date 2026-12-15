@@ -15,8 +15,10 @@ Reusable stars that observations draw from (`stars/lib_*`, `stars/libnm_*`): the
   built object belongs to which design point (below). These files are the plan of record: do not regenerate them.
 - **Rebuild or extend.** Clone the repository, point `stars/` and `runs/` at copies of the NAS folders (a scratch copy,
   never the master itself), and set `config.toml` from `config.toml.example`. Then
-  `python tools/nonmesa_library.py run` builds every design point of `nonmesa_20261020.json` not yet in `stars/`
-  (existing objects are validated, not rebuilt); `python make_stars.py <star file>` builds single objects or other
+  `python tools/nonmesa_library.py run` builds every design point of `nonmesa_20261020.json` that has no object:
+  it skips the design points `data/library/nonmesa_20261020_built.csv` lists as built (under the plan's name or a
+  last-digit twin's), so only the 138 unbuilt points are tried; objects under the plan's name are validated, not
+  rebuilt. Re-run `tools/library_census.py` on the `stars/` copy first if it differs from the NAS of 2026-12-15; `python make_stars.py <star file>` builds single objects or other
   star files; the MESA library's queue files (`queue/`, made by `tools/expand_library_queue.py --enqueue`) were run
   by `tools/newton_queue.sh` on newton, which is gone; run its `make_stars.py` batches under Slurm instead.
 - **Atmosphere grid for cool stars.** `Kurucz2003all_BT-Settl` (Kurucz 2003 plus BT-Settl 2000-3400 K, made by
@@ -40,7 +42,7 @@ name is the hash of its own `star.toml` values (5,479 of 5,479); every built obj
 point whose values agree to 2e-15 or better; and only values computed through `exp`, `log`, `arccos` or `sqrt` differ
 (the log-uniform draws, inclinations, periods, supernova redshifts), never those computed with plain arithmetic
 (`plateau`, `t_wd`, `base`, `bp_rp`, `M`, `host_ebv`, `q`, `fillout`). The Mac (numpy 2.5.3) reproduces the vega
-plan exactly. Newton has an AVX-512 processor (Xeon Gold 6130), vega does not (i7-8700); numpy's AVX-512 versions of
+plan's names exactly for the 1,536 microlensing and dwarf-nova points (the only families checked). Newton has an AVX-512 processor (Xeon Gold 6130), vega does not (i7-8700); numpy's AVX-512 versions of
 these functions can round differently in the last digit, which is the likely cause (not reproduced on newton itself).
 
 Census of the built library (`nonmesa_20261020_built.csv`, NAS `stars/` of 2026-12-15): 5,479 objects; 4,583 carry

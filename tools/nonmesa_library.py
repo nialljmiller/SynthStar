@@ -239,7 +239,7 @@ def run(jobs,pilot=False):
     with (OUT/'runner.lock').open('a') as lock:
         print('Waiting for exclusive non-MESA runner lock (pilots finish first).',flush=True)
         fcntl.flock(lock,fcntl.LOCK_EX)
-        todo=[j for j in jobs if read_state(j)['state'] not in ('done','failed')]
+        todo=[j for j in jobs if read_state(j)['state'] not in ('done','failed') and not j.get('built_as')]
         if pilot:
             selected=[];seen=set()
             for j in interleave(todo):
@@ -288,5 +288,10 @@ if __name__=='__main__':
         text=MANIFEST.read_bytes();jobs=json.loads(text)['jobs']
         plan=dict(file=str(MANIFEST.relative_to(ROOT)),sha256=hashlib.sha256(text).hexdigest())
         for i,j in enumerate(jobs): j['plan']=dict(plan,index=i)  # written into each object's coverage.json
+        census=MANIFEST.with_name(MANIFEST.stem+'_built.csv')  # tools/library_census.py: objects built under another name
+        if census.exists():
+            import csv
+            built={r['design_point']:r['name'] for r in csv.DictReader(census.open()) if r['name']}
+            for j in jobs: j['built_as']=built.get(j['definition']['name'])
         if args.command=='status': print(json.dumps(snapshot(jobs),indent=1))
         else: run(jobs,pilot=args.command=='pilot')

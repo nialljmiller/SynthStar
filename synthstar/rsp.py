@@ -34,8 +34,9 @@ M3 RRab models' rho amplitudes (~0.53 mag) are smaller than the real stars' (Gai
 that is the band (a model's rho amplitude is ~0.88 x its G amplitude). Measured in G (2026-12-15, docs/ASSUMPTIONS.md):
 library RRab at [M/H] -1.5 match Gaia DR3's median amplitude at periods below ~0.6 d (0.7-1.0 mag) but fall to
 0.1-0.3 mag at 0.63-0.80 d, where real RRab have ~0.4-0.5 mag; at [M/H] 0 and -0.5 they are ~0.4 mag at 0.5 d. The
-long-period and metal-rich models sit near the red edge (Teff ~6000-6100 K at minimum), where RSP's eddy viscosity
-(convection set A) damps the pulsation; changing that is a model-physics calibration, not done. The block's 15.3 d Type II Cepheid could not be modelled:
+long-period and metal-rich models sit near the red edge (static Teff ~6100 K): the library grid keeps L and mass
+fixed per [M/H] and varies only the period, so longer periods mean cooler models, where RSP's convection set A damps
+the pulsation (docs/ASSUMPTIONS.md). The block's 15.3 d Type II Cepheid could not be modelled:
 with default and set C/D convection, gentle and strong kicks, and higher mass/viscosity, its
 envelope either cools below the opacity tables (logT < 2.7) or diverges within ~10 cycles.
 """
