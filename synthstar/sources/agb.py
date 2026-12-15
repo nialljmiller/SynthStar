@@ -18,16 +18,17 @@ The viable path, instead (the user's evolve -> save -> branch idea):
     fundamental-mode period from a published period-mass-radius relation (Ostlie & Cox 1986; Wood 1990) -- no GYRE and
     no hydrodynamics needed -- and drive a phenomenological, one-cycle time-dependent SED: a bolometric light curve
     with an anti-correlated effective-temperature excursion (brightest = hottest, as observed), each phase's SED taken
-    from the MESA colors Kurucz surface-flux cube (synthstar/binary.surface_sed) and renormalised so its integrated
+    from the atmosphere grid's surface-flux cube (synthstar/binary.surface_sed) and renormalised so its integrated
     flux equals that phase's luminosity. Output is sed.h5 in the RSP pulsators' format, so observe.py / night_movie
     treat it like any other periodic variable.
 
-HONEST FIDELITY LIMIT (reported, not hidden). Genuine Miras are cool (~2500-3500 K) and the pipeline's Kurucz 2003
-atmosphere grid stops at 3500 K. Below that edge surface_sed clamps to the 3500 K spectrum, so for a cool AGB tip the
-cycle is a correct bolometric (grey) and period behaviour but the optical SED shape is frozen: the TiO/VO-band-driven
-optical amplitude and colour swing of a real Mira are NOT reproduced (the M2.0 track's AGB tip is 3211 K, entirely
-below the grid). A faithful optical Mira needs a cool-star atmosphere grid (MARCS / PHOENIX / BT-Settl); that is the
-documented follow-up, the same gap grids/lpv_tracks.py and grids/faint_stars.py already note.
+FIDELITY LIMIT (reported, not hidden). Genuine Miras are cool (~2500-3500 K). The default atmosphere grid (Kurucz
+2003) stops at 3500 K; below its edge surface_sed clamps to the 3500 K spectrum, so for a cool AGB tip the cycle is a
+correct bolometric (grey) and period behaviour but the optical SED shape is frozen: the TiO/VO-band-driven optical
+amplitude and colour swing of a real Mira are NOT reproduced (the M2.0 track's AGB tip is 3211 K, entirely below
+that grid). With a grid that reaches cooler stars (config.toml [colors] stellar_atm, e.g. Kurucz extended with
+BT-Settl below 3500 K by tools/extend_atmosphere_grid.py; docs/ASSUMPTIONS.md) the cool phases get their own spectra.
+Each phase records whether it is inside the grid (cycle_fraction_on_grid, notes.fidelity).
 """
 import json
 
@@ -67,8 +68,9 @@ def agb_tip(track):
 def cycle(L0, teff0, mass, mh, period, amp_bol, teff_swing, rise_fraction, n_phase):
     """One pulsation cycle: phase 0 = maximum light. Returns (wavelength, flux[n_phase+1, n_wave] f_lambda at 10 pc,
     time_days, extras). Bolometric light curve of peak-to-peak amp_bol mag; Teff excursion teff_swing K, in phase with
-    brightness; radius from L = 4 pi R^2 sigma Teff^4; each phase's SED is the Kurucz surface flux renormalised to that
-    phase's luminosity, so the bolometric light curve is exact even where Teff is below the 3500 K grid edge."""
+    brightness; radius from L = 4 pi R^2 sigma Teff^4; each phase's SED is the atmosphere grid's surface flux
+    renormalised to that phase's luminosity, so the bolometric light curve is exact even where Teff is below the grid's
+    cool edge."""
     from .. import binary as B
 
     # a warped phase so the rise is faster than the decline (Miras: rise_fraction ~ 0.3-0.4 of the cycle). Phase 0 is
@@ -89,7 +91,7 @@ def cycle(L0, teff0, mass, mh, period, amp_bol, teff_swing, rise_fraction, n_pha
     flux = []
     d10 = 10.0 * PC_CM
     for Lp, tp, gp in zip(L, teff, logg):
-        w, surf = B.surface_sed(tp, gp, mh)   # surface F_lambda (clamps below 3500 K); shape only
+        w, surf = B.surface_sed(tp, gp, mh)   # surface F_lambda (clamped outside the grid); shape only
         fbol_surf = np.trapezoid(surf, w)
         target = Lp * LSUN / (4.0 * np.pi * d10 ** 2)           # bolometric f at 10 pc
         flux.append(surf * (target / fbol_surf))
@@ -100,14 +102,11 @@ def cycle(L0, teff0, mass, mh, period, amp_bol, teff_swing, rise_fraction, n_pha
     return wave, flux, time_days, extras
 
 
-AMP_FLOOR = 3500.0   # K: the Kurucz grid's cool edge
-LOGG_FLOOR = 0.0     # the grid's lowest log g
-
-
 def make(folder, k, name):
     import h5py
 
     from .. import binary as B
+    from ..history import atmosphere_cube, inside_atmosphere_grid
 
     tip = agb_tip(k["track"])
     L0, teff0, mass = tip["L0"], tip["teff0"], tip["mass"]
@@ -120,7 +119,8 @@ def make(folder, k, name):
                                       k["rise_fraction"], int(k["n_phase"]))
 
     # how much of the cycle is actually resolved by the atmosphere grid (Teff and log g on-grid), vs clamped
-    on_grid = (ex["teff"] >= AMP_FLOOR) & (ex["logg"] >= LOGG_FLOOR)
+    on_grid = inside_atmosphere_grid(ex["teff"], ex["logg"], mh)
+    floor = float(atmosphere_cube()[0][0])  # the grid's coolest Teff
     frac_on = float(on_grid.mean())
     g_amp = float(np.ptp([B.vega_mag(wave, f, "G") for f in flux]))
     # a Mira is a large-amplitude LPV; the class is set by amplitude, not period
@@ -131,7 +131,8 @@ def make(folder, k, name):
                        gaia_epoch_bjd=float("nan"), epoch_bjd=float("nan"), distance_modulus=dm, ebv=0.0,
                        mass=mass, L=L0, teff_static=teff0, radius=radius0, X=tip["X"], Z=tip["Z"], mh=mh,
                        amp_bol=k["amp_bol"], teff_swing=k["teff_swing"], rise_fraction=k["rise_fraction"],
-                       atmosphere_floor_K=AMP_FLOOR, cycle_fraction_on_grid=frac_on,
+                       atmosphere_grid=C.colors_path("stellar_atm"), atmosphere_floor_K=floor,
+                       cycle_fraction_on_grid=frac_on,
                        flux_units="erg s^-1 cm^-2 A^-1 (f_lambda at 10 pc)")
         f.create_dataset("wavelength", data=wave)
         f.create_dataset("flux", data=flux, compression="gzip", compression_opts=4)
@@ -143,13 +144,13 @@ def make(folder, k, name):
 
     if frac_on == 0:
         fidelity = (f"optical SED shape frozen: the whole cycle (Teff {ex['teff'].min():.0f}-{ex['teff'].max():.0f} K, "
-                    f"log g down to {ex['logg'].min():.2f}) is below the {AMP_FLOOR:.0f} K / log g 0 Kurucz edge, so the "
-                    "variability is bolometric (grey) only -- the TiO-band optical amplitude is NOT captured "
+                    f"log g down to {ex['logg'].min():.2f}) is outside the atmosphere grid (coolest {floor:.0f} K), so "
+                    "the variability is bolometric (grey) only -- the TiO-band optical amplitude is NOT captured "
                     "(needs a cool-star atmosphere grid)")
     elif frac_on < 1:
-        fidelity = (f"partial: only {frac_on:.0%} of the cycle is inside the atmosphere grid; the cool half is clamped "
-                    f"at {AMP_FLOOR:.0f} K, so the optical colour swing has a clamp kink and its amplitude is a lower "
-                    "limit (needs a cool-star atmosphere grid for a faithful Mira)")
+        fidelity = (f"partial: only {frac_on:.0%} of the cycle is inside the atmosphere grid (coolest {floor:.0f} K); "
+                    "the rest takes the nearest edge spectrum (Teff or log g outside the grid), so the optical colour "
+                    "swing has a kink there and may be underestimated")
     else:
         fidelity = f"the whole cycle is inside the atmosphere grid (Teff {ex['teff'].min():.0f}-{ex['teff'].max():.0f} K)"
     return dict(kind=kind, reference="MESA AGB structure (grids/lpv_tracks.py) + Ostlie & Cox 1986 / Wood 1990 P-M-R",
@@ -179,5 +180,5 @@ GENERATORS = [
                                         "decline (0.5 = symmetric sinusoid)"),
                    n_phase=(80, "SED samples over one cycle; the engine interpolates between them"),
                    mh=(None, "[M/H] for the atmosphere lookup; default: the trunk's AGB-tip photospheric [M/H]")),
-              make, "Ostlie & Cox 1986; Wood 1990 (P-M-R); MESA colors Kurucz 2003 atmospheres"),
+              make, "Ostlie & Cox 1986; Wood 1990 (P-M-R); atmospheres of config.toml [colors] stellar_atm"),
 ]

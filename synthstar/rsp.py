@@ -228,7 +228,6 @@ def build_sed_instrument():
 
 
 def inlist(params, stage):
-    cd = C.colors_data()
     star_job = ["show_log_description_at_start = .false.", "save_model_when_terminate = .true.",
                 f"save_model_filename = '{stage}.mod'",
                 f"history_columns_file = '{C.mesa_dir() / 'star/test_suite/rsp_RR_Lyrae/history_columns.list'}'"]
@@ -265,8 +264,8 @@ def inlist(params, stage):
     return (block("star_job", star_job) + "&eos\n/\n"
             + block("kap", [f"Zbase = {params.get('z', Z)}d0"] + KAP[params.get("kap", KAP_MIX)])
             + block("colors", ["use_colors = .true.", f"instrument = '{instrument}'",
-                               f"vega_sed = '{cd / 'stellar_models' / 'vega_flam.csv'}'",
-                               f"stellar_atm = '{cd / 'stellar_models' / 'Kurucz2003all'}/'",
+                               f"vega_sed = '{C.colors_path('vega_sed')}'",
+                               f"stellar_atm = '{C.colors_path('stellar_atm')}'",
                                "distance = 3.0857d19", f"make_csv = {make_csv}", f"sed_per_model = {make_csv}",
                                "colors_results_directory = 'SED'"])
             + block("controls", controls) + "&pgstar\n/\n")

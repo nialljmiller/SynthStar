@@ -422,7 +422,8 @@ can reach. Gaia and SDSS use fixed per-band errors (`analysis.toml`); Argus is e
 (1 mmag to 0.5 mag). Two bands constrain at most two quantities per star (plus the distance prior), so separating
 [M/H] from α_MLT needs ≥ 3 bands.
 
-**Physics.** Kurucz2003 (ATLAS9) atmospheres; magnitudes absolute (Vega for Gaia and Argus, AB for SDSS, with AB − Vega
+**Physics.** Kurucz2003 (ATLAS9) atmospheres by default (config.toml `[colors] stellar_atm`; a grid extended to
+2000 K with BT-Settl can be used instead, docs/ASSUMPTIONS.md); magnitudes absolute (Vega for Gaia and Argus, AB for SDSS, with AB − Vega
 offsets measured from the module). Scaled-solar GS98 composition, no diffusion; Y from the solar calibration
 (`data/solar_calibration.json`, α_MLT⊙ = 1.980). MIST-like overshoot (f = 0.016), Reimers/Blöcker winds. Stops at
 core He depletion or 13.5 Gyr (25 Gyr for the stencils).

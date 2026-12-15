@@ -19,6 +19,13 @@ Reusable stars that observations draw from (`stars/lib_*`, `stars/libnm_*`): the
   (existing objects are validated, not rebuilt); `python make_stars.py <star file>` builds single objects or other
   star files; the MESA library's queue files (`queue/`, made by `tools/expand_library_queue.py --enqueue`) were run
   by `tools/newton_queue.sh` on newton, which is gone; run its `make_stars.py` batches under Slurm instead.
+- **Atmosphere grid for cool stars.** `Kurucz2003all_BT-Settl` (Kurucz 2003 plus BT-Settl 2000-3400 K, made by
+  `tools/extend_atmosphere_grid.py`, 94 MB) is at `/Lab_NAS/data/njm/synthstar/data/atmospheres/` together with
+  the 342 BT-Settl spectra it was made from (`bt-settl_2000-3400K_alpha0/`, 4.2 GB, copied from cirrus
+  /media/data3/MESA/data/stellar_models/bt-settl, SVO via SED_Tools), and next to the Kurucz grid in the colors data
+  on Wren (`/scratch/njm/argus_showcase/colors_data/stellar_models/`) and longleaf
+  (`argus_synth/code/colors_data/stellar_models/`). Use it with `stellar_atm = "stellar_models/Kurucz2003all_BT-Settl/"`
+  in config.toml. The existing library was built with Kurucz alone; nothing in it was rebuilt.
 - **Census.** `python tools/library_census.py data/library/nonmesa_20261020.json --stars <stars folder> --out <csv>`
   lists every built object with its design point, and every design point with no object.
 

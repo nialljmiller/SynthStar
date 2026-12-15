@@ -1,7 +1,7 @@
 """Read MESA history files and derive per-point quantities shared by the outputs."""
 
-import csv
 from functools import cache
+from pathlib import Path
 
 import numpy as np
 
@@ -39,28 +39,48 @@ def photospheric_mh(h):
 
 
 @cache
-def _kurucz_nodes():
-    path = C.colors_path("stellar_atm").rstrip("/") + "/lookup_table.csv"
-    rows = list(csv.DictReader(open(path)))
-    teff = np.array([float(r["teff"]) for r in rows])
-    logg = np.array([float(r["logg"]) for r in rows])
-    meta = np.array([float(r["metallicity"]) for r in rows])
-    nodes = np.unique(teff)
-    gmin = np.array([logg[teff == t].min() for t in nodes])
-    gmax = np.array([logg[teff == t].max() for t in nodes])
-    return nodes, gmin, gmax, meta.min(), meta.max()
+def atmosphere_cube():
+    """The atmosphere grid of config.toml [colors] stellar_atm (the one place its path is set): its flux_cube.bin as
+    (Teff, log g, [M/H], wavelength axes, surface F_lambda [nt, ng, nm, nw]), the MESA / SED_Tools format. Grid points
+    without a spectrum hold zeros."""
+    with open(Path(C.colors_path("stellar_atm")) / "flux_cube.bin", "rb") as f:
+        nt, ng, nm, nl = (int(x) for x in np.fromfile(f, np.int32, 4))
+        teff, logg, meta, wave = (np.fromfile(f, np.float64, n) for n in (nt, ng, nm, nl))
+        flux = np.fromfile(f, np.float64, nt * ng * nm * nl).reshape((nt, ng, nm, nl), order="F")
+    return teff, logg, meta, wave, flux
+
+
+@cache
+def _coverage():
+    """Per Teff interval i (nodes i, i+1) and [M/H] node k: the log g range both bracketing Teff columns cover (NaN if
+    either has no spectrum at that [M/H])."""
+    T, Gg, M, _, flux = atmosphere_cube()
+    filled = flux.max(axis=3) > 0
+    gmin = np.where(filled.any(axis=1), np.where(filled, Gg[None, :, None], np.inf).min(axis=1), np.nan)
+    gmax = np.where(filled.any(axis=1), np.where(filled, Gg[None, :, None], -np.inf).max(axis=1), np.nan)
+    return T, M, np.maximum(gmin[:-1], gmin[1:]), np.minimum(gmax[:-1], gmax[1:])
+
+
+def nearest_meta(lo, M, mh):
+    """Index of the [M/H] node nearest mh among those with spectra (finite lo) -- the one the spectra are taken at."""
+    return np.argmin(np.where(np.isfinite(lo), np.abs(M[None, :] - np.reshape(mh, (-1, 1))), np.inf), axis=1)
 
 
 def inside_atmosphere_grid(teff, logg, mh):
-    """True where (Teff, logg, [M/H]) lies inside the atmosphere grid. Outside it the colors
-    module clamps to the grid edge, so the magnitudes there are not trustworthy."""
-    nodes, gmin, gmax, mmin, mmax = _kurucz_nodes()
-    teff, logg, mh = map(np.asarray, (teff, logg, mh))
-    ok = (teff >= nodes[0]) & (teff <= nodes[-1]) & (mh >= mmin - 1e-6) & (mh <= mmax + 1e-6)
-    i = np.clip(np.searchsorted(nodes, teff) - 1, 0, len(nodes) - 2)
-    lo = np.maximum(gmin[i], gmin[i + 1])  # both bracketing Teff columns must cover this logg
-    hi = np.minimum(gmax[i], gmax[i + 1])
-    return ok & (logg >= lo - 1e-6) & (logg <= hi + 1e-6)
+    """True where (Teff, logg, [M/H]) lies inside the atmosphere grid: Teff within its nodes, [M/H] within the range of
+    the [M/H] nodes with spectra at both bracketing Teff, and logg within what both cover at the nearest of those.
+    Outside it the spectrum is a clamped edge one, so the magnitudes there are not trustworthy."""
+    T, M, lo, hi = _coverage()
+    teff, logg, mh = np.broadcast_arrays(*map(np.asarray, (teff, logg, mh)))
+    i = np.clip(np.searchsorted(T, teff.ravel()) - 1, 0, len(T) - 2)
+    k = nearest_meta(lo[i], M, mh.ravel())
+    has = np.isfinite(lo[i])
+    mmin = np.where(has, M[None, :], np.inf).min(axis=1)
+    mmax = np.where(has, M[None, :], -np.inf).max(axis=1)
+    lo_k, hi_k = lo[i, k], hi[i, k]
+    ok = ((teff.ravel() >= T[0]) & (teff.ravel() <= T[-1]) & (mh.ravel() >= mmin - 1e-6) & (mh.ravel() <= mmax + 1e-6)
+          & (logg.ravel() >= lo_k - 1e-6) & (logg.ravel() <= hi_k + 1e-6))
+    return ok.reshape(teff.shape)
 
 
 def zero_point_offsets():

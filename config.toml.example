@@ -9,7 +9,9 @@ mesa_dir = ""                 # empty -> $MESA_DIR
 colors_data = ""              # empty -> <mesa_dir>/data/colors_data
 
 [colors]
-stellar_atm   = "stellar_models/Kurucz2003all/"
+stellar_atm   = "stellar_models/Kurucz2003all/"  # the atmosphere grid every spectrum comes from (flux_cube.bin):
+                              # MESA runs and synthstar's own lookups alike. For stars below 3500 K use a grid extended
+                              # with BT-Settl (tools/extend_atmosphere_grid.py; docs/ASSUMPTIONS.md "Atmospheres")
 vega_sed      = "stellar_models/vega_flam.csv"
 gaia_filters  = "filters/GAIA/GAIA"          # needs G.dat, Gbp.dat, Grp.dat
 argus_filters = "filters/Argus/System"       # needs beta.dat, rho.dat (system throughput)

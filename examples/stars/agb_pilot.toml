@@ -1,6 +1,7 @@
 # AGB long-period-variable pilot: a few AGBs branched from the saved MESA TP-AGB structures (grids/lpv_tracks.py).
-# Placed at 5 kpc (a different distance can be given in [[place]]). See synthstar/sources/agb.py for the honest
-# fidelity limit (the cool AGB tip is below the 3500 K Kurucz grid edge -> grey variability).
+# Placed at 5 kpc (a different distance can be given in [[place]]). See synthstar/sources/agb.py for the fidelity
+# limit: with the default Kurucz grid the cool AGB tip is below its 3500 K edge -> grey variability; with the
+# BT-Settl-extended grid (config.toml [colors] stellar_atm) the cool phases have their own spectra.
 [[star]]
 name = "agb_mira_m2_p232_v2"     # P ~ 232 d; AGB tip 3211 K (below the grid -> grey/bolometric only)
 generator = "AGB variable"

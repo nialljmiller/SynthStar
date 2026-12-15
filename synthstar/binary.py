@@ -37,6 +37,7 @@ import numpy as np
 
 from . import config as C
 from .dust import redden
+from .history import _coverage, atmosphere_cube, nearest_meta
 
 SIGMA_SB = 5.6704e-5
 RSUN, PC, G_CGS, MSUN = 6.957e10, 3.0857e18, 6.674e-8, 1.989e33
@@ -51,22 +52,13 @@ DWARFS = C.DATA / "EEM_dwarf_UBVIJHK_colors_Teff.txt"
 
 
 # ---------------------------------------------------------------- spectra and photometry (MESA colors data)
-@lru_cache
-def _cube():
-    p = C.colors_data() / "stellar_models" / "Kurucz2003all" / "flux_cube.bin"
-    with open(p, "rb") as f:
-        nt, ng, nm, nl = (int(x) for x in np.fromfile(f, np.int32, 4))
-        teff, logg, meta, wave = (np.fromfile(f, np.float64, n) for n in (nt, ng, nm, nl))
-        flux = np.fromfile(f, np.float64, nt * ng * nm * nl).reshape((nt, ng, nm, nl), order="F")
-    return teff, logg, meta, wave, flux
-
-
 def surface_sed(teff, logg, mh):
-    """Surface flux F_lambda (erg/s/cm2/A) from MESA colors' Kurucz 2003 cube: bilinear in (Teff, log g) in log flux
-    at the nearest [M/H]; empty grid points take the nearest filled log g at that Teff."""
-    T, Gg, M, wave, flux = _cube()
-    im = int(np.argmin(np.abs(M - mh)))
+    """Surface flux F_lambda (erg/s/cm2/A) from the atmosphere grid (config.toml [colors] stellar_atm; Kurucz 2003 by
+    default): bilinear in (Teff, log g) in log flux at the nearest [M/H] with spectra at both bracketing Teff; empty
+    grid points take the nearest filled log g at that Teff. Outside the grid the edge spectra are used (clamped)."""
+    T, Gg, M, wave, flux = atmosphere_cube()
     i1 = int(np.clip(np.searchsorted(T, teff), 1, len(T) - 1))
+    im = int(nearest_meta(_coverage()[2][i1 - 1][None, :], M, mh)[0])
     j1 = int(np.clip(np.searchsorted(Gg, logg), 1, len(Gg) - 1))
     out = np.zeros_like(wave)
     for i, wt in ((i1 - 1, (T[i1] - teff) / (T[i1] - T[i1 - 1])), (i1, (teff - T[i1 - 1]) / (T[i1] - T[i1 - 1]))):

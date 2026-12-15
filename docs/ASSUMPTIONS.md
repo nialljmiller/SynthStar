@@ -122,6 +122,26 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   Argus bands a model's blue (beta) amplitude is ~1.3x and its red (rho) amplitude ~0.88x its G amplitude. Mass assumptions
   by class: RR Lyrae from [M/H]; classical Cepheids from the Bono et al. (2000) mass–luminosity relation; Type II
   Cepheids 0.55 M☉; HADS from the Gaia FLAME mass, radiative (convection off).
+- **Atmospheres** (one setting: config.toml `[colors] stellar_atm`, read by the MESA runs, by
+  `synthstar/binary.surface_sed` and by the grid check `synthstar/history.inside_atmosphere_grid`). Default: MESA's
+  Kurucz 2003 grid, 3500-50000 K, log g 0-5, [M/H] -2.5 to +0.5; cooler stars get the 3500 K spectrum (clamped) and
+  are flagged outside the grid. For cool stars (Miras, M dwarfs) `tools/extend_atmosphere_grid.py` adds BT-Settl
+  spectra (Allard et al. 2012, from SVO as SED_Tools downloads them) below 3500 K: solar-scaled (alpha 0) only, at
+  Kurucz's [M/H] nodes, which BT-Settl has at [M/H] 0 (2000-3400 K, log g -0.5 to 6), +0.5 (2600-3400 K) and -0.5
+  (2600-3400 K, log g 4-4.5 only). Metal-poor stars below 3500 K therefore take the nearest [M/H] with a spectrum and
+  are flagged outside the grid. The BT-Settl spectra are averaged over Kurucz's wavelength bins (flux kept), not
+  rescaled. Limits: (1) between 3400 K (BT-Settl) and 3500 K (Kurucz) the spectra change model family: in the test
+  Miras the Argus blue-minus-red colour steps ~0.1 mag bluer where a cycle crosses 3500 K, and Kurucz has no log g
+  below 0 there, so a star at 3400-3500 K with log g < 0 is flagged outside the grid. (2) SVO's BT-Settl spectra at
+  low gravity integrate to less than sigma Teff^4 (measured in the built cube at [M/H] 0, 2600-3400 K: 0.43-0.56 at
+  log g -0.5, 0.65-0.74 at 0, 0.77-0.84 at 0.5, 0.97-1.01 at log g >= 3; also found in the SED_Tools grid audit of
+  October 2026), so absolute surface fluxes of cool giants are low. The Mira generator uses only the spectral shape
+  (each phase is scaled to its luminosity), so it is not affected; anything that scales a surface flux by radius
+  (binaries with a cool giant) would be. MESA runs with the extended grid are untested. Test (2026-12-15, Wren job
+  5431): five Miras / semiregulars built with both grids; with Kurucz alone the blue-minus-red colour is constant
+  below 3500 K and the G amplitude equals the bolometric one (1.0 mag for a 1.0 mag bolometric cycle); with the
+  extended grid the colour swings by 0.6-1.0 mag over the cycle and the G amplitude is 2.4-3.4 mag (blue 2.2-5.1,
+  red 1.6-4.1), as cool Miras do because TiO absorption deepens as the star cools.
 - **Eclipsing binaries** (`synthstar/binary.py`): PHOEBE 2 with MESA-atmosphere SEDs, timed and shaped by Gaia's
   eclipsing-binary model (and its NSS orbit when it has one); masses from a main-sequence relation; scaled to Gaia's
   out-of-eclipse G. Eclipse colours: each component keeps its own spectrum, so the colour change from one star hiding

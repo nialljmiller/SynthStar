@@ -42,3 +42,46 @@ def test_pulsation_file_records_the_stars_hydrogen(tmp_path, x):
     rsp.pack(fine, out, params, dict(kind="RRab", source=0, period=0.5, epoch_bjd=np.nan))
     with h5py.File(out) as f:
         assert f.attrs["X"] == x
+
+
+def _tiny_cube(teff=(3000.0, 3500.0), logg=(0.0, 5.0), meta=(-1.0, 0.0)):
+    """A two-wavelength cube: a spectrum (1, 2) x Teff at every node except [M/H] -1 at 3000 K (no spectrum)."""
+    flux = np.zeros((len(teff), len(logg), len(meta), 2))
+    for i, t in enumerate(teff):
+        flux[i] = np.array([1.0, 2.0]) * t
+    flux[0, :, 0] = 0.0
+    return np.array(teff), np.array(logg), np.array(meta), np.array([5000.0, 6000.0]), flux
+
+
+@pytest.mark.parametrize("teff, logg, mh, inside, spectrum_from", [
+    (3200.0, 2.0, 0.0, True, None),       # inside: interpolated between the 3000 and 3500 K spectra at [M/H] 0
+    (3200.0, 2.0, -1.0, False, None),     # no [M/H] -1 spectrum at 3000 K: outside, spectra taken at [M/H] 0
+    (2800.0, 2.0, 0.0, False, 3000.0),    # cooler than the grid: outside, clamped to the 3000 K spectrum
+])
+def test_atmosphere_grid_coverage(monkeypatch, teff, logg, mh, inside, spectrum_from):
+    from synthstar import binary, history
+    cube = _tiny_cube()
+    monkeypatch.setattr(history, "atmosphere_cube", lambda: cube)
+    monkeypatch.setattr(binary, "atmosphere_cube", lambda: cube)
+    history._coverage.cache_clear()
+    monkeypatch.setattr(history, "_coverage", history._coverage.__wrapped__)
+    monkeypatch.setattr(binary, "_coverage", history._coverage)
+    assert bool(history.inside_atmosphere_grid(teff, logg, mh)) is inside
+    _, f = binary.surface_sed(teff, logg, mh)
+    expect = (np.array([1.0, 2.0]) * spectrum_from if spectrum_from else
+              np.array([1.0, 2.0]) * np.exp(0.6 * np.log(3000.0) + 0.4 * np.log(3500.0)))
+    assert np.allclose(f, expect)
+
+
+def test_extended_grid_keeps_the_flux():
+    """A spectrum bin-averaged onto coarser wavelengths keeps its integral (tools/extend_atmosphere_grid.py)."""
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("ext", Path(__file__).parents[1] / "tools" / "extend_atmosphere_grid.py")
+    ext = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ext)
+    w = np.linspace(1000.0, 20000.0, 200001)
+    f = 1 + np.sin(w / 3.0) ** 2 * np.exp(-(((w - 7000) / 2000) ** 2))  # spiky, like molecular bands
+    nodes = np.geomspace(1000.0, 20000.0, 300)
+    edges = np.concatenate([[nodes[0]], 0.5 * (nodes[1:] + nodes[:-1]), [nodes[-1]]])
+    assert np.isclose(np.sum(ext.bin_mean(w, f, nodes) * np.diff(edges)), np.trapezoid(f, w), rtol=1e-6)

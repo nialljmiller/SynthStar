@@ -7,8 +7,8 @@ the E(B-V) in front of it (the 3D map at that distance; only to get its luminosi
 it where and when it really is.
 
 Gaia field: every Gaia DR3 source within RADIUS_DEG of synthstar/gaia.py (0.52 deg) of a pointing, with Gaia's
-variability tables and distances (Bailer-Jones et al. 2021; GSP-Phot where they have none). Their magnitudes are as Gaia measured them, i.e. through
-their own dust; an observation takes that dust out (the 3D map at each star's distance) and puts its own in.
+variability tables and distances (Bailer-Jones et al. 2021; GSP-Phot where they have none). Their magnitudes are as
+Gaia measured them, i.e. through their own dust; an observation takes that dust out (the 3D map at each star's distance) and puts its own in.
 
 Gaia queries are cached in data/gaia/<pointing>/ (committed), so stars can be rebuilt without the network.
 """
