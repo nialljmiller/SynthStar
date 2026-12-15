@@ -10,7 +10,7 @@
 # Once a machine's ArgusSim is also a git clone, this auto-switches it to git pull — no edit needed.
 set -uo pipefail
 
-MAC_SYN="$HOME/MESA_ARGUS"            # synthstar repo (source)  -> SynthStar@overhaul
+MAC_SYN="$HOME/MESA_ARGUS"            # synthstar repo (source)  -> SynthStar@main
 MAC_AS="$HOME/ArgusSim"               # argus_image in image_maker -> ArgusSim@image-maker
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=12 -o LogLevel=ERROR"
 
@@ -53,7 +53,7 @@ for entry in "${HOSTS[@]}"; do
   read -r host user synp asp <<<"$entry"
   echo "=== $host ==="
   $SSH "$user@$host" true 2>/dev/null || { echo "  unreachable — skip"; continue; }
-  sync_dir "$user" "$host" "$synp" overhaul "$MAC_SYN/synthstar" "$MAC_SYN/make_stars.py" "$MAC_SYN/tools"
+  sync_dir "$user" "$host" "$synp" main "$MAC_SYN/synthstar" "$MAC_SYN/make_stars.py" "$MAC_SYN/tools"
   [ "$asp" != "-" ] && sync_dir "$user" "$host" "$asp" image-maker "$MAC_AS/image_maker"
 done
 echo "=== sync complete ==="
