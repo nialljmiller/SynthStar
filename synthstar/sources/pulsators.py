@@ -19,7 +19,6 @@ def rsp_star(kinds):
         from .. import rsp
 
         rsp.build_sed_instrument()
-        rsp.PREFIX = "star_"  # the run: runs/rsp_star_<name>
         kind = kinds[k["mode"]] if isinstance(kinds, dict) else kinds
         dm = float(5 * np.log10(k["distance"]) - 5)
         target = dict(source=0, kind=kind, period=k["period"], epoch_bjd=float("nan"), dm=dm, ebv=0.0, z=k["z"],
@@ -28,7 +27,7 @@ def rsp_star(kinds):
             target["L"] = k["L"]
         else:  # L from M_G: rsp.luminosity uses G_mean - dm
             target.update(G=k["M_G"] + dm, G_mean=k["M_G"] + dm)
-        rsp.model_star(name, target)
+        rsp.model_star(name, target, prefix="star_")  # runs/rsp_star_<name>
         run = C.RUNS / f"rsp_star_{name}"
         if not (run / "pulsation.h5").exists():
             return None  # no acceptable model: runs/rsp_star_<name>/FAILED says why

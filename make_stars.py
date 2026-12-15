@@ -5,12 +5,11 @@
     python make_stars.py examples/stars/f294_field.toml examples/stars/transients.toml   # several files
     python make_stars.py examples/stars/variables.toml --only wuma_035
     python make_stars.py examples/stars/variables.toml --rebuild wuma_035  # build again (e.g. after changing its definition)
-    python make_stars.py --gaia-list 294.7844 -11.6235 --write my_field.toml --write-observation my_obs.toml
-    python make_stars.py --gaia-list 294.78 -11.62 --gaia-list 273.04 -20.71 --write s.toml --write-batch b.toml
     python make_stars.py --list                                          # every built star
 
 A star knows nothing about observing: no dust, no position in an image, no night, no instrument (observe.py adds
-those). The generators and their keys: python -m synthstar.sources. A star folder holds
+those). The generators and their keys: python -m synthstar.sources. A star file for a real field's variables is written
+by the Argus image maker: python -m argus_image.field_library --gaia-list RA DEC --write my_field.toml. A star folder holds
 
     star.toml    the definition it was built from (every key)
     meta.json    what was built: kind, engine, model parameters; real stars also position, ephemeris, sightline E(B-V)

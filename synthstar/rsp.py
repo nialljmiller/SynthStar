@@ -30,8 +30,12 @@ distance and reddening (data/<field>/field.json). For each followed star (data/<
    at every step, packed into runs/rsp_<label>/pulsation.h5.
 
 Amplitudes and light-curve shapes are predictions of the RSP models, not fitted to Gaia: the
-RRab models' rho amplitudes (~0.53 mag) are smaller than the real stars' (Gaia G ~1.1 mag),
-a known tendency of set-A models. The block's 15.3 d Type II Cepheid could not be modelled:
+M3 RRab models' rho amplitudes (~0.53 mag) are smaller than the real stars' (Gaia G ~1.1 mag). Part of
+that is the band (a model's rho amplitude is ~0.88 x its G amplitude). Measured in G (2026-12-15, docs/ASSUMPTIONS.md):
+library RRab at [M/H] -1.5 match Gaia DR3's median amplitude at periods below ~0.6 d (0.7-1.0 mag) but fall to
+0.1-0.3 mag at 0.63-0.80 d, where real RRab have ~0.4-0.5 mag; at [M/H] 0 and -0.5 they are ~0.4 mag at 0.5 d. The
+long-period and metal-rich models sit near the red edge (Teff ~6000-6100 K at minimum), where RSP's eddy viscosity
+(convection set A) damps the pulsation; changing that is a model-physics calibration, not done. The block's 15.3 d Type II Cepheid could not be modelled:
 with default and set C/D convection, gentle and strong kicks, and higher mass/viscosity, its
 envelope either cools below the opacity tables (logT < 2.7) or diverges within ~10 cycles.
 """
@@ -605,10 +609,11 @@ def period_lines(text):
             re.finditer(r"period\s+(\d+)\s+([0-9.Ee+-]+)\s+delta R\s+([0-9.Ee+-]+)", text)]
 
 
-def model_star(label, target):
-    """Model one star to runs/rsp_<label>/pulsation.h5. A star with no model gets a FAILED file instead, which is
-    final until the directory is removed (make_stars.py then reports it not built)."""
-    base = C.RUNS / f"rsp_{PREFIX}{label}"
+def model_star(label, target, prefix=None):
+    """Model one star to runs/rsp_<prefix><label>/pulsation.h5 (prefix: the cluster's PREFIX unless given; generators
+    running side by side in threads give their own). A star with no model gets a FAILED file instead, which is final
+    until the directory is removed (make_stars.py then reports it not built)."""
+    base = C.RUNS / f"rsp_{PREFIX if prefix is None else prefix}{label}"
     done = base / "pulsation.h5"
     if done.exists() or (base / "FAILED").exists():
         return
@@ -665,7 +670,7 @@ def pack(fine_dir, out, params, target):
     with h5py.File(out, "w") as f:
         f.attrs.update(label=out.parent.name, kind=target["kind"], gaia_source=target["source"],
                        gaia_period=target["period"], gaia_epoch_bjd=target["epoch_bjd"], mass=params["mass"],
-                       L=params["L"], teff_static=params["teff"], X=X, Z=params.get("z", Z), linear_period=params["linear_period"],
+                       L=params["L"], teff_static=params["teff"], X=params.get("x", X), Z=params.get("z", Z), linear_period=params["linear_period"],
                        nonlinear_period=params.get("nonlinear_period", np.nan), distance_modulus=target.get("dm", DM),
                        ebv=target.get("ebv", EBV),
                        flux_units="erg s^-1 cm^-2 A^-1 (f_lambda at 10 pc)")

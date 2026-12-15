@@ -110,12 +110,29 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
 - **Pulsators** (`synthstar/rsp.py`): MESA RSP models whose linear period of the star's own mode is tuned to the
   Gaia (or ASAS-SN) period, run to the limit cycle, then one cycle with an SED every ≤ 25 s from MESA's colors module.
   Placed on the night with the catalogue period and epoch, so the timing of each maximum is a prediction with the
-  catalogue's propagated uncertainty. Amplitudes and shapes are the models' predictions, not fitted. Mass assumptions
+  catalogue's propagated uncertainty. Amplitudes and shapes are the models' predictions, not fitted. RR Lyrae
+  amplitudes, checked 2026-12-15 in Gaia G against 40,000 Gaia DR3 RR Lyrae (median peak-to-peak G per 0.05 d of
+  period): the library's RRab at [M/H] -1.5 give 1.05, 0.87, 0.72, 0.64, 0.49 mag at 0.44, 0.47, 0.50, 0.56, 0.60 d
+  (Gaia 0.82, 0.90, 0.82, 0.69, 0.51-0.69: close), but 0.28, 0.18, 0.24, 0.12 mag at 0.63, 0.69, 0.74, 0.80 d (Gaia
+  0.51, 0.53, 0.50, 0.40: two to three times too small); at [M/H] 0 and -0.5 the 0.50-0.51 d models give 0.38-0.49
+  mag. The ten Gaia RRab modelled as themselves (`gaia_*`) give 0.37-1.22 mag against their own Gaia 0.34-1.19 mag
+  (median ratio 0.83, but not correlated star by star). The small amplitudes are the models' (bolometric amplitude
+  equals the G amplitude to 0.1 mag, so neither the bolometric correction nor the atmosphere grid causes them): those
+  models end up near the red edge of the instability strip, where RSP's convection set A damps the pulsation. In the
+  Argus bands a model's blue (beta) amplitude is ~1.3x and its red (rho) amplitude ~0.88x its G amplitude. Mass assumptions
   by class: RR Lyrae from [M/H]; classical Cepheids from the Bono et al. (2000) mass–luminosity relation; Type II
   Cepheids 0.55 M☉; HADS from the Gaia FLAME mass, radiative (convection off).
 - **Eclipsing binaries** (`synthstar/binary.py`): PHOEBE 2 with MESA-atmosphere SEDs, timed and shaped by Gaia's
   eclipsing-binary model (and its NSS orbit when it has one); masses from a main-sequence relation; scaled to Gaia's
-  out-of-eclipse G.
+  out-of-eclipse G. Eclipse colours: each component keeps its own spectrum, so the colour change from one star hiding
+  the other is modelled; only each component's visible fraction comes from PHOEBE in BP and RP and is interpolated
+  between their pivot wavelengths (510 and 777 nm), held at the BP value below 510 nm (the Argus blue band) and at the
+  RP value above 777 nm. PHOEBE runs with blackbody intensities and the same (default, manual) limb darkening in
+  both bands, so BP and RP visible fractions differ only through temperature differences across each star's surface
+  (gravity darkening), and the colour PHOEBE adds is small. What is missing is real limb darkening, which is stronger
+  in the blue: a real eclipse is somewhat deeper in Argus blue than modelled (by a few per cent of the depth; a
+  literature-level estimate, not computed here). A fix needs wavelength-dependent limb darkening (PHOEBE model
+  atmospheres or per-band coefficients), not a change to the BP/RP interpolation.
 - **Stars made from parameters** (`make_stars.py`; `synthstar/sources/`, `python -m synthstar.sources`): defined
   entirely by the star file's keys, with no Gaia input and no dust.
   - Periodic: MESA RSP pulsators (RR Lyrae, Cepheids, Type II Cepheids, HADS) tuned to the given period, at the given L
@@ -132,7 +149,7 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   - Transients are left out of the reference night, so they are not in hdps's reference coadds.
 - **Variables not modelled** (held constant at their Gaia mean): double-mode pulsators, non-radial pulsators,
   long-period, rotational, eruptive and stochastic variables, and any star whose model failed to reproduce its
-  catalogue period or eclipses. `make_stars.py --gaia-list RA DEC` gives the reason per star.
+  catalogue period or eclipses. `python -m argus_image.field_library --gaia-list RA DEC` (Argus image maker) gives the reason per star.
 - **Synthetic fields** (`[stars] layout = "random"`): every star of a Gaia field set, placed uniformly at random
   within 0.12 deg of the pointing at its own distance, its own dust taken out and the dust in front of it at the new
   position put in; every star constant; the pointing's night and sky.

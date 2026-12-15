@@ -210,7 +210,7 @@ cached in `data/gaia/`). The dust maps are local: `bash tools/fetch_dust.sh` onc
 ### Real fields
 
 ```bash
-python make_stars.py --gaia-list 294.7844 -11.6235 --write my_field.toml --write-observation my_obs.toml
+python -m argus_image.field_library --gaia-list 294.7844 -11.6235 --write my_field.toml --write-observation my_obs.toml  # Argus image maker
 python make_stars.py my_field.toml        # the field's stars as a set + each variable that can be modelled
 python observe.py my_obs.toml             # layout "real"; each real variable placed by name only; date "auto"
 ```
@@ -327,8 +327,8 @@ An observation batch only names stars, so build them first (`example_sweep.toml`
 `transients.toml`). Each observation is written to `outputs/batch_<batch>/runs/<name>.toml` before it runs, and can be
 rerun on its own with `observe.py`; a rerun of the batch skips observations already done.
 
-`make_stars.py --gaia-list RA DEC [--gaia-list RA DEC ...] --write stars.toml --write-batch batch.toml` writes the
-star file and the observation batch for any number of real fields.
+`python -m argus_image.field_library --gaia-list RA DEC [--gaia-list RA DEC ...] --write stars.toml --write-batch batch.toml`
+(in the Argus image maker, ArgusSim `image_maker/`) writes the star file and the observation batch for any number of real fields.
 
 ### Live notebook
 

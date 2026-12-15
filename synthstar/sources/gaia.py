@@ -6,8 +6,8 @@ the E(B-V) in front of it (the 3D map at that distance; only to get its luminosi
 10 pc like every star's; its sky position, ephemeris and sightline E(B-V) are kept (`real`) so an observation can put
 it where and when it really is.
 
-Gaia field: every Gaia DR3 source within 0.12 deg of a pointing, with Gaia's variability tables and distances
-(Bailer-Jones et al. 2021; GSP-Phot where they have none). Their magnitudes are as Gaia measured them, i.e. through
+Gaia field: every Gaia DR3 source within RADIUS_DEG of synthstar/gaia.py (0.52 deg) of a pointing, with Gaia's
+variability tables and distances (Bailer-Jones et al. 2021; GSP-Phot where they have none). Their magnitudes are as Gaia measured them, i.e. through
 their own dust; an observation takes that dust out (the 3D map at each star's distance) and puts its own in.
 
 Gaia queries are cached in data/gaia/<pointing>/ (committed), so stars can be rebuilt without the network.
@@ -90,8 +90,7 @@ def make_variable(folder, k, name):
         how = "; ".join(info[key] for key in ("route", "light_curve_check", "distance_check") if key in info)
     else:
         rsp.build_sed_instrument()
-        rsp.PREFIX = "gaia_"  # the run: runs/rsp_gaia_G<source>
-        rsp.model_star(f"G{k['source']}", target)
+        rsp.model_star(f"G{k['source']}", target, prefix="gaia_")  # runs/rsp_gaia_G<source>
         if not (run / "pulsation.h5").exists():
             return None  # runs/rsp_gaia_G<source>/FAILED says why
         q = json.loads((run / "params.json").read_text())
@@ -128,7 +127,8 @@ def make_field(folder, k, name):
 GENERATORS = [
     Generator("Gaia variable", "periodic", "MESA RSP / PHOEBE",
               "a real Gaia DR3 variable modelled as itself, keeping its own sky position, ephemeris and sightline "
-              "E(B-V) (python make_stars.py --gaia-list RA DEC lists those that can be modelled)",
+              "E(B-V) (the Argus image maker's python -m argus_image.field_library --gaia-list RA DEC lists those that can be "
+              "modelled)",
               dict(source=(REQUIRED, "Gaia DR3 source_id"),
                    try_rrd=(False, "attempt a double-mode RR Lyrae (no stable solution found so far)")),
               make_variable, "Gaia DR3; synthstar/gaia.py", prepare=prepare_variable),
