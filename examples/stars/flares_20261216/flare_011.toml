@@ -1,0 +1,609 @@
+# Flare-star coverage templates; not population weights.
+
+[[star]]
+name = "libin_flare_d16ae64f4c1cee"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3351.7
+logg = 4.903
+mh = 0.0
+radius_rsun = 0.3297
+days = 10.0
+rate33 = 0.02775
+alpha = 1.966
+e_min = 4.636e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2096000
+
+[[star]]
+name = "libin_flare_177327df0e1665"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2826.1
+logg = 5.169
+mh = 0.0
+radius_rsun = 0.1394
+days = 10.0
+rate33 = 0.1257
+alpha = 2.099
+e_min = 3.499e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2097000
+
+[[star]]
+name = "libin_flare_c46fba6707dd86"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2695.9
+logg = 5.226
+mh = 0.0
+radius_rsun = 0.1216
+days = 10.0
+rate33 = 0.007539
+alpha = 1.761
+e_min = 1e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2098000
+
+[[star]]
+name = "libin_flare_395357c9cebffd"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3219.6
+logg = 4.923
+mh = 0.0
+radius_rsun = 0.278
+days = 10.0
+rate33 = 0.1037
+alpha = 2.3
+e_min = 5.072e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2099000
+
+[[star]]
+name = "libin_flare_69173d49ae121d"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3122.3
+logg = 5.017
+mh = 0.0
+radius_rsun = 0.2233
+days = 10.0
+rate33 = 0.013
+alpha = 2.002
+e_min = 2.63e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2100000
+
+[[star]]
+name = "libin_flare_ee8d9b20f44460"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2796.5
+logg = 5.179
+mh = 0.0
+radius_rsun = 0.1348
+days = 10.0
+rate33 = 0.05981
+alpha = 1.91
+e_min = 7.735e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2101000
+
+[[star]]
+name = "libin_flare_b88f5e5138d83e"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2931.3
+logg = 5.141
+mh = 0.0
+radius_rsun = 0.1564
+days = 10.0
+rate33 = 0.01607
+alpha = 2.204
+e_min = 8.512e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2102000
+
+[[star]]
+name = "libin_flare_9e39648c140cdb"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3256.5
+logg = 4.917
+mh = 0.0
+radius_rsun = 0.2939
+days = 10.0
+rate33 = 0.2176
+alpha = 1.707
+e_min = 1.184e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2103000
+
+[[star]]
+name = "libin_flare_9a4e0d430f605c"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3333.7
+logg = 4.906
+mh = 0.0
+radius_rsun = 0.3229
+days = 10.0
+rate33 = 0.005989
+alpha = 2.197
+e_min = 3.628e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2104000
+
+[[star]]
+name = "libin_flare_ce9f3c5a0a76a4"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3006.8
+logg = 5.095
+mh = 0.0
+radius_rsun = 0.1785
+days = 10.0
+rate33 = 0.07908
+alpha = 1.72
+e_min = 3.153e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2105000
+
+[[star]]
+name = "libin_flare_fcc1136064e2c3"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2714.5
+logg = 5.218
+mh = 0.0
+radius_rsun = 0.1234
+days = 10.0
+rate33 = 0.03517
+alpha = 2.075
+e_min = 9.931e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2106000
+
+[[star]]
+name = "libin_flare_6ac9c86643f035"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3038.3
+logg = 5.076
+mh = 0.0
+radius_rsun = 0.1887
+days = 10.0
+rate33 = 0.1634
+alpha = 1.841
+e_min = 1.714e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2107000
+
+[[star]]
+name = "libin_flare_1f5bf44b53f3b4"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3143.9
+logg = 4.994
+mh = 0.0
+radius_rsun = 0.2349
+days = 10.0
+rate33 = 0.02107
+alpha = 1.817
+e_min = 1.237e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2108000
+
+[[star]]
+name = "libin_flare_b90198bf84e324"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2618.9
+logg = 5.254
+mh = 0.0
+radius_rsun = 0.1156
+days = 10.0
+rate33 = 0.2739
+alpha = 2.253
+e_min = 9.855e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2109000
+
+[[star]]
+name = "libin_flare_415a661638ebed"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2909.9
+logg = 5.147
+mh = 0.0
+radius_rsun = 0.1526
+days = 10.0
+rate33 = 0.01
+alpha = 1.937
+e_min = 1.315e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2110000
+
+[[star]]
+name = "libin_flare_cb0d84337c686c"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3433.9
+logg = 4.881
+mh = 0.0
+radius_rsun = 0.3665
+days = 10.0
+rate33 = 0.04719
+alpha = 2.13
+e_min = 1.611e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2111000
+
+[[star]]
+name = "libin_flare_26039be3326888"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3414.5
+logg = 4.894
+mh = 0.0
+radius_rsun = 0.3546
+days = 10.0
+rate33 = 0.01084
+alpha = 1.747
+e_min = 1e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2112000
+
+[[star]]
+name = "libin_flare_c1908cbcc71560"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2876.2
+logg = 5.156
+mh = 0.0
+radius_rsun = 0.1472
+days = 10.0
+rate33 = 0.04367
+alpha = 2.164
+e_min = 1.702e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2113000
+
+[[star]]
+name = "libin_flare_43c9828f665292"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2639.1
+logg = 5.25
+mh = 0.0
+radius_rsun = 0.1167
+days = 10.0
+rate33 = 0.022
+alpha = 1.87
+e_min = 1.952e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2114000
+
+[[star]]
+name = "libin_flare_d211351d611b05"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3176.8
+logg = 4.959
+mh = 0.0
+radius_rsun = 0.2536
+days = 10.0
+rate33 = 0.2609
+alpha = 2.043
+e_min = 5.887e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2115000
+
+[[star]]
+name = "libin_flare_bf4e3c9d6d44f4"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3059.5
+logg = 5.063
+mh = 0.0
+radius_rsun = 0.1958
+days = 10.0
+rate33 = 0.03815
+alpha = 2.259
+e_min = 2.082e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2116000
+
+[[star]]
+name = "libin_flare_60859f6ddadb02"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2746.4
+logg = 5.203
+mh = 0.0
+radius_rsun = 0.127
+days = 10.0
+rate33 = 0.1513
+alpha = 1.802
+e_min = 1.276e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2117000
+
+[[star]]
+name = "libin_flare_b64a65816674f0"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2988.1
+logg = 5.107
+mh = 0.0
+radius_rsun = 0.1727
+days = 10.0
+rate33 = 0.006262
+alpha = 2.139
+e_min = 2.836e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2118000
+
+[[star]]
+name = "libin_flare_b5d81dca36e8e3"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3299.3
+logg = 4.911
+mh = 0.0
+radius_rsun = 0.3104
+days = 10.0
+rate33 = 0.07543
+alpha = 1.926
+e_min = 1.078e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2119000
+
+[[star]]
+name = "libin_flare_c4c53b696ffc1c"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3276.8
+logg = 4.914
+mh = 0.0
+radius_rsun = 0.3024
+days = 10.0
+rate33 = 0.01737
+alpha = 2.089
+e_min = 5.52e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2120000
+
+[[star]]
+name = "libin_flare_663d468dcba391"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2964.2
+logg = 5.121
+mh = 0.0
+radius_rsun = 0.1656
+days = 10.0
+rate33 = 0.2008
+alpha = 1.978
+e_min = 3.729e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2121000
+
+[[star]]
+name = "libin_flare_a147f55d3d8f9c"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2777.1
+logg = 5.189
+mh = 0.0
+radius_rsun = 0.1317
+days = 10.0
+rate33 = 0.01364
+alpha = 2.294
+e_min = 1.044e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2122000
+
+[[star]]
+name = "libin_flare_a26b8c03eeb716"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3088.7
+logg = 5.044
+mh = 0.0
+radius_rsun = 0.2078
+days = 10.0
+rate33 = 0.05725
+alpha = 1.776
+e_min = 3.155e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2123000
+
+[[star]]
+name = "libin_flare_bf7e5264fa6f05"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3200.9
+logg = 4.934
+mh = 0.0
+radius_rsun = 0.2682
+days = 10.0
+rate33 = 0.008138
+alpha = 1.882
+e_min = 1e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2124000
+
+[[star]]
+name = "libin_flare_d377caaf04a42a"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2661.5
+logg = 5.241
+mh = 0.0
+radius_rsun = 0.1185
+days = 10.0
+rate33 = 0.09557
+alpha = 2.034
+e_min = 2.177e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2125000
+
+[[star]]
+name = "libin_flare_7c3c93c6fc0428"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 2847.4
+logg = 5.163
+mh = 0.0
+radius_rsun = 0.1427
+days = 10.0
+rate33 = 0.0291
+alpha = 1.679
+e_min = 1e+30
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2126000
+
+[[star]]
+name = "libin_flare_cba2038ecc86d0"
+generator = "flare star"
+host_type = "mid_late_M"
+teff = 3383.6
+logg = 4.898
+mh = 0.0
+radius_rsun = 0.3421
+days = 10.0
+rate33 = 0.1202
+alpha = 2.238
+e_min = 4.923e+31
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Jackman 2021 (M3-M5: 0.5 yr), Howard 2019 (M3: 12 d, M4: 30.8 d), Medina et al. 2020 (active mid-M); alpha: Hawley 2014 (1.67-2.32), Medina 2020 (1.98), Howard 2019 (1.97-2.25), Jackman 2021 (2.09); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 2127000

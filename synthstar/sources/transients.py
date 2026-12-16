@@ -19,6 +19,14 @@ def dwarf_nova(folder, k, name):
                              k["tau_decay"], k["r_out"], k["t_wd"], k["m_wd"], k["incl"])
 
 
+def flare_star(folder, k, name):
+    from .. import flares
+    return flares.make_flare_star(folder / "sed.h5", k["host_type"], k["teff"], k["logg"], k["mh"], k["radius_rsun"],
+                                  k["days"], k["seed"], k["rate33"], k["alpha"], k["e_min"], k["e_max"],
+                                  k["fwhm_e33_min"], k["fwhm_slope"], k["fwhm_scatter"], k["t_peak_k"], k["t_peak_slope"],
+                                  k["t_peak_scatter"], k["t_end_k"], k["t_end_scatter"], k["sources"])
+
+
 GENERATORS = [
     Generator("supernova", "transient", "sncosmo",
               "any sncosmo model (python -m synthstar.transients --list), rest frame at 10 pc, scaled to a peak absolute "
@@ -55,4 +63,30 @@ GENERATORS = [
                    m_wd=(0.8, "white-dwarf mass (Msun)"),
                    incl=(60.0, "inclination (deg)")),
               dwarf_nova, "Shakura & Sunyaev 1973; Frank, King & Raine 2002; Nauenberg 1972"),
+    Generator("flare star", "transient", "blackbody flares",
+              "a quiet star (atmosphere grid) flaring at random over `days`: each flare a blackbody patch whose share of "
+              "the disc follows the Tovar Mendoza et al. 2022 shape and whose temperature cools as it fades; energies "
+              "from a power law, widths from energy; the quiet star before, between and after the flares; at 10 pc. "
+              "Not averaged over an exposure (the image maker does that); no hydrogen emission lines (synthstar/flares.py)",
+              dict(host_type=(REQUIRED, "early_M, mid_late_M, K or sun_like (a label; the physics is in the other keys)"),
+                   teff=(REQUIRED, "host effective temperature (K)"),
+                   logg=(REQUIRED, "host log g (cgs)"),
+                   mh=(0.0, "host [M/H]"),
+                   radius_rsun=(REQUIRED, "host radius (Rsun)"),
+                   days=(10.0, "model span (days); quiet light outside the flares"),
+                   seed=(REQUIRED, "random seed of the flare draw"),
+                   rate33=(REQUIRED, "flares per day with bolometric energy above 1e33 erg"),
+                   alpha=(REQUIRED, "power-law index of dN/dE ~ E^-alpha"),
+                   e_min=(REQUIRED, "smallest bolometric flare energy (erg)"),
+                   e_max=(REQUIRED, "largest bolometric flare energy (erg)"),
+                   fwhm_e33_min=(REQUIRED, "true FWHM (minutes) of a 1e33 erg flare"),
+                   fwhm_slope=(REQUIRED, "FWHM ~ E^fwhm_slope"),
+                   fwhm_scatter=(0.2, "scatter of log10 FWHM (dex)"),
+                   t_peak_k=(14000.0, "median blackbody temperature at the peak of a 1e34 erg flare (K; Howard et al. 2020)"),
+                   t_peak_slope=(0.128, "T_peak ~ E^t_peak_slope (Howard et al. 2020, Table 2)"),
+                   t_peak_scatter=(0.14, "scatter of log10 T_peak (dex)"),
+                   t_end_k=(8000.0, "temperature as a flare fades (K; Kowalski et al. 2013)"),
+                   t_end_scatter=(600.0, "scatter of t_end_k (K)"),
+                   sources=("", "references of the drawn parameters")),
+              flare_star, "Tovar Mendoza et al. 2022; Shibayama et al. 2013; see sources"),
 ]

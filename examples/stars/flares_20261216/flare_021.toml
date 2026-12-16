@@ -1,0 +1,609 @@
+# Flare-star coverage templates; not population weights.
+
+[[star]]
+name = "libin_flare_fe4be4afdc8064"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5781.3
+logg = 4.424
+mh = 0.0
+radius_rsun = 1.0179
+days = 10.0
+rate33 = 0.00345
+alpha = 1.99
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4032003
+
+[[star]]
+name = "libin_flare_6208e65c586620"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5336.3
+logg = 4.543
+mh = 0.0
+radius_rsun = 0.8369
+days = 10.0
+rate33 = 0.0001333
+alpha = 2.649
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4033038
+
+[[star]]
+name = "libin_flare_2349e01c427b85"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5483.3
+logg = 4.489
+mh = 0.0
+radius_rsun = 0.9146
+days = 10.0
+rate33 = 0.00208
+alpha = 1.577
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4034176
+
+[[star]]
+name = "libin_flare_957e92101b306e"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5995.2
+logg = 4.356
+mh = 0.0
+radius_rsun = 1.1442
+days = 10.0
+rate33 = 0.0003079
+alpha = 2.162
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4035000
+
+[[star]]
+name = "libin_flare_6db24d68d1f90d"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5898.0
+logg = 4.39
+mh = 0.0
+radius_rsun = 1.0815
+days = 10.0
+rate33 = 0.000837
+alpha = 2.542
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4036447
+
+[[star]]
+name = "libin_flare_29be5bdc33d713"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5584.3
+logg = 4.474
+mh = 0.0
+radius_rsun = 0.942
+days = 10.0
+rate33 = 0.0004657
+alpha = 1.815
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4037173
+
+[[star]]
+name = "libin_flare_219d3c3d5e602b"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5414.1
+logg = 4.516
+mh = 0.0
+radius_rsun = 0.8733
+days = 10.0
+rate33 = 0.007266
+alpha = 2.28
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4038006
+
+[[star]]
+name = "libin_flare_8f68246e103386"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5707.3
+logg = 4.434
+mh = 0.0
+radius_rsun = 0.9985
+days = 10.0
+rate33 = 7.47e-05
+alpha = 1.777
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4039397
+
+[[star]]
+name = "libin_flare_f70bd9c68413ab"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5666.0
+logg = 4.446
+mh = 0.0
+radius_rsun = 0.9812
+days = 10.0
+rate33 = 0.001525
+alpha = 2.364
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4040007
+
+[[star]]
+name = "libin_flare_dd499312fac6d6"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5454.8
+logg = 4.5
+mh = 0.0
+radius_rsun = 0.8982
+days = 10.0
+rate33 = 0.0002165
+alpha = 1.676
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4041266
+
+[[star]]
+name = "libin_flare_672ba540676099"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5625.0
+logg = 4.462
+mh = 0.0
+radius_rsun = 0.9606
+days = 10.0
+rate33 = 0.004904
+alpha = 2.401
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4042011
+
+[[star]]
+name = "libin_flare_8ddd54674eb620"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5856.8
+logg = 4.401
+mh = 0.0
+radius_rsun = 1.0582
+days = 10.0
+rate33 = 0.0001819
+alpha = 1.938
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4043036
+
+[[star]]
+name = "libin_flare_d0e6bac65155b8"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5954.7
+logg = 4.371
+mh = 0.0
+radius_rsun = 1.1171
+days = 10.0
+rate33 = 0.005328
+alpha = 1.566
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4044026
+
+[[star]]
+name = "libin_flare_9fad99d1e3ebcb"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5524.7
+logg = 4.484
+mh = 0.0
+radius_rsun = 0.9223
+days = 10.0
+rate33 = 5.252e-05
+alpha = 2.191
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4049027
+
+[[star]]
+name = "libin_flare_f179518d055887"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5377.7
+logg = 4.531
+mh = 0.0
+radius_rsun = 0.8521
+days = 10.0
+rate33 = 0.001189
+alpha = 2.054
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4046081
+
+[[star]]
+name = "libin_flare_90f6daa4293d1f"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5740.7
+logg = 4.43
+mh = 0.0
+radius_rsun = 1.0061
+days = 10.0
+rate33 = 0.0006354
+alpha = 2.603
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4047218
+
+[[star]]
+name = "libin_flare_7ee1343ca94b71"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5772.8
+logg = 4.427
+mh = 0.0
+radius_rsun = 1.0134
+days = 10.0
+rate33 = 0.001067
+alpha = 1.724
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4048091
+
+[[star]]
+name = "libin_flare_2d38d4f271832b"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5348.2
+logg = 4.54
+mh = 0.0
+radius_rsun = 0.8413
+days = 10.0
+rate33 = 0.0005085
+alpha = 2.337
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4049027
+
+[[star]]
+name = "libin_flare_ad4042990d9c20"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5562.2
+logg = 4.479
+mh = 0.0
+radius_rsun = 0.9323
+days = 10.0
+rate33 = 0.006518
+alpha = 1.911
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4050019
+
+[[star]]
+name = "libin_flare_f5005781001f16"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5919.8
+logg = 4.383
+mh = 0.0
+radius_rsun = 1.0941
+days = 10.0
+rate33 = 5.98e-05
+alpha = 2.449
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4051657
+
+[[star]]
+name = "libin_flare_36624adf95dc3f"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5842.3
+logg = 4.406
+mh = 0.0
+radius_rsun = 1.0504
+days = 10.0
+rate33 = 0.004311
+alpha = 2.221
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4052036
+
+[[star]]
+name = "libin_flare_69bd4f30496b99"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5636.5
+logg = 4.458
+mh = 0.0
+radius_rsun = 0.9659
+days = 10.0
+rate33 = 0.0001486
+alpha = 1.522
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4053344
+
+[[star]]
+name = "libin_flare_466cfd7b28a886"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5445.8
+logg = 4.503
+mh = 0.0
+radius_rsun = 0.8927
+days = 10.0
+rate33 = 0.001905
+alpha = 2.559
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4054012
+
+[[star]]
+name = "libin_flare_0db8de15a8a4dc"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5672.1
+logg = 4.443
+mh = 0.0
+radius_rsun = 0.9854
+days = 10.0
+rate33 = 0.0002415
+alpha = 2.084
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4055140
+
+[[star]]
+name = "libin_flare_dcee3da7994551"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5719.0
+logg = 4.432
+mh = 0.0
+radius_rsun = 1.0017
+days = 10.0
+rate33 = 0.008895
+alpha = 2.698
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4056028
+
+[[star]]
+name = "libin_flare_cbb13a06ab55e3"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5399.8
+logg = 4.522
+mh = 0.0
+radius_rsun = 0.8647
+days = 10.0
+rate33 = 8.5e-05
+alpha = 1.963
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4057343
+
+[[star]]
+name = "libin_flare_bcfad853974e02"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5590.5
+logg = 4.472
+mh = 0.0
+radius_rsun = 0.9448
+days = 10.0
+rate33 = 0.0007506
+alpha = 2.135
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4058043
+
+[[star]]
+name = "libin_flare_2491f9beb42170"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5889.2
+logg = 4.392
+mh = 0.0
+radius_rsun = 1.0765
+days = 10.0
+rate33 = 0.000373
+alpha = 1.626
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4060440
+
+[[star]]
+name = "libin_flare_f4be53c5dab745"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5965.9
+logg = 4.366
+mh = 0.0
+radius_rsun = 1.125
+days = 10.0
+rate33 = 0.002599
+alpha = 1.845
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4060000
+
+[[star]]
+name = "libin_flare_9e187b2ae3b4d0"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5515.5
+logg = 4.485
+mh = 0.0
+radius_rsun = 0.9206
+days = 10.0
+rate33 = 0.0003432
+alpha = 2.498
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4061029
+
+[[star]]
+name = "libin_flare_20d9b5b0f41833"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5301.5
+logg = 4.553
+mh = 0.0
+radius_rsun = 0.8243
+days = 10.0
+rate33 = 0.003031
+alpha = 1.733
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4062011
+
+[[star]]
+name = "libin_flare_a5ccb6df613edc"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5818.9
+logg = 4.413
+mh = 0.0
+radius_rsun = 1.0378
+days = 10.0
+rate33 = 0.000109
+alpha = 2.31
+e_min = 1e+33
+e_max = 7.943282347242789e+36
+fwhm_e33_min = 3.05
+fwhm_slope = 0.39
+fwhm_scatter = 0.3
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: FWHM 8.2 min at 10^34.1 erg (median of Howard et al. 2019 Table 1 rows) x E^0.39 (Howard 2019; Maehara et al. 2015), scatter 0.3 dex"
+seed = 4063174
