@@ -90,6 +90,10 @@ T_END_CLIP = (4900.0, 9500.0)    # K: Kowalski et al. 2013 gradual-decay tempera
 T_SLOPE_FROM = 1e33              # erg: Howard et al. 2020's temperature-energy relation is for superflares (97% of their
 #                                  flares above 1e33 erg); smaller flares keep the 1e33 erg value (about 10,400 K median,
 #                                  inside Kowalski et al. 2013's 9,000-14,000 K peaks)
+X_MAX = 0.1                      # largest share of the visible disc a flare covers at its peak: about the smallest of
+#                                  the 11-32% the most extreme measured flare needed (Schmidt et al. 2014, ultracool
+#                                  dwarf, 16,000-10,000 K); measured M-dwarf flares cover 0.002-0.5% (Kowalski et al.
+#                                  2013), about 1% for the hottest
 FWHM_MIN_S = 20.0                # s: shortest published flare FWHM found (0.34 min, Howard & MacGregor 2022, 20 s TESS)
 
 
@@ -136,12 +140,22 @@ _S = _template(_X) / PEAK
 
 def _components(flares, radius_cm):
     """Per component: (t_peak, fwhm, X at its peak, T_peak, T_end, which flare); X from its energy,
-    E = pi R^2 sigma X_peak integral s T(s)^4 dt (the patch radiating as a blackbody)."""
+    E = pi R^2 sigma X_peak integral s T(s)^4 dt (the patch radiating as a blackbody). A component whose X would exceed
+    X_MAX is made longer instead (all its peaks' FWHM x f, X / f, same energy, same peak times): on the smallest stars the width-energy
+    relation (from flares on K and early-M stars) would otherwise give large flares unmeasured areas."""
     out = []
     for i, parts in enumerate(flares):
+        c = []
         for t, fwhm, e, tp, te in parts:
             integral = np.trapezoid(_S * temperature(_S, tp, te) ** 4, _X) / WIDTH * fwhm * DAY
-            out.append((t, fwhm, e / (np.pi * radius_cm ** 2 * SIGMA_SB * integral), tp, te, i))
+            c.append([t, fwhm, e / (np.pi * radius_cm ** 2 * SIGMA_SB * integral), tp, te, i])
+        for _ in range(20):  # the whole flare (all its peaks together) at most X_MAX: widen all its peaks alike
+            top = max(sum(x * shape(np.array([q[0]]), t, w)[0] for t, w, x, *_ in c) for q in c)
+            if top <= X_MAX * 1.001:
+                break
+            for q in c:
+                q[1], q[2] = q[1] * top / X_MAX, q[2] * X_MAX / top
+        out += [tuple(q) for q in c]
     return out
 
 
@@ -266,10 +280,14 @@ def make_flare_star(out, host_type, teff, logg, mh, radius_rsun, days, seed, rat
                  quiet_rho=argus_ab(q10, "rho"), brightest_beta=argus_ab(brightest, "beta"),
                  brightest_rho=argus_ab(brightest, "rho"), n_flares=len(flares),
                  flare_t_peak_days=[float(p[0][0]) for p in flares], flare_energy_erg=[float(e) for e in energies],
-                 flare_fwhm_min=[float(p[0][1] * 1440) for p in flares], flare_n_peaks=[len(p) for p in flares],
+                 flare_fwhm_min=[float(next(c[1] for c in comps if c[5] == i) * 1440) for i in range(len(flares))],
+                 flare_n_peaks=[len(p) for p in flares],
                  flare_t_peak_k=[p[0][3] for p in flares], flare_t_end_k=[p[0][4] for p in flares],
                  max_covered=float(covered.max()), averaged_over_exposure=False, balmer_emission=False,
                  params=f"{host_type} host {teff:g} K, log g {logg:g}, [M/H] {mh:g}, R {radius_rsun:g} Rsun; "
                         f"{len(flares)} flares in {days:g} d ({rate33:.3g}/d above 1e33 erg, alpha {alpha:g}, "
                         f"{e_min:.3g} to {e_max:.3g} erg); seed {seed}")
+    stretched = [i for i, parts in enumerate(flares) if next(c[1] for c in comps if c[5] == i) > parts[0][1] * 1.0001]
+    if stretched:  # only where it applies, so stars without such flares are unchanged
+        attrs["flare_lengthened_for_area"] = stretched
     return write(out, WAVE, time, flux, attrs)
