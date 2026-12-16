@@ -56,6 +56,25 @@ Going forward each design point records the Sobol seed and row it came from (`dr
 `tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
 A new plan must get a new file name; the existing one stays as it is.
 
+## Microlensing of ordinary stars (`libin_ulens_*`), 2026-12-16
+
+The `libin_microlensing_*` sources are MESA templates picked by Gaia BP-RP alone (median absolute rho -0.1, mostly
+giants), so placed at distances drawn from the Galaxy's star density they come out far too bright. `libin_ulens_*`
+(generator `microlensing star`, `make_microlensing_star` in `synthstar/transients.py`) uses the same lens, time steps
+and blend rule, light = (fs A + 1 - fs) x the star, but the star is a spectrum from the atmosphere grid
+(`Kurucz2003all_BT-Settl`) of a given type, Teff, log g and radius at 10 pc; the star is the whole baseline light,
+the lensed source fs of it. meta.json carries the star's parameters, its type and its quiet absolute G (Vega), beta and
+rho (AB). The 1024 design points (as many as `libin_microlensing`; event parameters over the same ranges) are
+`data/library/ulens_20261216.json`, made by `tools/ulens_library.py` from two committed inputs
+(`ulens_census_20pc.csv`, `ulens_parsec_evolved.csv`). The number per type is the share **per unit volume**, because
+the image maker draws each template's distance from the Juric et al. (2008) density: main-sequence F/G/K/M split as
+in the 20 pc census (Kirkpatrick et al. 2024; 38 F, 41 G, 125 K, 804 M), subgiants 1.1% (Reylé et al. 2021, 10 pc:
+12), giants 0.40% (Golovin et al. 2023, CNS5 25 pc: 4); white dwarfs, L/T/Y dwarfs and A stars excluded (the design
+file says why). Dwarf radius, mass and log g from Mamajek's sequence; subgiants and giants along a PARSEC isochrone
+(solar, 3.2 Gyr). Most M-dwarf events are too faint to be seen at the distances drawn: an estimate (not the image
+maker's rule; peak rho brighter than 16, at least 0.1 mag, along l 33.4, b +38.7) gives 4.4% of draws detectable
+overall and 0.6% for M dwarfs, so the image maker discards many of these templates.
+
 ## General Argus stellar library: Newton expansion, 2026-10-19
 
 Goal: reusable intrinsic MESA models from which to synthesize observed Argus fields.

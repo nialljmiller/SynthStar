@@ -1,0 +1,449 @@
+# Microlensing of ordinary stars; templates per type = share per unit volume.
+
+[[star]]
+name = "libin_ulens_ed5c73a4328e49"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3629.5
+logg = 4.742
+mh = 0.0
+radius_rsun = 0.48645
+tE = 15.9029
+u0 = 0.00810721
+rho = 0.00133754
+fs = 0.0189631
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_2c9dc080415617"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 2856.2
+logg = 5.161
+mh = 0.0
+radius_rsun = 0.14403
+tE = 0.0415883
+u0 = 0.313452
+rho = 0.0
+fs = 0.264636
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_afd4557efd8e6a"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3135.7
+logg = 5.003
+mh = 0.0
+radius_rsun = 0.2304
+tE = 57.2661
+u0 = 0.00298298
+rho = 0.0172186
+fs = 0.857047
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_214b3f908d63b8"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3256.0
+logg = 4.917
+mh = 0.0
+radius_rsun = 0.29373
+tE = 0.172714
+u0 = 0.855249
+rho = 1.15323e-05
+fs = 0.0592499
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_34f9ef55e5ced2"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3225.8
+logg = 4.922
+mh = 0.0
+radius_rsun = 0.28062
+tE = 3.4714
+u0 = 0.00639338
+rho = 0.0
+fs = 0.333606
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_cec0b205d550d0"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3149.2
+logg = 4.989
+mh = 0.0
+radius_rsun = 0.23777
+tE = 0.0127384
+u0 = 0.637896
+rho = 0.00402538
+fs = 0.0482151
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_69d2cd89a50af2"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 2700.1
+logg = 5.225
+mh = 0.0
+radius_rsun = 0.12198
+tE = 186.919
+u0 = 0.0173755
+rho = 3.46971e-05
+fs = 0.0148628
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_a8d4fbacb3e514"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3824.7
+logg = 4.669
+mh = 0.0
+radius_rsun = 0.5737
+tE = 0.791096
+u0 = 0.233798
+rho = 0.00470132
+fs = 0.106594
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_433360cc4e8b0f"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3466.2
+logg = 4.801
+mh = 0.0
+radius_rsun = 0.41483
+tE = 94.9
+u0 = 1.24003
+rho = 0.0927114
+fs = 0.202547
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_b3fc276a0835c8"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 2990.4
+logg = 5.105
+mh = 0.0
+radius_rsun = 0.17345
+tE = 0.40349
+u0 = 0.00204831
+rho = 6.74054e-05
+fs = 0.0249022
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_0b5164b2f8eb74"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3032.6
+logg = 5.08
+mh = 0.0
+radius_rsun = 0.18679
+tE = 26.4934
+u0 = 0.0617724
+rho = 0.000251027
+fs = 0.0802342
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_dc106a5839cda8"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3389.3
+logg = 4.897
+mh = 0.0
+radius_rsun = 0.3444
+tE = 0.0966457
+u0 = 0.0412798
+rho = 0.0
+fs = 0.629693
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_b019c63633a0fa"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3371.0
+logg = 4.9
+mh = 0.0
+radius_rsun = 0.33718
+tE = 87.172
+u0 = 0.00112111
+rho = 1.41064e-05
+fs = 0.0233807
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_2ec1907c67ebd1"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3041.9
+logg = 5.074
+mh = 0.0
+radius_rsun = 0.18987
+tE = 0.438898
+u0 = 2.23181
+rho = 0.0200755
+fs = 0.287677
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_96c2c7f1c4339f"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3013.5
+logg = 5.091
+mh = 0.0
+radius_rsun = 0.18063
+tE = 20.5507
+u0 = 0.0226386
+rho = 0.0
+fs = 0.926953
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_177aa0b689fcbf"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3457.0
+logg = 4.824
+mh = 0.0
+radius_rsun = 0.40048
+tE = 0.124491
+u0 = 0.110957
+rho = 0.00119816
+fs = 0.0726824
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_3ac9afecd28d06"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3815.7
+logg = 4.674
+mh = 0.0
+radius_rsun = 0.56872
+tE = 2.6963
+u0 = 0.949323
+rho = 0.000905262
+fs = 0.0385094
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_3ac53275593ad7"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 2756.0
+logg = 5.198
+mh = 0.0
+radius_rsun = 0.12843
+tE = 0.0164301
+u0 = 0.00422778
+rho = 0.0
+fs = 0.556995
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_862e0b3e8059ed"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3171.0
+logg = 4.965
+mh = 0.0
+radius_rsun = 0.25018
+tE = 171.924
+u0 = 0.348615
+rho = 0.0222634
+fs = 0.171712
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_9d582596337cd8"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3213.9
+logg = 4.924
+mh = 0.0
+radius_rsun = 0.27562
+tE = 0.861659
+u0 = 0.011468
+rho = 0.00015411
+fs = 0.0123036
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_d9c0d2a37cdb77"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3262.9
+logg = 4.916
+mh = 0.0
+radius_rsun = 0.2968
+tE = 8.80687
+u0 = 0.161392
+rho = 0.0
+fs = 0.219067
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_f708f6aed79e3d"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3124.2
+logg = 5.015
+mh = 0.0
+radius_rsun = 0.22431
+tE = 0.075209
+u0 = 0.0154957
+rho = 0.00030114
+fs = 0.0305478
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_651f966615de27"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 2828.3
+logg = 5.168
+mh = 0.0
+radius_rsun = 0.13974
+tE = 37.555
+u0 = 0.43948
+rho = 5.12801e-05
+fs = 0.0989251
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_76af9a11d51e81"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3660.0
+logg = 4.737
+mh = 0.0
+radius_rsun = 0.501
+tE = 0.263756
+u0 = 0.00571283
+rho = 0.0814493
+fs = 0.684519
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_4949df968f0ce4"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3562.5
+logg = 4.781
+mh = 0.0
+radius_rsun = 0.44743
+tE = 284.532
+u0 = 0.0455775
+rho = 0.00606213
+fs = 0.409474
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_1cc536852a51d5"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 2930.0
+logg = 5.142
+mh = 0.0
+radius_rsun = 0.156
+tE = 2.01033
+u0 = 0.0881025
+rho = 3.87434e-05
+fs = 0.0521783
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_b14747a5e4cc5e"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3078.8
+logg = 5.051
+mh = 0.0
+radius_rsun = 0.20365
+tE = 4.48597
+u0 = 0.00225718
+rho = 0.00328982
+fs = 0.0161477
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_c0a6374da48ae4"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3317.6
+logg = 4.908
+mh = 0.0
+radius_rsun = 0.31698
+tE = 0.0381309
+u0 = 1.77206
+rho = 0.0
+fs = 0.131349
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_c935818bab05aa"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3324.3
+logg = 4.907
+mh = 0.0
+radius_rsun = 0.31945
+tE = 7.11264
+u0 = 0.0185662
+rho = 0.0433914
+fs = 0.0621656
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_09710234fb9abd"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3111.6
+logg = 5.028
+mh = 0.0
+radius_rsun = 0.2178
+tE = 0.0239845
+u0 = 0.193005
+rho = 0.000141256
+fs = 0.751203
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_203fcb50994365"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 2875.0
+logg = 5.156
+mh = 0.0
+radius_rsun = 0.14698
+tE = 382.952
+u0 = 0.00683146
+rho = 0.000558513
+fs = 0.243302
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulens_5282f9745f0249"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3477.0
+logg = 4.791
+mh = 0.0
+radius_rsun = 0.42289
+tE = 1.48939
+u0 = 0.526595
+rho = 0.0
+fs = 0.0194221
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"

@@ -5,6 +5,7 @@
 
 supernova     sncosmo templates (built from real supernova spectra), rest frame, scaled to a peak absolute magnitude
 microlensing  a point lens magnifying a MESA template star (Paczynski 1986)
+microlensing star  the same lens magnifying a star from the atmosphere grid of given Teff, log g, [M/H] and radius
 dwarf nova    a steady accretion disc whose accretion rate rises and decays, plus the white dwarf (Shakura & Sunyaev 1973)
 
 Every model here is intrinsic (Niall, 2026-12-15): its light as seen from 10 pc (distance_pc = 10), at rest (z = 0),
@@ -155,6 +156,22 @@ def magnification(separation, rho=0.0):
     return out
 
 
+def lensing_steps(t_e, u0, rho=0.0):
+    """(time in days, magnification A at each): 2001 steps fine near t0 (the closest approach), coarse far from it,
+    spanning +-max(10 t_E, 10 d), so a week's observation fits wherever t0 is in it. At the two end steps the source is
+    10 Einstein radii or more from the lens: A - 1 is at most about 2e-4 there (0.2 mmag)."""
+    width = t_e * max(u0, rho, 1e-3)
+    s = np.arcsinh(max(10 * t_e, 10.0) / width)
+    time = width * np.sinh(np.linspace(-s, s, 2001))
+    return time, magnification(np.sqrt(u0**2 + (time / t_e) ** 2), rho)
+
+
+def lensed(sed, A, fs):
+    """Light at each step: (fs A + 1 - fs) x sed. sed is the whole unlensed light (source and blend, one colour); the
+    source is fs of it, the rest an unlensed blend."""
+    return (fs * A + 1 - fs)[:, None] * sed[None, :]
+
+
 def make_microlensing(out, t_e, u0, bp_rp, rho=0.0, fs=1.0):
     """The MESA template star of colour bp_rp (its own light, at 10 pc), magnified: light = (fs A + 1 - fs) x the star.
     fs: the source's share of the baseline light (the rest an unlensed blend). How far and how bright: the
@@ -163,17 +180,38 @@ def make_microlensing(out, t_e, u0, bp_rp, rho=0.0, fs=1.0):
     i = templates.index(bp_rp)
     sed = np.interp(WAVE, templates.wave.value, templates.flux[i])  # f_lambda at 10 pc (seds.Templates)
     base_mag = rho_mag(WAVE, sed)
-    # time steps fine near t0, coarse far from it; at least +-10 d, so a week's observation fits wherever t0 is in it
-    width = t_e * max(u0, rho, 1e-3)
-    s = np.arcsinh(max(10 * t_e, 10.0) / width)
-    time = width * np.sinh(np.linspace(-s, s, 2001))
-    A = magnification(np.sqrt(u0**2 + (time / t_e) ** 2), rho)
-    flux = (fs * A + 1 - fs)[:, None] * sed[None, :]
+    time, A = lensing_steps(t_e, u0, rho)
+    flux = lensed(sed, A, fs)
     peak_mag = rho_mag(WAVE, sed * (fs * A.max() + 1 - fs))
     attrs = dict(kind="microlensing", model="microlensing", reference="Paczynski 1986", z=float("nan"), peak_days=0.0,
                  distance_pc=DISTANCE_PC,
                  params=f"t_E {t_e:g} d, u0 {u0:g}, rho {rho:g}, fs {fs:g}; source rho {base_mag:.2f} at 10 pc (AB), "
                         f"BP-RP {bp_rp:g} (template {templates.colour[i]:.2f}); peak A {A.max():.1f} (rho {peak_mag:.2f})")
+    return write(out, WAVE, time, flux, attrs)
+
+
+def make_microlensing_star(out, source_type, teff, logg, mh, radius_rsun, t_e, u0, rho=0.0, fs=1.0, sources=""):
+    """A star from the atmosphere grid (teff, logg, mh; config.toml [colors] stellar_atm) of radius radius_rsun, its own
+    light at 10 pc, magnified as make_microlensing does: light = (fs A + 1 - fs) x the star, the same time steps.
+    The star is the whole unlensed light (the source fs of it, the rest an unlensed blend of the same colour), so its
+    quiet magnitudes are the baseline's. How far and how bright: the observation's."""
+    from synthstar import binary
+    from synthstar.flares import argus_ab, quiet_surface
+
+    sed = quiet_surface(teff, logg, mh) * (radius_rsun * RSUN / (DISTANCE_PC * PC)) ** 2  # f_lambda at 10 pc
+    time, A = lensing_steps(t_e, u0, rho)
+    flux = lensed(sed, A, fs)
+    peak = sed * (fs * A.max() + 1 - fs)
+    quiet = dict(G=float(binary.vega_mag(WAVE, sed, "G")), beta=argus_ab(sed, "beta"), rho=argus_ab(sed, "rho"))
+    attrs = dict(kind="microlensing", model="microlensing_star", reference="Paczynski 1986; source: " + sources,
+                 z=float("nan"), peak_days=0.0, distance_pc=DISTANCE_PC, source_type=source_type,
+                 source_teff=float(teff), source_logg=float(logg), source_mh=float(mh), source_radius_rsun=float(radius_rsun),
+                 t_e=float(t_e), u0=float(u0), rho=float(rho), fs=float(fs), peak_A=float(A.max()),
+                 end_steps_A_minus_1=float(max(A[0], A[-1]) - 1), quiet_G=quiet["G"], quiet_beta=quiet["beta"],
+                 quiet_rho=quiet["rho"], peak_beta=argus_ab(peak, "beta"), peak_rho=argus_ab(peak, "rho"),
+                 params=f"t_E {t_e:g} d, u0 {u0:g}, rho {rho:g}, fs {fs:g}; {source_type} source {teff:g} K, log g "
+                        f"{logg:g}, [M/H] {mh:g}, R {radius_rsun:g} Rsun; baseline at 10 pc G {quiet['G']:.2f} (Vega), "
+                        f"rho {quiet['rho']:.2f} (AB); peak A {A.max():.1f}")
     return write(out, WAVE, time, flux, attrs)
 
 

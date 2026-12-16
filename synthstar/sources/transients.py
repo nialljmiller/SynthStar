@@ -14,6 +14,11 @@ def microlensing(folder, k, name):
     return T.make_microlensing(folder / "sed.h5", k["tE"], k["u0"], k["bp_rp"], k["rho"], k["fs"])
 
 
+def microlensing_star(folder, k, name):
+    return T.make_microlensing_star(folder / "sed.h5", k["source_type"], k["teff"], k["logg"], k["mh"], k["radius_rsun"],
+                                    k["tE"], k["u0"], k["rho"], k["fs"], k["sources"])
+
+
 def dwarf_nova(folder, k, name):
     return T.make_dwarf_nova(folder / "sed.h5", k["mdot_q"], k["mdot_peak"], k["t_rise"], k["plateau"],
                              k["tau_decay"], k["r_out"], k["t_wd"], k["m_wd"], k["incl"])
@@ -49,6 +54,22 @@ GENERATORS = [
                    rho=(0.0, "source radius (Einstein radii); 0 = a point source"),
                    fs=(1.0, "the source's fraction of the baseline light; 1 = no blend")),
               microlensing, "Paczynski 1986"),
+    Generator("microlensing star", "transient", "point lens",
+              "point-lens microlensing of a point or uniform-disc source, achromatic, as `microlensing`; the star a "
+              "spectrum from the atmosphere grid (config.toml [colors] stellar_atm) of the given Teff, log g, [M/H] and "
+              "radius, its own light at 10 pc (the whole baseline: the source is fs of it); t0 is the closest approach",
+              dict(source_type=(REQUIRED, "MS_F, MS_G, MS_K, MS_M, subgiant or giant (a label; the physics is in the "
+                                          "other keys)"),
+                   teff=(REQUIRED, "the star's effective temperature (K)"),
+                   logg=(REQUIRED, "the star's log g (cgs)"),
+                   mh=(0.0, "the star's [M/H]"),
+                   radius_rsun=(REQUIRED, "the star's radius (Rsun)"),
+                   tE=(REQUIRED, "Einstein time (days)"),
+                   u0=(REQUIRED, "impact parameter (Einstein radii)"),
+                   rho=(0.0, "source radius (Einstein radii); 0 = a point source"),
+                   fs=(1.0, "the source's fraction of the baseline light; 1 = no blend"),
+                   sources=("", "references of the star's parameters")),
+              microlensing_star, "Paczynski 1986; see sources"),
     Generator("dwarf nova", "transient", "steady disc",
               "dwarf-nova outburst: a steady optically thick disc whose accretion rate rises, plateaus and decays, plus "
               "the white dwarf as a blackbody; no donor, bright spot or lines (written in this repo); t0 is the start of "
