@@ -1,0 +1,46 @@
+# HADS library (Niall, 2026-12-16): Gaia DR3 1907924704538612608 (ASAS-SN HADS, P 0.13013 d) for the period cell 0.1259-0.1413 d (295 ASAS-SN HADS, Dec >= -59).
+# Physical parameters from the Gaia-variable route (synthstar/gaia.py physical()): {"distance": "parallax 1.238 +/- 0.017 mas (+0.017 zero point) -> 0.80 kpc", "ebv": "Bayestar19 (Green et al. 2019) at the star's distance, 0.80 kpc; E(B-V) = 0.884 x the map (synthstar/dust.py); A_G 0.279 (CCM89 through the star's MESA template)", "z": "assumed solar ([M/H] = 0): HADS are Population I -> Z = 0.0169 x 10^[M/H]; X = 0.7", "mass": "Gaia DR3 FLAME (isochrone mass from Gaia L and Teff; assumes a non-variable single star); X = 0.70 as MESA's rsp_Delta_Scuti", "opacities": "solar-scaled (gs98)", "convection": "RADIATIVE MODEL: convection off (RSP_alfa = 0). With RSP's turbulent convection HADS modes are only neutrally stable; the radiative model pulsates, but its amplitude is not limited by convection (less physical than the RR Lyrae / Cepheid models)"}
+# Amplitudes: the cell's 16th/50th/84th percentile ASAS-SN V amplitude; one MESA run (kick for the median).
+
+[[star]]
+name = "lib_hads_1907924704538612608_v018"
+generator = "HADS"
+period = 0.13013
+L = 25.931
+distance = 796.5
+z = 0.0169
+mass = 2.023
+hydrogen = 0.7
+kap = "gs98"
+run = "hads_1907924704538612608"
+run_amplitude_V = 0.26
+amplitude_V = 0.18
+
+[[star]]
+name = "lib_hads_1907924704538612608_v026"
+generator = "HADS"
+period = 0.13013
+L = 25.931
+distance = 796.5
+z = 0.0169
+mass = 2.023
+hydrogen = 0.7
+kap = "gs98"
+run = "hads_1907924704538612608"
+run_amplitude_V = 0.26
+amplitude_V = 0.26
+
+[[star]]
+name = "lib_hads_1907924704538612608_v043"
+generator = "HADS"
+period = 0.13013
+L = 25.931
+distance = 796.5
+z = 0.0169
+mass = 2.023
+hydrogen = 0.7
+kap = "gs98"
+run = "hads_1907924704538612608"
+run_amplitude_V = 0.26
+amplitude_V = 0.43
+

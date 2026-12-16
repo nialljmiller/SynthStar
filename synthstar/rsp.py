@@ -557,6 +557,37 @@ def bracket_limit(label, target, base, params):
                 periods_run=BRACKET_PERIODS, limit_cycle_note=note, mode_check=f"non-linear period within {MODE_TOL:.0%}")
 
 
+# Radiative kinds: nothing limits the amplitude (EXTRA_CONTROLS), which stays where the starting kick puts it (radius
+# swing proportional to the kick: see the HADS amplitudes note at scale_amplitude). A target with amplitude_V (peak-to-peak
+# Johnson V, mag) is run at the kick for it: a calibration run of CAL_PERIODS periods at the kind's kick measures RSP's
+# bolometric amplitude (rsp_DeltaMag, median over the last CAL_LAST periods), the kick is scaled by target / that, and the
+# limit cycle is run for AMP_PERIODS periods with no convergence stop. scale_amplitude then trims the amplitude exactly.
+FREE_AMPLITUDE = {"HADS"}
+CAL_PERIODS, CAL_LAST = 40, 10
+AMP_PERIODS = 150
+V_OVER_BOL = 1.09  # V / bolometric amplitude of test_hads (Gaia DR3 4444906841983925504's parameters): 0.176 / 0.161 mag
+MAX_KICK = 60.0  # km/s; a kick beyond it is not tried
+
+
+def kick_for_amplitude(label, target, base, params):
+    """The starting kick (km/s) for a peak-to-peak V amplitude of target["amplitude_V"], or None if the calibration fails."""
+    d = base / "calibrate"
+    shutil.rmtree(d, ignore_errors=True)
+    run(d, inlist(dict(params, limit_periods=CAL_PERIODS, grekm="0d0", history_interval=20), "limit"))
+    try:
+        h = np.genfromtxt(d / "LOGS" / "history.data", skip_header=5, names=True)
+    except (OSError, ValueError):
+        return None
+    last = h["rsp_DeltaMag"][h["rsp_num_periods"] > h["rsp_num_periods"].max() - CAL_LAST]
+    if h["rsp_num_periods"].max() < CAL_PERIODS - 1 or not np.median(last) > 0:
+        return None
+    kick = params["kick"] * target["amplitude_V"] / V_OVER_BOL / float(np.median(last))
+    print(f"  {label}: kick {params['kick']:g} km/s gives bolometric amplitude {np.median(last):.3f} mag; "
+          f"V {target['amplitude_V']:.2f} mag needs ~{kick:.1f} km/s", flush=True)
+    params.update(calibration_kick=params["kick"], calibration_bol_amplitude=float(np.median(last)))
+    return kick if kick <= MAX_KICK else None
+
+
 def accept_nonlinear(label, target, base):
     """The first candidate whose limit cycle pulsates at Gaia's period (within MODE_TOL), i.e. in the star's mode, or None.
 
@@ -568,6 +599,12 @@ def accept_nonlinear(label, target, base):
     for params in candidates(label, target, base):
         params.update(limit_periods=LIMIT_PERIODS[target["kind"]], kick=KICK[target["kind"]],
                       limit_steps=LIMIT_STEPS.get(target["kind"], 300))
+        if target["kind"] in FREE_AMPLITUDE and target.get("amplitude_V"):
+            kick = kick_for_amplitude(label, target, base, params)
+            if kick is None:
+                rejected.append(dict(L_factor=params["L_factor"], teff=params["teff"], reason="calibration run failed"))
+                continue
+            params.update(kick=kick, grekm="0d0", limit_periods=AMP_PERIODS)
         for attempt in range(MAX_CORRECTIONS + 1):
             limit_dir = base / "limit"
             shutil.rmtree(limit_dir, ignore_errors=True)
@@ -580,7 +617,7 @@ def accept_nonlinear(label, target, base):
                     return bracketed
                 rejected.append(dict(L_factor=params["L_factor"], teff=params["teff"], reason="bracketing: off the star's period"))
                 break
-            p_nl = lines[-1][1] if lines else np.nan
+            p_nl = float(np.mean([p for _, p, _ in lines[-20:]])) if lines else np.nan  # RSP's per-period values jitter
             ran = (limit_dir / "limit.mod").exists() and len(lines) >= 20
             if ran and abs(p_nl / target["period"] - 1) <= MODE_TOL:
                 amp = np.array([d for _, _, d in lines])
@@ -681,6 +718,101 @@ def pack(fine_dir, out, params, target):
             f.create_dataset(name, data=h[name][idx])
     for p in (fine_dir / "SED").glob("*.csv"):
         p.unlink()
+
+
+# HADS amplitudes (Niall, 2026-12-16). The HADS models are radiative (EXTRA_CONTROLS), so nothing limits their amplitude:
+# it stays where the starting kick put it (Gaia DR3 4186922244010590592, kicks 2.5-30 km/s over 150 periods: delta R
+# 0.0105-0.127 Rsun, proportional to the kick, drift < 5e-6 per period). The observed amplitude is imposed afterwards on
+# the stored cycles: the excursions of log Teff and log R about their means over whole cycles are multiplied by one
+# factor (so the bolometric amplitude in mag scales by it exactly), log g follows as GM/R^2 (as RSP's log_g does) and
+# each spectrum is multiplied by surface flux(Teff', g') / surface flux(Teff, g) x (R'/R)^2 (binary.surface_sed; factor 1
+# returns the stored spectra). The factor is found so the peak-to-peak Johnson V amplitude equals the target: ASAS-SN's
+# amplitude is max - min of a random-forest fit to the phased V light curve (Jayasinghe et al. 2019, MNRAS,
+# doi:10.1093/mnras/stz844, eq. 10). The light-curve shape (harmonic content, rise time) is RSP's at the run's own
+# amplitude, not the target's.
+AMPLITUDE_FILTER = "filters/Generic/Johnson/V.dat"  # in MESA's colors data
+
+
+def band_mags(wave, flux, filter_file, ab=False):
+    """Photon-counting magnitudes (Vega, or AB if ab) of each spectrum (rows of flux, f_lambda on wave) in a filter file."""
+    fw, ft = np.genfromtxt(filter_file, delimiter=",", skip_header=1, usecols=(0, 1), unpack=True)
+    weight = np.interp(wave, fw, ft, left=0.0, right=0.0) * wave
+    if ab:
+        ref = np.trapezoid(3.631e-20 * 2.99792458e18 / wave ** 2 * weight, wave)
+    else:
+        vw, vf = np.genfromtxt(C.colors_path("vega_sed"), delimiter=",", skip_header=1, usecols=(0, 1), unpack=True)
+        ref = np.trapezoid(np.interp(wave, vw, vf) * weight, wave)
+    return -2.5 * np.log10(np.trapezoid(np.atleast_2d(flux) * weight, wave, axis=1) / ref)
+
+
+def light_curve_shape(time, mag, period):
+    """Peak-to-peak amplitude, R21 (second over first Fourier amplitude) and rise time (fraction of the cycle from
+    minimum to maximum light) of a periodic light curve, from a 6th-order Fourier fit."""
+    phase = 2 * np.pi * (time / period % 1)
+    cols = lambda p: np.column_stack([np.ones_like(p)] + [fn(k * p) for k in range(1, 7) for fn in (np.sin, np.cos)])
+    c = np.linalg.lstsq(cols(phase), mag, rcond=None)[0]
+    grid = np.linspace(0, 2 * np.pi, 2000, endpoint=False)
+    fit = cols(grid) @ c
+    rise = (grid[np.argmin(fit)] - grid[np.argmax(fit)]) / (2 * np.pi) % 1
+    return float(np.ptp(mag)), float(np.hypot(c[3], c[4]) / np.hypot(c[1], c[2])), float(rise)
+
+
+def scale_amplitude(path, target):
+    """Scale the pulsation stored in a sed.h5 (in place) to a peak-to-peak Johnson V amplitude of `target` mag, as
+    described above. Returns the factor and the light curves' amplitudes and shapes before and after."""
+    from .binary import surface_sed
+    from .composition import ZX_SUN
+
+    bands = dict(V=(C.colors_data() / AMPLITUDE_FILTER, False), G=(Path(C.colors_path("gaia_filters")) / "G.dat", False),
+                 beta=(Path(C.colors_path("argus_filters")) / "beta.dat", True),
+                 rho=(Path(C.colors_path("argus_filters")) / "rho.dat", True))
+    with h5py.File(path, "r+") as f:
+        t, wave, flux = f["time_days"][:], f["wavelength"][:], f["flux"][:]
+        lt, lr, lg, ll = (f[k][:] for k in ("log_Teff", "log_R", "log_g", "log_L"))
+        period = f.attrs["nonlinear_period"] if np.isfinite(f.attrs["nonlinear_period"]) else f.attrs["gaia_period"]
+        mh = np.log10(f.attrs["Z"] / f.attrs["X"] / ZX_SUN)
+        cycles = t[0] + np.linspace(0, np.floor((t[-1] - t[0]) / period) * period, 4000, endpoint=False)
+        mean_t, mean_r = np.mean(np.interp(cycles, t, lt)), np.mean(np.interp(cycles, t, lr))
+        base = np.array([surface_sed(10 ** a, b, mh)[1] for a, b in zip(lt, lg)])
+
+        def scaled(s):
+            lt_s, lr_s = mean_t + s * (lt - mean_t), mean_r + s * (lr - mean_r)
+            lg_s = lg - 2 * (lr_s - lr)
+            surf = np.array([surface_sed(10 ** a, b, mh)[1] for a, b in zip(lt_s, lg_s)])
+            return lt_s, lr_s, lg_s, flux * surf / base * 10 ** (2 * (lr_s - lr))[:, None]
+
+        def amp(fl):
+            return np.ptp(band_mags(wave, fl, *bands["V"]))
+
+        # amplitude ~ proportional to the factor: secant steps from factor 1 (the stored spectra), to 1 mmag
+        s0, a0 = 1.0, amp(flux)
+        s1 = target / a0
+        a1 = amp(scaled(s1)[3])
+        for _ in range(8):
+            if abs(a1 - target) < 1e-3:
+                break
+            s0, a0, s1 = s1, a1, s1 + (target - a1) * (s1 - s0) / (a1 - a0)
+            a1 = amp(scaled(s1)[3])
+        lt_s, lr_s, lg_s, flux_s = scaled(s1)
+        info = dict(amplitude_target_V=float(target), amplitude_factor=float(s1))
+        for name, (filt, ab) in bands.items():
+            for tag, fl in (("rsp", flux), ("scaled", flux_s)):
+                if not filt.exists():  # e.g. no Argus filters installed: recorded as NaN
+                    info[f"amplitude_{tag}_{name}"] = float("nan")
+                    continue
+                a, r21, rise = light_curve_shape(t, band_mags(wave, fl, filt, ab), period)
+                info[f"amplitude_{tag}_{name}"] = a
+                if name == "V":
+                    info.update({f"R21_{tag}_V": r21, f"rise_{tag}_V": rise})
+        info.update(dTeff_rsp_K=float(np.ptp(10 ** lt)), dTeff_scaled_K=float(np.ptp(10 ** lt_s)),
+                    dR_rsp_Rsun=float(np.ptp(10 ** lr)), dR_scaled_Rsun=float(np.ptp(10 ** lr_s)))
+        f["flux"][...] = flux_s
+        for k, v in (("log_Teff", lt_s), ("log_R", lr_s), ("log_g", lg_s), ("log_L", ll + 2 * (lr_s - lr) + 4 * (lt_s - lt))):
+            f[k][...] = v
+        f.attrs.update(info)
+    if abs(info["amplitude_scaled_V"] - target) > 0.005:
+        raise RuntimeError(f"{path}: amplitude scaling did not converge ({info['amplitude_scaled_V']:.3f} vs {target:.3f} mag)")
+    return info
 
 
 # MESA test-suite models (star/test_suite/rsp_*), run through this module's inlists: the expected period is the

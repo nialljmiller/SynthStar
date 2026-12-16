@@ -1,0 +1,46 @@
+# HADS library (Niall, 2026-12-16): Gaia DR3 5924661476501498368 (ASAS-SN HADS, P 0.20026 d) for the period cell 0.1995-0.2239 d (6 ASAS-SN HADS, Dec >= -59).
+# Physical parameters from the Gaia-variable route (synthstar/gaia.py physical()): {"distance": "parallax 0.591 +/- 0.016 mas (+0.017 zero point) -> 1.64 kpc", "ebv": "SFD (Schlegel et al. 1998), the whole column (outside Bayestar19), 1.64 kpc; E(B-V) = 0.884 x the map (synthstar/dust.py); A_G 0.495 (CCM89 through the star's MESA template)", "z": "Gaia gives no [M/H]: assumed +0.0 (young thin disk) -> Z = 0.0169 x 10^[M/H]; X = 0.73", "mass": "canonical mass-luminosity relation (Bono et al. 2000b; Caputo et al. 2005 eq. 2) at log L = 1.64 (G, distance, A_G 0.495, BC_G = 0), Y = 0.253; overshooting would give ~0.2 dex brighter at fixed mass", "opacities": "solar-scaled (gs98)"}
+# Amplitudes: the cell's 16th/50th/84th percentile ASAS-SN V amplitude; one MESA run (kick for the median).
+
+[[star]]
+name = "lib_hads_5924661476501498368_v019"
+generator = "HADS"
+period = 0.200257
+L = 44.132
+distance = 1644.2
+z = 0.0169
+mass = 1.934
+hydrogen = 0.73
+kap = "gs98"
+run = "hads_5924661476501498368"
+run_amplitude_V = 0.24
+amplitude_V = 0.19
+
+[[star]]
+name = "lib_hads_5924661476501498368_v024"
+generator = "HADS"
+period = 0.200257
+L = 44.132
+distance = 1644.2
+z = 0.0169
+mass = 1.934
+hydrogen = 0.73
+kap = "gs98"
+run = "hads_5924661476501498368"
+run_amplitude_V = 0.24
+amplitude_V = 0.24
+
+[[star]]
+name = "lib_hads_5924661476501498368_v033"
+generator = "HADS"
+period = 0.200257
+L = 44.132
+distance = 1644.2
+z = 0.0169
+mass = 1.934
+hydrogen = 0.73
+kap = "gs98"
+run = "hads_5924661476501498368"
+run_amplitude_V = 0.24
+amplitude_V = 0.33
+

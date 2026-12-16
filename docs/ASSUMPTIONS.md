@@ -128,6 +128,18 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   Argus bands a model's blue (beta) amplitude is ~1.3x and its red (rho) amplitude ~0.88x its G amplitude. Mass assumptions
   by class: RR Lyrae from [M/H]; classical Cepheids from the Bono et al. (2000) mass–luminosity relation; Type II
   Cepheids 0.55 M☉; HADS from the Gaia FLAME mass, radiative (convection off).
+- **HADS amplitudes** (2026-12-16). With convection off nothing limits a HADS model's amplitude: it stays where RSP's
+  starting kick put it (radius swing proportional to the kick, 2.5-30 km/s). A HADS given an amplitude is run at the
+  kick for it (`rsp.kick_for_amplitude`: a 40-period calibration at 10 km/s, the kick scaled by target / measured
+  amplitude, then 150 periods), so its light-curve shape is RSP's at about that amplitude; it is then set exactly
+  (`rsp.scale_amplitude`): the swings of log Teff and log R about their means are multiplied by one factor, log g
+  follows from the radius, and each stored spectrum is corrected by the atmosphere grid's ratio at the new and old
+  (Teff, log g) times (R'/R)^2, until the peak-to-peak Johnson V amplitude is the target. Gaia-variable HADS take
+  their own ASAS-SN amplitude; the `HADS` generator takes `amplitude_V`. Observed amplitudes:
+  `data/library/asassn_hads_amplitudes.ecsv` (II/366, median 0.28 mag, 5-95% 0.15-0.60 mag). The scaling keeps RSP's
+  light-curve shape: test_hads as built is nearly sinusoidal (R21 0.10, rise 0.45 of the cycle), whereas real HADS
+  have R21 > 0.2 (Poretti 2001, A&A, doi:10.1051/0004-6361:20010462) and RSP itself at larger kicks gives R21 0.27
+  (rise 0.38) at 0.53 mag.
 - **Atmospheres** (one setting: config.toml `[colors] stellar_atm`, read by the MESA runs, by
   `synthstar/binary.surface_sed` and by the grid check `synthstar/history.inside_atmosphere_grid`). Default: MESA's
   Kurucz 2003 grid, 3500-50000 K, log g 0-5, [M/H] -2.5 to +0.5; cooler stars get the 3500 K spectrum (clamped) and

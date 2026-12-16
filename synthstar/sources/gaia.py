@@ -90,6 +90,8 @@ def make_variable(folder, k, name):
         how = "; ".join(info[key] for key in ("route", "light_curve_check", "distance_check") if key in info)
     else:
         rsp.build_sed_instrument()
+        if target["kind"] in rsp.FREE_AMPLITUDE and np.isfinite(target["amp_G"]):  # run at the kick for its own amplitude
+            target = dict(target, amplitude_V=float(target["amp_G"]))  # ASAS-SN Amp (HADS): Johnson V
         rsp.model_star(f"G{k['source']}", target, prefix="gaia_")  # runs/rsp_gaia_G<source>
         if not (run / "pulsation.h5").exists():
             return None  # runs/rsp_gaia_G<source>/FAILED says why
@@ -98,6 +100,12 @@ def make_variable(folder, k, name):
         how = (f"L {q['L']:.2f} Lsun (x {q.get('L_factor', 1.0)} the L from the distance), Teff {q['teff']:.0f} K, "
                f"non-linear period {q.get('nonlinear_period', float('nan')):.5f} d (Gaia {target['period']:.5f})")
     shutil.copy(run / "pulsation.h5", folder / "sed.h5")
+    extra = {}
+    # radiative HADS models keep the amplitude the RSP kick gave them: scale to the star's own (ASAS-SN Amp, Johnson V)
+    if target["kind"] == "HADS" and np.isfinite(target["amp_G"]):
+        extra["amplitude"] = rsp.scale_amplitude(folder / "sed.h5", float(target["amp_G"]))
+        how += (f"; pulsation scaled x {extra['amplitude']['amplitude_factor']:.3f} to ASAS-SN's V amplitude "
+                f"{target['amp_G']:.2f} mag")
     return dict(kind=target["kind"], engine=engine, reference="Gaia DR3; " + ("PHOEBE 2" if engine == "PHOEBE" else "MESA RSP"),
                 period=target["period"],
                 params=f"Gaia DR3 {target['source']}, {target['kind']}, P {target['period']:.5f} d; distance modulus "
@@ -107,7 +115,7 @@ def make_variable(folder, k, name):
                           period=target["period"], epoch_bjd=float(epoch), amp_G=float(target["amp_G"]),
                           G=float(target["G"]), sightline_ebv=float(target["ebv"]),
                           distance_pc=float(target.get("distance_pc", 10 ** (target["dm"] / 5 + 1))), veb=target.get("veb"),
-                          gaia_cache=k["cache"]))
+                          gaia_cache=k["cache"]), **extra)
 
 
 def make_field(folder, k, name):
