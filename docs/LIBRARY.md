@@ -107,6 +107,22 @@ Check: 512 kept of 569 draws; temperature minus the relation, per period bin, me
 four built on the Mac (PHOEBE) are bluer at longer period (BP-RP at maximum 0.92 and 0.89 at 0.32-0.33 d, 0.74 at 0.49
 d, 0.58 at 0.59 d). The relation jumps by 443 K at 0.5 d, where the paper splits its two populations.
 
+## Satellite and debris glints (`libin_glint_*`), 2026-12-17
+
+A glint is sunlight reflected off a flat shiny surface of a satellite or piece of debris as it turns: a flash of
+0.001-0.3 s, single or (70%) repeating while the object tumbles. Generator `glint` (`synthstar/glints.py`): the Sun's
+spectrum (atmosphere grid, 5772 K) times a grey reflectance, each flash a Gaussian in time, on a steady reflected light
+2-10 mag fainter. **Brightness is the flux at the observer** (meta `brightness`; `distance_pc` NaN): the image maker must
+not apply a stellar distance. sed.h5 holds every flash at full time resolution (11 rows over +-4 sigma, one steady row
+6 sigma either side; float64 days from the first flash); a trapezoid average over an exposure gives the light to
+0.001 mag (tested: a single 0.2 s and a 1 ms flash averaged over 60 s match the expected dilution to 0.0002 mag).
+meta.json carries what sed.h5 cannot: `orbit_class` (high/medium/low), `rate_arcsec_s` and `position_angle_deg` (motion
+against the stars during and between flashes), `shadow_radius_deg` (none this close to the antisolar point), each
+flash's time and brightness, `peak_G`/`peak_beta`/`peak_rho`, `flashes_G_60s` (the flashes alone averaged over 60 s)
+and a `placement` note. The 1024 design points (`data/library/glint_20261217.json`, `tools/glint_library.py`) are drawn
+per event from the published distributions listed in that tool; the orbit-class shares (0.6/0.2/0.2) are an assumption,
+because Corbett et al. 2020 and Tanaka et al. 2025 (mostly high orbits) disagree with Corbett et al. 2023 (mostly low).
+
 ## High-amplitude delta Scuti stars (`lib_hads_*`), 2026-12-17
 
 13 observed HADS (ASAS-SN, Jayasinghe et al.; amplitudes from VizieR II/366 in `data/library/asassn_hads_amplitudes.ecsv`),

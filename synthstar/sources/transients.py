@@ -40,6 +40,13 @@ def flare_star(folder, k, name):
                                   k["t_peak_scatter"], k["t_end_k"], k["t_end_scatter"], k["sources"])
 
 
+def glint(folder, k, name):
+    from .. import glints
+    return glints.make_glint(folder / "sed.h5", k["seed"], k["peak_G"], k["fwhm_s"], k["n_flashes"], k["period_s"],
+                             k["flash_scatter_mag"], k["steady_below_mag"], k["orbit_class"], k["rate_arcsec_s"],
+                             k["position_angle_deg"], k["shadow_radius_deg"], k["sources"])
+
+
 GENERATORS = [
     Generator("supernova", "transient", "sncosmo",
               "any sncosmo model (python -m synthstar.transients --list), rest frame at 10 pc, scaled to a peak absolute "
@@ -150,4 +157,21 @@ GENERATORS = [
                    t_end_scatter=(600.0, "scatter of t_end_k (K)"),
                    sources=("", "references of the drawn parameters")),
               flare_star, "Tovar Mendoza et al. 2022; Shibayama et al. 2013; see sources"),
+    Generator("glint", "transient", "reflected sunlight",
+              "a satellite or debris glint: the Sun's spectrum (grey reflectance) in one Gaussian flash or a tumbling "
+              "sequence, on a much fainter steady reflection; flux at the observer (no distance); motion, orbit class "
+              "and sky-placement rules in the metadata for the image maker (synthstar/glints.py)",
+              dict(seed=(REQUIRED, "random seed (flash-to-flash brightness scatter)"),
+                   peak_G=(REQUIRED, "Gaia G (Vega) at the peak of the brightest flash, at the observer"),
+                   fwhm_s=(REQUIRED, "flash FWHM (s)"),
+                   n_flashes=(1, "flashes in the sequence (1: a single glint)"),
+                   period_s=(0.0, "time between flashes (s) when n_flashes > 1"),
+                   flash_scatter_mag=(0.3, "scatter of the flash peaks (mag)"),
+                   steady_below_mag=(REQUIRED, "steady reflected light, mag below the flash peak"),
+                   orbit_class=(REQUIRED, "high, medium or low (Earth orbit)"),
+                   rate_arcsec_s=(REQUIRED, "angular speed on the sky (arcsec/s)"),
+                   position_angle_deg=(REQUIRED, "direction of motion (deg east of north)"),
+                   shadow_radius_deg=(REQUIRED, "no glint this close to the antisolar point (deg; Earth's shadow)"),
+                   sources=("", "references of the drawn parameters")),
+              glint, "Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Corbett et al. 2020; Tyson et al. 2024"),
 ]

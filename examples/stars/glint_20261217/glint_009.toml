@@ -1,0 +1,514 @@
+# Glint library glint_20261217 (Niall, 2026-12-17): design in data/library/glint_20261217.json (tools/glint_library.py)
+
+[[star]]
+name = "libin_glint_0288"
+generator = "glint"
+seed = 20261505
+peak_G = 9.349
+fwhm_s = 0.0344
+n_flashes = 31
+period_s = 0.8052
+flash_scatter_mag = 0.3
+steady_below_mag = 6.33
+orbit_class = "high"
+rate_arcsec_s = 19.16
+position_angle_deg = 82.8
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0289"
+generator = "glint"
+seed = 20261506
+peak_G = 9.178
+fwhm_s = 0.001468
+n_flashes = 26
+period_s = 11.55
+flash_scatter_mag = 0.3
+steady_below_mag = 8.73
+orbit_class = "high"
+rate_arcsec_s = 18.73
+position_angle_deg = 89.8
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0290"
+generator = "glint"
+seed = 20261507
+peak_G = 7.894
+fwhm_s = 0.01011
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 3.78
+orbit_class = "high"
+rate_arcsec_s = 11.68
+position_angle_deg = 99.9
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0291"
+generator = "glint"
+seed = 20261508
+peak_G = 6.827
+fwhm_s = 0.005221
+n_flashes = 2
+period_s = 11.49
+flash_scatter_mag = 0.3
+steady_below_mag = 6.57
+orbit_class = "low"
+rate_arcsec_s = 2483.0
+position_angle_deg = 172.8
+shadow_radius_deg = 50.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0292"
+generator = "glint"
+seed = 20261509
+peak_G = 15.582
+fwhm_s = 0.1938
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 5.17
+orbit_class = "high"
+rate_arcsec_s = 10.73
+position_angle_deg = 91.1
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0293"
+generator = "glint"
+seed = 20261510
+peak_G = 8.829
+fwhm_s = 0.001187
+n_flashes = 3
+period_s = 30.28
+flash_scatter_mag = 0.3
+steady_below_mag = 3.29
+orbit_class = "high"
+rate_arcsec_s = 15.53
+position_angle_deg = 94.2
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0294"
+generator = "glint"
+seed = 20261511
+peak_G = 15.282
+fwhm_s = 0.2721
+n_flashes = 14
+period_s = 1.032
+flash_scatter_mag = 0.3
+steady_below_mag = 3.66
+orbit_class = "low"
+rate_arcsec_s = 2800.0
+position_angle_deg = 335.1
+shadow_radius_deg = 50.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0295"
+generator = "glint"
+seed = 20261512
+peak_G = 10.798
+fwhm_s = 0.01053
+n_flashes = 7
+period_s = 3.865
+flash_scatter_mag = 0.3
+steady_below_mag = 8.99
+orbit_class = "low"
+rate_arcsec_s = 2675.0
+position_angle_deg = 25.2
+shadow_radius_deg = 50.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0296"
+generator = "glint"
+seed = 20261513
+peak_G = 14.014
+fwhm_s = 0.1407
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 8.78
+orbit_class = "medium"
+rate_arcsec_s = 47.7
+position_angle_deg = 221.3
+shadow_radius_deg = 14.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0297"
+generator = "glint"
+seed = 20261514
+peak_G = 6.506
+fwhm_s = 0.00193
+n_flashes = 15
+period_s = 8.592
+flash_scatter_mag = 0.3
+steady_below_mag = 5.47
+orbit_class = "medium"
+rate_arcsec_s = 22.16
+position_angle_deg = 0.3
+shadow_radius_deg = 14.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0298"
+generator = "glint"
+seed = 20261515
+peak_G = 3.193
+fwhm_s = 0.007446
+n_flashes = 2
+period_s = 1.465
+flash_scatter_mag = 0.3
+steady_below_mag = 7.92
+orbit_class = "high"
+rate_arcsec_s = 16.97
+position_angle_deg = 96.3
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0299"
+generator = "glint"
+seed = 20261516
+peak_G = 9.422
+fwhm_s = 0.004772
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 3.22
+orbit_class = "medium"
+rate_arcsec_s = 43.27
+position_angle_deg = 175.5
+shadow_radius_deg = 14.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0300"
+generator = "glint"
+seed = 20261517
+peak_G = 7.933
+fwhm_s = 0.1846
+n_flashes = 6
+period_s = 3.732
+flash_scatter_mag = 0.3
+steady_below_mag = 4.43
+orbit_class = "high"
+rate_arcsec_s = 10.77
+position_angle_deg = 83.8
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0301"
+generator = "glint"
+seed = 20261518
+peak_G = 8.667
+fwhm_s = 0.08109
+n_flashes = 12
+period_s = 3.36
+flash_scatter_mag = 0.3
+steady_below_mag = 7.7
+orbit_class = "low"
+rate_arcsec_s = 2407.0
+position_angle_deg = 62.6
+shadow_radius_deg = 50.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0302"
+generator = "glint"
+seed = 20261519
+peak_G = 13.83
+fwhm_s = 0.1857
+n_flashes = 10
+period_s = 11.12
+flash_scatter_mag = 0.3
+steady_below_mag = 4.22
+orbit_class = "high"
+rate_arcsec_s = 15.68
+position_angle_deg = 95.5
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0303"
+generator = "glint"
+seed = 20261520
+peak_G = 13.016
+fwhm_s = 0.02091
+n_flashes = 6
+period_s = 40.54
+flash_scatter_mag = 0.3
+steady_below_mag = 3.18
+orbit_class = "high"
+rate_arcsec_s = 10.97
+position_angle_deg = 84.3
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0304"
+generator = "glint"
+seed = 20261521
+peak_G = 10.521
+fwhm_s = 0.02807
+n_flashes = 2
+period_s = 147.7
+flash_scatter_mag = 0.3
+steady_below_mag = 9.15
+orbit_class = "high"
+rate_arcsec_s = 19.08
+position_angle_deg = 91.4
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0305"
+generator = "glint"
+seed = 20261522
+peak_G = 12.622
+fwhm_s = 0.01013
+n_flashes = 2
+period_s = 26.4
+flash_scatter_mag = 0.3
+steady_below_mag = 9.06
+orbit_class = "high"
+rate_arcsec_s = 11.96
+position_angle_deg = 93.1
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0306"
+generator = "glint"
+seed = 20261523
+peak_G = 15.408
+fwhm_s = 0.205
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 9.49
+orbit_class = "medium"
+rate_arcsec_s = 54.04
+position_angle_deg = 85.3
+shadow_radius_deg = 14.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0307"
+generator = "glint"
+seed = 20261524
+peak_G = 12.304
+fwhm_s = 0.02053
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 5.31
+orbit_class = "low"
+rate_arcsec_s = 1873.0
+position_angle_deg = 126.8
+shadow_radius_deg = 50.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0308"
+generator = "glint"
+seed = 20261525
+peak_G = 6.528
+fwhm_s = 0.04124
+n_flashes = 13
+period_s = 64.14
+flash_scatter_mag = 0.3
+steady_below_mag = 5.22
+orbit_class = "low"
+rate_arcsec_s = 3492.0
+position_angle_deg = 308.1
+shadow_radius_deg = 50.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0309"
+generator = "glint"
+seed = 20261526
+peak_G = 8.708
+fwhm_s = 0.001603
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 5.48
+orbit_class = "medium"
+rate_arcsec_s = 59.34
+position_angle_deg = 120.9
+shadow_radius_deg = 14.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0310"
+generator = "glint"
+seed = 20261527
+peak_G = 7.398
+fwhm_s = 0.003964
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 8.74
+orbit_class = "high"
+rate_arcsec_s = 19.01
+position_angle_deg = 87.0
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0311"
+generator = "glint"
+seed = 20261528
+peak_G = 12.949
+fwhm_s = 0.05188
+n_flashes = 3
+period_s = 7.325
+flash_scatter_mag = 0.3
+steady_below_mag = 2.33
+orbit_class = "high"
+rate_arcsec_s = 10.95
+position_angle_deg = 83.7
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0312"
+generator = "glint"
+seed = 20261529
+peak_G = 12.3
+fwhm_s = 0.2654
+n_flashes = 3
+period_s = 7.48
+flash_scatter_mag = 0.3
+steady_below_mag = 3.52
+orbit_class = "medium"
+rate_arcsec_s = 47.63
+position_angle_deg = 25.2
+shadow_radius_deg = 14.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0313"
+generator = "glint"
+seed = 20261530
+peak_G = 9.99
+fwhm_s = 0.001672
+n_flashes = 13
+period_s = 277.5
+flash_scatter_mag = 0.3
+steady_below_mag = 6.14
+orbit_class = "high"
+rate_arcsec_s = 18.5
+position_angle_deg = 87.9
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0314"
+generator = "glint"
+seed = 20261531
+peak_G = 10.824
+fwhm_s = 0.004131
+n_flashes = 4
+period_s = 88.72
+flash_scatter_mag = 0.3
+steady_below_mag = 4.92
+orbit_class = "high"
+rate_arcsec_s = 15.15
+position_angle_deg = 94.7
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0315"
+generator = "glint"
+seed = 20261532
+peak_G = 7.864
+fwhm_s = 0.02547
+n_flashes = 8
+period_s = 21.39
+flash_scatter_mag = 0.3
+steady_below_mag = 8.24
+orbit_class = "high"
+rate_arcsec_s = 11.2
+position_angle_deg = 82.5
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0316"
+generator = "glint"
+seed = 20261533
+peak_G = 11.117
+fwhm_s = 0.007665
+n_flashes = 1
+period_s = 0.0
+flash_scatter_mag = 0.3
+steady_below_mag = 2.61
+orbit_class = "low"
+rate_arcsec_s = 1796.0
+position_angle_deg = 305.9
+shadow_radius_deg = 50.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0317"
+generator = "glint"
+seed = 20261534
+peak_G = 13.195
+fwhm_s = 0.03502
+n_flashes = 4
+period_s = 1.368
+flash_scatter_mag = 0.3
+steady_below_mag = 8.73
+orbit_class = "high"
+rate_arcsec_s = 15.58
+position_angle_deg = 91.4
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0318"
+generator = "glint"
+seed = 20261535
+peak_G = 13.528
+fwhm_s = 0.04173
+n_flashes = 12
+period_s = 10.83
+flash_scatter_mag = 0.3
+steady_below_mag = 4.36
+orbit_class = "low"
+rate_arcsec_s = 1808.0
+position_angle_deg = 116.0
+shadow_radius_deg = 50.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
+[[star]]
+name = "libin_glint_0319"
+generator = "glint"
+seed = 20261536
+peak_G = 3.291
+fwhm_s = 0.009026
+n_flashes = 31
+period_s = 13.15
+flash_scatter_mag = 0.3
+steady_below_mag = 5.06
+orbit_class = "high"
+rate_arcsec_s = 16.28
+position_angle_deg = 92.8
+shadow_radius_deg = 9.0
+sources = "Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Tyson et al. 2024; design: tools/glint_library.py"
+
