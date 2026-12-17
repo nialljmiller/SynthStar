@@ -23,7 +23,9 @@ each kind is how common that kind of binary is per unit volume:
   2013), the companion on the same dwarf sequence (main sequence) or the same isochrone (evolved: the same age).
 - Orbit, inclination and eccentricity: unchanged from nonmesa_grid.orbit() (separation log-uniform 1.15-8 x the
   Roche-limited minimum, 80% eclipsing or grazing): template coverage, not occurrence rates. Evolved systems with
-  periods above 3000 d are skipped, as before.
+  periods above 3000 d are skipped, as before, and so are those whose primary is more than 60 times the companion's
+  radius (PHOEBE's mesh cannot resolve the companion; its eclipses would be under 0.3 mmag deep, so the system is a
+  constant giant): about 1.5% of the evolved draws.
 """
 import csv
 import hashlib
@@ -44,6 +46,7 @@ DATE = "20261216"
 N = 512  # per family, as the libnm_detached designs (512 and 256 design points)
 CENSUS_FILE = ROOT / "data/library/ulens_census_20pc.csv"
 ISOCHRONE_FILE = ROOT / "data/library/deb_parsec_constant_sfr.csv"
+MAX_RADIUS_RATIO = 60  # PHOEBE's mesh check (3000 triangles) fails between 60 and 100; eclipses then < 0.3 mmag deep
 COOLEST = 2300.0  # K, as libin_ulens: L, T and Y dwarfs excluded
 SFR_YEARS = 1e10  # constant star formation over the last 10 Gyr (the Galactic disc)
 MULTIPLICITY = ((0.1, 0.22), (0.3, 0.26), (1.0, 0.44), (3.0, 0.50), (12.0, 0.60), (20.0, 0.80))
@@ -182,7 +185,7 @@ def evolved():
         m_low = pts[0]["Mini"]
         t2, r2, m2, _, label2 = at_mass(pts, v["Mini"] * (m_low / v["Mini"] + u[1] * (1 - m_low / v["Mini"])))
         p = orbit(m1, m2, r1, r2, u[2:6])
-        if p["period"] > 3000:
+        if p["period"] > 3000 or r1 / r2 > MAX_RADIUS_RATIO:
             continue
         jobs.append(named("debevolved", keys_of(STAGES[int(a["label"])], STAGES[label2], m1, m2, t1, t2, r1, r2, p,
                                                 src), dict(seed=seed, row=row, log_age=age)))

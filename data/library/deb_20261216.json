@@ -13695,33 +13695,6 @@
   {
    "family": "debevolved",
    "definition": {
-    "name": "libin_debevolved_9b4041088d80b2",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 1.654,
-    "m2": 0.25652,
-    "teff1": 4347.3,
-    "teff2": 3121.8,
-    "r1": 22.519,
-    "r2": 0.26831,
-    "period": 362.51324,
-    "incl": 32.1777,
-    "ecc": 0.0,
-    "per0": 170.46,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 14,
-    "log_age": 9.32
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
     "name": "libin_debevolved_e71b2cebeded13",
     "generator": "detached EB star",
     "stage1": "subgiant",
@@ -15693,33 +15666,6 @@
   {
    "family": "debevolved",
    "definition": {
-    "name": "libin_debevolved_93c2fdd1f9e819",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 1.0724,
-    "m2": 0.2782,
-    "teff1": 3815.5,
-    "teff2": 3156.6,
-    "r1": 48.206,
-    "r2": 0.28971,
-    "period": 504.84434,
-    "incl": 83.1015,
-    "ecc": 0.0,
-    "per0": 221.3,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 88,
-    "log_age": 9.92
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
     "name": "libin_debevolved_5a3d06da246338",
     "generator": "detached EB star",
     "stage1": "subgiant",
@@ -15801,33 +15747,6 @@
   {
    "family": "debevolved",
    "definition": {
-    "name": "libin_debevolved_79bd4a46d002c1",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 1.148,
-    "m2": 0.59303,
-    "teff1": 3936.9,
-    "teff2": 3907.2,
-    "r1": 39.4,
-    "r2": 0.59034,
-    "period": 1832.4582,
-    "incl": 85.5656,
-    "ecc": 0.31125,
-    "per0": 113.0,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 92,
-    "log_age": 9.82
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
     "name": "libin_debevolved_2abeafb8256bbb",
     "generator": "detached EB star",
     "stage1": "subgiant",
@@ -15850,33 +15769,6 @@
     "seed": 20261217,
     "row": 93,
     "log_age": 9.62
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
-    "name": "libin_debevolved_c47dcd19e8f943",
-    "generator": "detached EB star",
-    "stage1": "core helium burning (blue loop)",
-    "stage2": "pre-main sequence (PARSEC label 0)",
-    "m1": 2.7816,
-    "m2": 0.12707,
-    "teff1": 4988.6,
-    "teff2": 2708.6,
-    "r1": 14.501,
-    "r2": 0.16637,
-    "period": 360.83869,
-    "incl": 86.4077,
-    "ecc": 0.78145,
-    "per0": 23.412,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 94,
-    "log_age": 8.72
    }
   },
   {
@@ -16503,33 +16395,6 @@
   {
    "family": "debevolved",
    "definition": {
-    "name": "libin_debevolved_8956b429ef2814",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "pre-main sequence (PARSEC label 0)",
-    "m1": 1.5579,
-    "m2": 0.19574,
-    "teff1": 3666.7,
-    "teff2": 2982.7,
-    "r1": 84.773,
-    "r2": 0.2213,
-    "period": 2073.6966,
-    "incl": 73.3451,
-    "ecc": 0.33297,
-    "per0": 273.53,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 118,
-    "log_age": 9.4
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
     "name": "libin_debevolved_936f042d11542c",
     "generator": "detached EB star",
     "stage1": "red giant branch",
@@ -16552,33 +16417,6 @@
     "seed": 20261217,
     "row": 119,
     "log_age": 9.88
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
-    "name": "libin_debevolved_fe82ea4d040088",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 1.0919,
-    "m2": 0.40252,
-    "teff1": 4027.3,
-    "teff2": 3342.9,
-    "r1": 31.367,
-    "r2": 0.39646,
-    "period": 802.2099,
-    "incl": 87.6782,
-    "ecc": 0.25027,
-    "per0": 65.529,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 120,
-    "log_age": 9.9
    }
   },
   {
@@ -16659,33 +16497,6 @@
    "draw": {
     "seed": 20261217,
     "row": 123,
-    "log_age": 9.8
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
-    "name": "libin_debevolved_93b425429488e8",
-    "generator": "detached EB star",
-    "stage1": "core helium burning",
-    "stage2": "main sequence",
-    "m1": 1.122,
-    "m2": 0.12326,
-    "teff1": 4664.4,
-    "teff2": 2678.8,
-    "r1": 11.777,
-    "r2": 0.15692,
-    "period": 179.01614,
-    "incl": 86.8125,
-    "ecc": 0.0,
-    "per0": 320.08,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 124,
     "log_age": 9.8
    }
   },
@@ -18069,33 +17880,6 @@
   {
    "family": "debevolved",
    "definition": {
-    "name": "libin_debevolved_abef829aacc5d9",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 0.98703,
-    "m2": 0.10856,
-    "teff1": 3240.6,
-    "teff2": 2539.3,
-    "r1": 139.53,
-    "r2": 0.14171,
-    "period": 1509.1289,
-    "incl": 39.5756,
-    "ecc": 0.48912,
-    "per0": 190.19,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 176,
-    "log_age": 9.98
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
     "name": "libin_debevolved_f93eb6283d2556",
     "generator": "detached EB star",
     "stage1": "subgiant",
@@ -19063,33 +18847,6 @@
     "seed": 20261217,
     "row": 213,
     "log_age": 9.68
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
-    "name": "libin_debevolved_ec9f8d1770e6b7",
-    "generator": "detached EB star",
-    "stage1": "core helium burning",
-    "stage2": "main sequence",
-    "m1": 1.484,
-    "m2": 0.12515,
-    "teff1": 4754.3,
-    "teff2": 2689.2,
-    "r1": 11.111,
-    "r2": 0.15876,
-    "period": 17.980831,
-    "incl": 74.1051,
-    "ecc": 0.0,
-    "per0": 114.99,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 214,
-    "log_age": 9.46
    }
   },
   {
@@ -20467,33 +20224,6 @@
     "seed": 20261217,
     "row": 265,
     "log_age": 9.38
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
-    "name": "libin_debevolved_64421a7f7e2419",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 1.261,
-    "m2": 0.1016,
-    "teff1": 3934.8,
-    "teff2": 2467.2,
-    "r1": 42.236,
-    "r2": 0.13471,
-    "period": 103.96924,
-    "incl": 63.5086,
-    "ecc": 0.0,
-    "per0": 353.84,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 266,
-    "log_age": 9.68
    }
   },
   {
@@ -22308,33 +22038,6 @@
   {
    "family": "debevolved",
    "definition": {
-    "name": "libin_debevolved_2fadba085c3014",
-    "generator": "detached EB star",
-    "stage1": "core helium burning",
-    "stage2": "pre-main sequence (PARSEC label 0)",
-    "m1": 1.8446,
-    "m2": 0.1195,
-    "teff1": 4907.6,
-    "teff2": 2652.0,
-    "r1": 10.171,
-    "r2": 0.15342,
-    "period": 54.913617,
-    "incl": 84.219,
-    "ecc": 0.0,
-    "per0": 312.69,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 334,
-    "log_age": 9.22
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
     "name": "libin_debevolved_536c28f3021954",
     "generator": "detached EB star",
     "stage1": "core helium burning",
@@ -22924,33 +22627,6 @@
     "seed": 20261217,
     "row": 356,
     "log_age": 9.76
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
-    "name": "libin_debevolved_34e7289ba91744",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 1.2422,
-    "m2": 0.75931,
-    "teff1": 3883.6,
-    "teff2": 4840.9,
-    "r1": 46.533,
-    "r2": 0.70615,
-    "period": 347.45376,
-    "incl": 85.2181,
-    "ecc": 0.28645,
-    "per0": 345.28,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 357,
-    "log_age": 9.7
    }
   },
   {
@@ -24792,33 +24468,6 @@
   {
    "family": "debevolved",
    "definition": {
-    "name": "libin_debevolved_2aee0bed16cdc3",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 1.281,
-    "m2": 0.19507,
-    "teff1": 4402.1,
-    "teff2": 2981.8,
-    "r1": 15.8,
-    "r2": 0.22096,
-    "period": 198.77114,
-    "incl": 84.7601,
-    "ecc": 0.20994,
-    "per0": 147.45,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 426,
-    "log_age": 9.66
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
     "name": "libin_debevolved_1c80c80e2feb3e",
     "generator": "detached EB star",
     "stage1": "subgiant",
@@ -26034,33 +25683,6 @@
   {
    "family": "debevolved",
    "definition": {
-    "name": "libin_debevolved_d29bd5932424c9",
-    "generator": "detached EB star",
-    "stage1": "core helium burning",
-    "stage2": "main sequence",
-    "m1": 1.019,
-    "m2": 0.12938,
-    "teff1": 4692.3,
-    "teff2": 2717.2,
-    "r1": 10.801,
-    "r2": 0.16276,
-    "period": 915.26918,
-    "incl": 89.6955,
-    "ecc": 0.77435,
-    "per0": 340.94,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 472,
-    "log_age": 9.92
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
     "name": "libin_debevolved_df0ddf386b4ec7",
     "generator": "detached EB star",
     "stage1": "subgiant",
@@ -26191,33 +25813,6 @@
     "seed": 20261217,
     "row": 477,
     "log_age": 9.62
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
-    "name": "libin_debevolved_0ad6c37860be9b",
-    "generator": "detached EB star",
-    "stage1": "core helium burning",
-    "stage2": "pre-main sequence (PARSEC label 0)",
-    "m1": 4.3039,
-    "m2": 1.0415,
-    "teff1": 4310.5,
-    "teff2": 5894.5,
-    "r1": 60.055,
-    "r2": 0.92764,
-    "period": 181.37857,
-    "incl": 66.0109,
-    "ecc": 0.0,
-    "per0": 179.36,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 478,
-    "log_age": 8.18
    }
   },
   {
@@ -26407,33 +26002,6 @@
     "seed": 20261217,
     "row": 485,
     "log_age": 9.7
-   }
-  },
-  {
-   "family": "debevolved",
-   "definition": {
-    "name": "libin_debevolved_11e9060545882a",
-    "generator": "detached EB star",
-    "stage1": "red giant branch",
-    "stage2": "main sequence",
-    "m1": 1.3725,
-    "m2": 0.72957,
-    "teff1": 3764.6,
-    "teff2": 4644.5,
-    "r1": 63.501,
-    "r2": 0.67728,
-    "period": 1835.8973,
-    "incl": 86.2875,
-    "ecc": 0.0,
-    "per0": 63.25,
-    "distance": 10.0,
-    "mh": 0.0,
-    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
-   },
-   "draw": {
-    "seed": 20261217,
-    "row": 486,
-    "log_age": 9.56
    }
   },
   {
@@ -27137,6 +26705,438 @@
     "row": 513,
     "log_age": 8.98
    }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_77664365311802",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "pre-main sequence (PARSEC label 0)",
+    "m1": 1.2876,
+    "m2": 0.4197,
+    "teff1": 5676.1,
+    "teff2": 3374.6,
+    "r1": 2.3539,
+    "r2": 0.40902,
+    "period": 13.257805,
+    "incl": 86.1486,
+    "ecc": 0.74081,
+    "per0": 9.7082,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 514,
+    "log_age": 9.6
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_782a9318e16220",
+    "generator": "detached EB star",
+    "stage1": "red giant branch",
+    "stage2": "main sequence",
+    "m1": 1.166,
+    "m2": 0.88014,
+    "teff1": 4447.7,
+    "teff2": 5460.0,
+    "r1": 13.213,
+    "r2": 0.85688,
+    "period": 255.62978,
+    "incl": 87.4137,
+    "ecc": 0.0,
+    "per0": 269.87,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 515,
+    "log_age": 9.8
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_d9df8ff723d4d2",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "main sequence",
+    "m1": 1.1298,
+    "m2": 0.56908,
+    "teff1": 5843.7,
+    "teff2": 3799.9,
+    "r1": 1.8657,
+    "r2": 0.5663,
+    "period": 11.670248,
+    "incl": 31.0445,
+    "ecc": 0.0,
+    "per0": 195.63,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 516,
+    "log_age": 9.8
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_ede3d3076c5d1f",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "main sequence",
+    "m1": 1.1797,
+    "m2": 0.67258,
+    "teff1": 5977.0,
+    "teff2": 4327.8,
+    "r1": 1.9126,
+    "r2": 0.64703,
+    "period": 1.8335522,
+    "incl": 81.891,
+    "ecc": 0.0,
+    "per0": 70.422,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 517,
+    "log_age": 9.72
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_019ca76876eb4d",
+    "generator": "detached EB star",
+    "stage1": "red giant branch",
+    "stage2": "main sequence",
+    "m1": 1.3871,
+    "m2": 0.16388,
+    "teff1": 4752.6,
+    "teff2": 2882.8,
+    "r1": 7.593,
+    "r2": 0.19454,
+    "period": 21.203637,
+    "incl": 89.6983,
+    "ecc": 0.0,
+    "per0": 286.72,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 518,
+    "log_age": 9.54
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_075203f5b0402f",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "main sequence",
+    "m1": 1.0527,
+    "m2": 1.0066,
+    "teff1": 5686.9,
+    "teff2": 5899.6,
+    "r1": 1.7379,
+    "r2": 1.2882,
+    "period": 21.131798,
+    "incl": 83.5372,
+    "ecc": 0.5018,
+    "per0": 161.61,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 519,
+    "log_age": 9.92
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_5ee2f6082fe46e",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "main sequence",
+    "m1": 1.0531,
+    "m2": 0.406,
+    "teff1": 5863.4,
+    "teff2": 3349.5,
+    "r1": 1.5813,
+    "r2": 0.39967,
+    "period": 2.1158818,
+    "incl": 77.7605,
+    "ecc": 0.0,
+    "per0": 56.224,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 520,
+    "log_age": 9.9
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_392790ef6647ad",
+    "generator": "detached EB star",
+    "stage1": "red giant branch",
+    "stage2": "main sequence",
+    "m1": 1.6061,
+    "m2": 1.1254,
+    "teff1": 4138.3,
+    "teff2": 6217.5,
+    "r1": 33.704,
+    "r2": 1.1395,
+    "period": 1017.1807,
+    "incl": 89.2567,
+    "ecc": 0.48137,
+    "per0": 223.53,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 521,
+    "log_age": 9.36
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_0570a5bee0920d",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "main sequence",
+    "m1": 1.1682,
+    "m2": 0.26265,
+    "teff1": 6146.2,
+    "teff2": 3132.4,
+    "r1": 1.6808,
+    "r2": 0.27463,
+    "period": 11.443473,
+    "incl": 87.4844,
+    "ecc": 0.0,
+    "per0": 144.87,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 522,
+    "log_age": 9.7
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_068aa1827c421c",
+    "generator": "detached EB star",
+    "stage1": "red giant branch",
+    "stage2": "main sequence",
+    "m1": 1.209,
+    "m2": 1.0258,
+    "teff1": 4673.4,
+    "teff2": 5979.3,
+    "r1": 7.917,
+    "r2": 1.1197,
+    "period": 15.786154,
+    "incl": 70.1462,
+    "ecc": 0.010977,
+    "per0": 312.25,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 523,
+    "log_age": 9.74
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_f9a3a5cce08d17",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "main sequence",
+    "m1": 1.0797,
+    "m2": 0.19508,
+    "teff1": 5897.5,
+    "teff2": 2983.2,
+    "r1": 1.6388,
+    "r2": 0.22124,
+    "period": 4.3575983,
+    "incl": 80.0984,
+    "ecc": 0.67371,
+    "per0": 330.47,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 524,
+    "log_age": 9.86
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_ee879221366e7d",
+    "generator": "detached EB star",
+    "stage1": "red giant branch",
+    "stage2": "main sequence",
+    "m1": 1.3174,
+    "m2": 1.1964,
+    "teff1": 4152.0,
+    "teff2": 6291.0,
+    "r1": 27.658,
+    "r2": 1.6015,
+    "period": 539.34256,
+    "incl": 89.4074,
+    "ecc": 0.0,
+    "per0": 118.04,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 525,
+    "log_age": 9.62
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_a5700a713b9a07",
+    "generator": "detached EB star",
+    "stage1": "core helium burning",
+    "stage2": "main sequence",
+    "m1": 1.714,
+    "m2": 0.69971,
+    "teff1": 4844.0,
+    "teff2": 4444.7,
+    "r1": 10.945,
+    "r2": 0.65392,
+    "period": 102.95627,
+    "incl": 87.9867,
+    "ecc": 0.24413,
+    "per0": 239.07,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 526,
+    "log_age": 9.3
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_608d5f38d3d813",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "main sequence",
+    "m1": 1.0267,
+    "m2": 0.6656,
+    "teff1": 5105.6,
+    "teff2": 4341.2,
+    "r1": 2.0882,
+    "r2": 0.65553,
+    "period": 3.9417782,
+    "incl": 61.9281,
+    "ecc": 0.0,
+    "per0": 26.804,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 527,
+    "log_age": 9.98
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_3e7595ec32b4e2",
+    "generator": "detached EB star",
+    "stage1": "subgiant",
+    "stage2": "main sequence",
+    "m1": 1.0063,
+    "m2": 0.47586,
+    "teff1": 5754.6,
+    "teff2": 3500.0,
+    "r1": 1.5211,
+    "r2": 0.47032,
+    "period": 23.488293,
+    "incl": 89.7793,
+    "ecc": 0.40317,
+    "per0": 280.27,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 528,
+    "log_age": 9.98
+   }
+  },
+  {
+   "family": "debevolved",
+   "definition": {
+    "name": "libin_debevolved_36111373058f6f",
+    "generator": "detached EB star",
+    "stage1": "core helium burning (blue loop)",
+    "stage2": "main sequence",
+    "m1": 1.9144,
+    "m2": 1.1631,
+    "teff1": 4983.2,
+    "teff2": 6307.8,
+    "r1": 8.1124,
+    "r2": 1.1507,
+    "period": 11.345759,
+    "incl": 75.0718,
+    "ecc": 0.0,
+    "per0": 177.56,
+    "distance": 10.0,
+    "mh": 0.0,
+    "sources": "PARSEC v1.2S isochrones (Bressan et al. 2012; CMD 3.9, Kroupa IMF), [M/H] 0, log age 6.6-10.0 in steps of 0.02, a constant star-formation rate over the last 10 Gyr (each isochrone weighted by the years it stands for); evolved = labels 2-6 (subgiant branch to early AGB) with log g 0 or more, weighted by the isochrone's IMF weight; radius from log L and log Teff; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+   },
+   "draw": {
+    "seed": 20261217,
+    "row": 529,
+    "log_age": 9.16
+   }
   }
  ],
  "mix": {
@@ -27160,21 +27160,21 @@
    "primary_mass_msun": {
     "0-0.45": 0,
     "0.45-0.8": 0,
-    "0.8-1.2": 278,
-    "1.2-2": 201,
-    "2-4": 32,
-    "4-8": 1,
+    "0.8-1.2": 281,
+    "1.2-2": 200,
+    "2-4": 31,
+    "4-8": 0,
     "8-1e+09": 0
    },
    "primary_stage": {
-    "core helium burning": 63,
+    "core helium burning": 59,
     "core helium burning (blue loop)": 31,
     "early asymptotic giant branch": 4,
-    "red giant branch": 151,
-    "subgiant": 263
+    "red giant branch": 146,
+    "subgiant": 272
    },
-   "primary_radius_over_30_rsun": 13,
-   "median_primary_mass": 1.1848999999999998
+   "primary_radius_over_30_rsun": 5,
+   "median_primary_mass": 1.1834
   }
  },
  "sources": {
