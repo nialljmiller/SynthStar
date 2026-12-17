@@ -125,7 +125,7 @@ def at_mass(points, mini):
 
 
 def keys_of(stage1, stage2, m1, m2, t1, t2, r1, r2, p, src):
-    k = dict(generator="detached EB star", stage1=stage1, stage2=stage2, m1=float(f"{m1:.5g}"), m2=float(f"{m2:.5g}"),
+    k = dict(generator="detached EB", stage1=stage1, stage2=stage2, m1=float(f"{m1:.5g}"), m2=float(f"{m2:.5g}"),
              teff1=round(float(t1), 1), teff2=round(float(t2), 1), r1=float(f"{r1:.5g}"), r2=float(f"{r2:.5g}"),
              period=float(f"{p['period']:.8g}"), incl=float(f"{p['incl']:.6g}"), ecc=float(f"{p['ecc']:.5g}"),
              per0=float(f"{p['per0']:.5g}"), distance=10.0, mh=0.0, sources=src)

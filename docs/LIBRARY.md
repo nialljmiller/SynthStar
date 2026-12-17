@@ -56,6 +56,25 @@ Going forward each design point records the Sobol seed and row it came from (`dr
 `tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
 A new plan must get a new file name; the existing one stays as it is.
 
+## Detached eclipsing binaries per unit volume (`libin_debms_*`, `libin_debevolved_*`), 2026-12-16
+
+The `libnm_detached_ms` and `libnm_detached_evolved` primaries were spread evenly in log mass (main sequence: 310 of
+504 above 2 Msun; evolved: every primary 2.5 Msun or more, 93 of 187 larger than 30 Rsun), so placed at distances drawn
+from the Galaxy's star density they come out far too bright. The new families (generator `detached EB`, with
+each star's mass, radius, Teff and stage given, as the old families' generator) keep the PHOEBE model and the orbit, eccentricity and
+inclination sampling of `tools/nonmesa_grid.py` `orbit()`, but mix the primaries **per unit volume**: main sequence
+from the 20 pc census (Kirkpatrick et al. 2024; A-M, Teff 2300 K or more) weighted by the companion fraction at each
+mass (Duchene & Kraus 2013), radius and mass from Mamajek's sequence; evolved from solar PARSEC isochrones (4 Myr to
+10 Gyr, constant star formation over 10 Gyr, Kroupa IMF, subgiant branch to early AGB with log g 0 or more), the same
+companion fraction. Companion mass ratio uniform; the companion on the same dwarf sequence or the same isochrone.
+512 each: main sequence median primary 0.37 Msun (305 below 0.45 Msun, 2 above 2 Msun); evolved median 1.18 Msun
+(481 of 512 between 0.8 and 2 Msun; 272 subgiants, 146 red-giant branch, 90 core helium burning, 4 early AGB; none
+above 4 Msun, their real share being under 0.2%). Evolved systems whose primary is more than 60 times the companion's
+radius are skipped (PHOEBE's mesh cannot resolve the companion; such eclipses are under 0.3 mmag). meta.json carries
+both stars' mass, Teff, radius, log g and stage and the out-of-eclipse absolute G (Vega), beta and rho (AB). Design:
+`data/library/deb_20261216.json` from `tools/deb_library.py` and the committed isochrone points
+`data/library/deb_parsec_constant_sfr.csv`; the old families are kept as they are.
+
 ## Microlensing of ordinary stars (`libin_ulens_*`), 2026-12-16
 
 The `libin_microlensing_*` sources are MESA templates picked by Gaia BP-RP alone (median absolute rho -0.1, mostly
