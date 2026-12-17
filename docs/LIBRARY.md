@@ -56,6 +56,19 @@ Going forward each design point records the Sobol seed and row it came from (`dr
 `tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
 A new plan must get a new file name; the existing one stays as it is.
 
+## High-amplitude delta Scuti stars (`lib_hads_*`), 2026-12-17
+
+13 observed HADS (ASAS-SN, Jayasinghe et al.; amplitudes from VizieR II/366 in `data/library/asassn_hads_amplitudes.ecsv`),
+one per occupied 0.05-dex period cell from 0.032 to 0.2 d, 39 objects. Each star is one MESA RSP run (radiative,
+`RSP_alfa = 0`; generator `HADS`) with physical parameters from Gaia DR3 (FLAME mass, luminosity, Teff); the run's kick is
+chosen for the cell's median ASAS-SN V amplitude, and three objects per star are scaled (`rsp.scale_amplitude`) to the
+cell's 16th, 50th and 84th percentile amplitude. Star files: `examples/stars/hads_20261216/`. Stars left out, with the
+reason in each file, are in `excluded/`: a 21,000 K star and a Gaia Cepheid, and three stars whose fundamental mode MESA
+found stable (their Gaia luminosity 0.55-0.93 mag above the McNamara (2011) fundamental-mode period-luminosity relation).
+Two of these were replaced by the brightest star of the same cell within 0.3 mag of that relation (Gaia DR3
+6166702979761079296, 4467895224944673408); the cell 0.178-0.200 d has none yet. Model shapes are near-sinusoidal
+(R21 0.11-0.23, against > 0.2 observed; Poretti 2001), and the amplitudes are set, not predicted by the model.
+
 ## Detached eclipsing binaries per unit volume (`libin_debms_*`, `libin_debevolved_*`), 2026-12-16
 
 The `libnm_detached_ms` and `libnm_detached_evolved` primaries were spread evenly in log mass (main sequence: 310 of
