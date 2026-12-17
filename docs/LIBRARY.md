@@ -109,19 +109,31 @@ d, 0.58 at 0.59 d). The relation jumps by 443 K at 0.5 d, where the paper splits
 
 ## Satellite and debris glints (`libin_glint_*`), 2026-12-17
 
-A glint is sunlight reflected off a flat shiny surface of a satellite or piece of debris as it turns: a flash of
-0.001-0.3 s, single or (70%) repeating while the object tumbles. Generator `glint` (`synthstar/glints.py`): the Sun's
-spectrum (atmosphere grid, 5772 K) times a grey reflectance, each flash a Gaussian in time, on a steady reflected light
-2-10 mag fainter. **Brightness is the flux at the observer** (meta `brightness`; `distance_pc` NaN): the image maker must
-not apply a stellar distance. sed.h5 holds every flash at full time resolution (11 rows over +-4 sigma, one steady row
-6 sigma either side; float64 days from the first flash); a trapezoid average over an exposure gives the light to
-0.001 mag (tested: a single 0.2 s and a 1 ms flash averaged over 60 s match the expected dilution to 0.0002 mag).
-meta.json carries what sed.h5 cannot: `orbit_class` (high/medium/low), `rate_arcsec_s` and `position_angle_deg` (motion
-against the stars during and between flashes), `shadow_radius_deg` (none this close to the antisolar point), each
-flash's time and brightness, `peak_G`/`peak_beta`/`peak_rho`, `flashes_G_60s` (the flashes alone averaged over 60 s)
-and a `placement` note. The 1024 design points (`data/library/glint_20261217.json`, `tools/glint_library.py`) are drawn
-per event from the published distributions listed in that tool; the orbit-class shares (0.6/0.2/0.2) are an assumption,
-because Corbett et al. 2020 and Tanaka et al. 2025 (mostly high orbits) disagree with Corbett et al. 2023 (mostly low).
+A glint is sunlight reflected off a flat shiny facet of a satellite or piece of debris as it tumbles. Generator `glint`
+(`synthstar/glints.py`) is a physical model: the facet reflects the Sun's disc into a beam (the specular lobe of a
+BRDF as a Gaussian, Phong-type; Fankhauser et al. 2023) whose width is set by the Sun's size and the facet's surface-slope
+error; peak flux = F_sun x reflectivity x area x cos(incidence) / (2 pi sigma_beam^2 range^2); the beam sweeps past the
+observer once per turn (flash width = beam width / sweep rate) while its path drifts at half the object's angular speed,
+so a sequence brightens and fades; the body adds steady diffuse light (Lambert sphere). Spectrum: the Sun
+(atmosphere grid; G = -26.91 at 1 AU, published -26.90), grey. **Brightness is the flux at the observer** (meta
+`brightness`; `distance_pc` NaN): the image maker must not apply a stellar distance. sed.h5 holds every flash at full
+time resolution (float64 days from the brightest flash; 11 rows over +-4 sigma, a steady row at +-6 sigma), within
+5 minutes of the brightest flash; averaged over 60 s it matches the model to 0.0002 mag (64 Mac test builds).
+meta.json has every model input, the orbit class, `rate_arcsec_s` and `position_angle_deg` (motion during and between
+flashes), `shadow_radius_deg`, each flash's time and brightness, `peak_G`/`peak_beta`/`peak_rho`, `steady_G` and a
+`placement` note for the image maker.
+
+Design (`tools/glint_library.py`, `data/library/glint_20261217.json`, 1024 glints): physical quantities drawn per
+object over wide ranges (facet 0.001-30 m2, reflectivity 0.05-0.95, slope error 0.001-0.1 rad, tumble 0.5-300 s,
+isotropic spin axes; ranges and speeds per orbit class), kept if they are glints as surveys define them (a flash of
+at most 0.5 s, at least 2 mag above the steady light, 0.5 s-equivalent magnitude 17 or brighter). Two choices are
+calibrations, not physics: the facet-area distribution N(>A) ~ A^-1, chosen because it reproduces the Tomo-e count
+slope (ratio of counts brighter than 15.5 and 11 on the 0.5 s scale: 4.6, measured about 5), and the orbit-class shares
+among kept glints (high 0.6, medium 0.2, low 0.2; the published studies disagree). Compared with survey measurements
+(printed by the tool): flash FWHM 16/50/84% 0.006/0.046/0.21 s (measured 0.001-0.3 s); peak G 7.9/11.3/13.8 (measured
+4-16); 57% show more than one flash within 2 mag of the brightest inside 60 s (Tomo-e: 70% in sequences); median 11
+flashes in a 30 s track of 5 or more (ZTF 9), longest 59 (ZTF 384: faster tumblers than 0.5 s are not drawn, to keep
+files small); steady light 2-19 mag below the flash (measured at least 2-6).
 
 ## High-amplitude delta Scuti stars (`lib_hads_*`), 2026-12-17
 

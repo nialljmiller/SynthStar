@@ -42,9 +42,10 @@ def flare_star(folder, k, name):
 
 def glint(folder, k, name):
     from .. import glints
-    return glints.make_glint(folder / "sed.h5", k["seed"], k["peak_G"], k["fwhm_s"], k["n_flashes"], k["period_s"],
-                             k["flash_scatter_mag"], k["steady_below_mag"], k["orbit_class"], k["rate_arcsec_s"],
-                             k["position_angle_deg"], k["shadow_radius_deg"], k["sources"])
+    return glints.make_glint(folder / "sed.h5", *(k[x] for x in (
+        "facet_area_m2", "reflectivity", "roughness_rad", "incidence_deg", "offset_sigma", "spin_period_s", "spin_phase",
+        "sweep_factor", "body_area_m2", "albedo", "phase_deg", "range_km", "orbit_class", "rate_arcsec_s",
+        "position_angle_deg", "shadow_radius_deg", "sources")))
 
 
 GENERATORS = [
@@ -157,21 +158,27 @@ GENERATORS = [
                    t_end_scatter=(600.0, "scatter of t_end_k (K)"),
                    sources=("", "references of the drawn parameters")),
               flare_star, "Tovar Mendoza et al. 2022; Shibayama et al. 2013; see sources"),
-    Generator("glint", "transient", "reflected sunlight",
-              "a satellite or debris glint: the Sun's spectrum (grey reflectance) in one Gaussian flash or a tumbling "
-              "sequence, on a much fainter steady reflection; flux at the observer (no distance); motion, orbit class "
-              "and sky-placement rules in the metadata for the image maker (synthstar/glints.py)",
-              dict(seed=(REQUIRED, "random seed (flash-to-flash brightness scatter)"),
-                   peak_G=(REQUIRED, "Gaia G (Vega) at the peak of the brightest flash, at the observer"),
-                   fwhm_s=(REQUIRED, "flash FWHM (s)"),
-                   n_flashes=(1, "flashes in the sequence (1: a single glint)"),
-                   period_s=(0.0, "time between flashes (s) when n_flashes > 1"),
-                   flash_scatter_mag=(0.3, "scatter of the flash peaks (mag)"),
-                   steady_below_mag=(REQUIRED, "steady reflected light, mag below the flash peak"),
+    Generator("glint", "transient", "flat tumbling facet",
+              "a satellite or debris glint: a flat facet on a tumbling object reflects the Sun's disc into a beam "
+              "(Gaussian specular lobe) that sweeps past the observer once per turn while its path drifts with the "
+              "object's motion; the Sun's spectrum, grey; steady diffuse light of the body between flashes; flux at "
+              "the observer (no distance); motion, orbit class and sky-placement rules in the metadata (synthstar/glints.py)",
+              dict(facet_area_m2=(REQUIRED, "area of the reflecting facet (m2)"),
+                   reflectivity=(REQUIRED, "specular reflectivity of the facet"),
+                   roughness_rad=(REQUIRED, "RMS surface-slope error of the facet (rad); widens the beam"),
+                   incidence_deg=(REQUIRED, "angle of the sunlight to the facet normal at the flash (deg)"),
+                   offset_sigma=(REQUIRED, "closest approach of the beam's path to the observer (beam sigmas)"),
+                   spin_period_s=(REQUIRED, "tumble period (s)"),
+                   spin_phase=(REQUIRED, "phase of the turn at closest approach (0-1)"),
+                   sweep_factor=(REQUIRED, "sine of the angle between spin axis and facet normal"),
+                   body_area_m2=(REQUIRED, "cross-section of the whole object (m2), for its steady light"),
+                   albedo=(REQUIRED, "geometric albedo of the body"),
+                   phase_deg=(REQUIRED, "Sun-object-observer angle (deg)"),
+                   range_km=(REQUIRED, "distance from the observer (km)"),
                    orbit_class=(REQUIRED, "high, medium or low (Earth orbit)"),
                    rate_arcsec_s=(REQUIRED, "angular speed on the sky (arcsec/s)"),
                    position_angle_deg=(REQUIRED, "direction of motion (deg east of north)"),
                    shadow_radius_deg=(REQUIRED, "no glint this close to the antisolar point (deg; Earth's shadow)"),
                    sources=("", "references of the drawn parameters")),
-              glint, "Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Corbett et al. 2020; Tyson et al. 2024"),
+              glint, "Fankhauser et al. 2023 (BRDF); Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Corbett et al. 2020"),
 ]
