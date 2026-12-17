@@ -1,0 +1,305 @@
+# Detached eclipsing binaries; primaries per unit volume (tools/deb_library.py).
+
+[[star]]
+name = "libin_debms_be87b6f3e75698"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.080976
+m2 = 0.078148
+teff1 = 2450.0
+teff2 = 2354.5
+r1 = 0.10593
+r2 = 0.10115
+period = 0.2560612
+incl = 59.4401
+ecc = 0.0
+per0 = 147.95
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_6f9b7861fc32cb"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.53504
+m2 = 0.3577
+teff1 = 3756.8
+teff2 = 3412.8
+r1 = 0.53865
+r2 = 0.3539
+period = 2.4910655
+incl = 87.0098
+ecc = 0.0
+per0 = 331.87
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_ca781954478d43"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.88994
+m2 = 0.36679
+teff1 = 5325.0
+teff2 = 3425.6
+r1 = 0.83276
+r2 = 0.35916
+period = 3.5377491
+incl = 89.5266
+ecc = 0.24827
+per0 = 55.647
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_dc485e22139ba0"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.33604
+m2 = 0.32014
+teff1 = 3381.1
+teff2 = 3356.5
+r1 = 0.34115
+r2 = 0.33158
+period = 0.26874986
+incl = 63.9968
+ecc = 0.0
+per0 = 232.53
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_74622f62efa05a"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.19984
+m2 = 0.13324
+teff1 = 3147.0
+teff2 = 2967.7
+r1 = 0.23656
+r2 = 0.16669
+period = 0.10893605
+incl = 50.3581
+ecc = 0.0
+per0 = 200.63
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_6873b2b202a0da"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 1.0
+m2 = 0.88038
+teff1 = 5770.0
+teff2 = 5272.1
+r1 = 1.012
+r2 = 0.81375
+period = 13.631672
+incl = 85.0199
+ecc = 0.67652
+per0 = 17.423
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_6c91abda5058a8"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.46394
+m2 = 0.11508
+teff1 = 3608.2
+teff2 = 2887.3
+r1 = 0.4747
+r2 = 0.14896
+period = 2.3685627
+incl = 88.5902
+ecc = 0.0
+per0 = 270.08
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_235c80d332fea0"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.17751
+m2 = 0.14715
+teff1 = 3095.9
+teff2 = 3014.6
+r1 = 0.21086
+r2 = 0.18099
+period = 0.45660121
+incl = 78.7077
+ecc = 0.0
+per0 = 93.909
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_3e3c48eebd42bf"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.16597
+m2 = 0.10382
+teff1 = 3069.5
+teff2 = 2821.3
+r1 = 0.19983
+r2 = 0.13869
+period = 0.80640184
+incl = 82.7665
+ecc = 0.0
+per0 = 35.415
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_ab0ed92ae3c75e"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.38423
+m2 = 0.35444
+teff1 = 3449.4
+teff2 = 3408.2
+r1 = 0.38888
+r2 = 0.35201
+period = 0.64295527
+incl = 88.5932
+ecc = 0.0
+per0 = 219.24
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_c4eb8badfe128d"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 1.1
+m2 = 0.20775
+teff1 = 6014.3
+teff2 = 3164.4
+r1 = 1.1521
+r2 = 0.24636
+period = 0.63137066
+incl = 80.4359
+ecc = 0.0
+per0 = 123.11
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_c8bdaff1efbb48"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.25393
+m2 = 0.17337
+teff1 = 3247.0
+teff2 = 3086.6
+r1 = 0.28977
+r2 = 0.20692
+period = 9.7880045
+incl = 36.8201
+ecc = 0.76714
+per0 = 299.9
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_9376b61f372e87"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.29653
+m2 = 0.089986
+teff1 = 3317.6
+teff2 = 2679.6
+r1 = 0.31698
+r2 = 0.11997
+period = 1.0063766
+incl = 84.2045
+ecc = 0.0
+per0 = 358.17
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_b7ea2c80f1b7a1"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.66773
+m2 = 0.45858
+teff1 = 4212.8
+teff2 = 3597.6
+r1 = 0.6517
+r2 = 0.46824
+period = 0.331241
+incl = 81.0633
+ecc = 0.0
+per0 = 175.05
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_8fdd8b37b2d47a"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.56145
+m2 = 0.26372
+teff1 = 3827.6
+teff2 = 3261.2
+r1 = 0.57535
+r2 = 0.29603
+period = 2.6210885
+incl = 86.0768
+ecc = 0.0
+per0 = 247.62
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"
+
+[[star]]
+name = "libin_debms_a1e4f708979927"
+generator = "detached EB star"
+stage1 = "main sequence"
+stage2 = "main sequence"
+m1 = 0.11892
+m2 = 0.10997
+teff1 = 2908.4
+teff2 = 2858.2
+r1 = 0.1524
+r2 = 0.14434
+period = 1.2014621
+incl = 62.5356
+ecc = 0.0
+per0 = 71.537
+distance = 10.0
+mh = 0.0
+sources = "Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): main-sequence stars A-M with mass-derived Teff 2300 K or more; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass; companion fraction by primary mass, linear in log mass between (Msun, fraction) (0.1, 0.22), (0.3, 0.26), (1, 0.44), (3, 0.5), (12, 0.6), (20, 0.8) (Duchene & Kraus 2013, ARA&A 51, 269, Table 1; Raghavan et al. 2010); mass ratio uniform (Raghavan et al. 2010); orbits as tools/nonmesa_grid.py orbit() (libnm_detached): separation log-uniform 1.15-8 x the Roche-limited minimum, eccentricity 0 for half and up to 0.8 otherwise (0 below 3 d), 80% eclipsing or grazing"

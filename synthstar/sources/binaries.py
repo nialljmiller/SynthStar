@@ -46,6 +46,29 @@ def detached(folder, k, name):
     return write_binary(folder, orbit, False, k, name, "detached EB")
 
 
+def detached_star(folder, k, name):
+    """As `detached`, with each component's own mass, radius, Teff and evolutionary stage given (a population design),
+    and the system's out-of-eclipse magnitudes at 10 pc recorded."""
+    from .. import binary as B
+    from ..flares import WAVE, argus_ab
+
+    out = detached(folder, k, name)
+    logg = lambda m, r: float(np.log10(B.G_CGS * m * B.MSUN / (r * B.RSUN) ** 2))  # noqa: E731
+    wave, sed_10pc, r1, r2, m1, m2 = B.component_seds(dict(teff1=k["teff1"], teff2=k["teff2"], requiv1=k["r1"],
+                                                           requiv2=k["r2"], m1=k["m1"], m2=k["m2"], q=k["m2"] / k["m1"]),
+                                                      False, k["mh"])
+    both = np.interp(WAVE, wave, sed_10pc[0] + sed_10pc[1])  # both stars in full view (no eclipse)
+    quiet = dict(G=float(B.vega_mag(WAVE, both, "G")), beta=argus_ab(both, "beta"), rho=argus_ab(both, "rho"))
+    out.update(reference=out["reference"] + "; population: " + k["sources"], primary_stage=k["stage1"],
+               secondary_stage=k["stage2"], m1=float(k["m1"]), m2=float(k["m2"]), teff1=float(k["teff1"]),
+               teff2=float(k["teff2"]), r1=float(k["r1"]), r2=float(k["r2"]), logg1=logg(k["m1"], k["r1"]),
+               logg2=logg(k["m2"], k["r2"]), mh=float(k["mh"]), incl=float(k["incl"]), ecc=float(k["ecc"]),
+               quiet_G=quiet["G"], quiet_beta=quiet["beta"], quiet_rho=quiet["rho"])
+    out["params"] += (f"; {k['stage1']} + {k['stage2']}; out of eclipse at 10 pc G {quiet['G']:.2f} (Vega), "
+                      f"rho {quiet['rho']:.2f} (AB)")
+    return out
+
+
 GENERATORS = [
     Generator("W UMa", "periodic", "PHOEBE", "contact binary (W UMa): two stars sharing a common envelope",
               dict(period=(REQUIRED, "orbital period (days)"),
@@ -71,4 +94,23 @@ GENERATORS = [
                    distance=(REQUIRED, "distance (pc)"),
                    mh=(0.0, "[M/H] of the atmospheres")),
               detached, "Prsa et al. 2016", parallel=False),
+    Generator("detached EB star", "periodic", "PHOEBE",
+              "detached eclipsing binary as `detached EB`, each component's mass, radius, Teff and evolutionary stage "
+              "given (population designs); records the out-of-eclipse magnitudes at 10 pc",
+              dict(period=(REQUIRED, "orbital period (days)"),
+                   incl=(REQUIRED, "inclination (deg)"),
+                   teff1=(REQUIRED, "primary Teff (K)"),
+                   teff2=(REQUIRED, "secondary Teff (K)"),
+                   r1=(REQUIRED, "primary equivalent radius (Rsun)"),
+                   r2=(REQUIRED, "secondary equivalent radius (Rsun)"),
+                   m1=(REQUIRED, "primary mass (Msun)"),
+                   m2=(REQUIRED, "secondary mass (Msun)"),
+                   stage1=(REQUIRED, "primary's stage (a label: main sequence, subgiant, red giant, ...)"),
+                   stage2=(REQUIRED, "secondary's stage"),
+                   ecc=(0.0, "eccentricity"),
+                   per0=(90.0, "argument of periastron (deg)"),
+                   distance=(10.0, "distance (pc)"),
+                   mh=(0.0, "[M/H] of the atmospheres"),
+                   sources=("", "references of the population design")),
+              detached_star, "Prsa et al. 2016; see sources", parallel=False),
 ]
