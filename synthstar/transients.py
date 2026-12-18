@@ -134,7 +134,9 @@ def make_sncosmo(out, name, peak_absmag, peak_band="bessellb", magsys="ab", para
 # ---------------------------------------------------------------- microlensing
 def magnification(separation, rho=0.0):
     """Point lens at separation u (Einstein radii): A = (u^2 + 2) / (u sqrt(u^2 + 4)).
-    A disc source of radius rho: A averaged over the disc, summed in rings about the lens."""
+    A disc source of radius rho: A averaged over the disc, summed in rings about the lens. The rings carry A - 1, written
+    without cancellation (4 / (sqrt(r^2+4) (r^2 + 2 + r sqrt(r^2+4))) per unit r dr dphi), and the angle each ring spans
+    in the disc without cancellation, so A - 1 stays accurate far from the lens (u >> rho), where it is tiny."""
     separation = np.atleast_1d(np.asarray(separation, float))
     if rho <= 0:
         return (separation**2 + 2) / (separation * np.sqrt(separation**2 + 4))
@@ -143,16 +145,18 @@ def magnification(separation, rho=0.0):
     out = np.empty_like(separation)
     for i, sep in enumerate(separation):
         a = max(rho - sep, 0.0)
-        inside = np.pi * a * np.sqrt(a**2 + 4)  # rings wholly inside the disc, exactly
+        root = np.sqrt(a**2 + 4)
+        inside = np.pi * a * 4 / (root + a)  # rings wholly inside the disc: pi (a sqrt(a^2+4) - a^2), exactly
         if sep <= 0:
-            out[i] = inside / (np.pi * rho**2)
+            out[i] = 1 + inside / (np.pi * rho**2)
             continue
         r_lo = abs(sep - rho)  # rings cut by the disc's edge, r_lo to sep + rho
         centre, half = 0.5 * (r_lo + sep + rho), 0.5 * (sep + rho - r_lo)
         r = centre - half * np.cos(phi)
-        arc = 2 * np.arccos(np.clip((r**2 + sep**2 - rho**2) / (2 * r * sep), -1, 1))
-        crossed = np.sum(w_phi * half * np.sin(phi) * arc * (r**2 + 2) / np.sqrt(r**2 + 4))
-        out[i] = (inside + crossed) / (np.pi * rho**2)
+        arc = 2 * np.arccos(np.clip(1 - (rho**2 - (r - sep) ** 2) / (2 * r * sep), -1, 1))
+        q = np.sqrt(r**2 + 4)
+        crossed = np.sum(w_phi * half * np.sin(phi) * arc * 4 / (q * (r**2 + 2 + r * q)))
+        out[i] = 1 + (inside + crossed) / (np.pi * rho**2)
     return out
 
 
