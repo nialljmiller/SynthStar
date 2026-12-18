@@ -88,6 +88,33 @@ both stars' mass, Teff, radius, log g and stage and the out-of-eclipse absolute 
 `data/library/deb_20261216.json` from `tools/deb_library.py` and the committed isochrone points
 `data/library/deb_parsec_constant_sfr.csv`; the old families are kept as they are.
 
+## Dwarf novae with outburst cycles (`libin_dncycle_*`), 2026-12-18
+
+Replaces `libin_dwarf_nova_*` for injection. Those had one outburst each with a mathematically flat plateau of up to
+20 d (75% longer than 5 d) and no flicker; in the f247 nights 87% changed by less than 0.05 mag within a night (review,
+2026-12-18). Generator "dwarf nova cycle" (`synthstar/dwarfnova.py`): a 120-day stretch of a dwarf nova's light curve
+built in magnitudes from published outburst statistics, the spectrum at each step the steady-disc model with the
+accretion rate set so Argus rho follows the light curve (outbursts get bluer: beta - rho about -0.3 at peak).
+- Normal outbursts: duration from the orbital period (Otulakowska-Hypka et al. 2016 eq. 19; wide outbursts eq. 20, a
+  third of U Gem / Z Cam outbursts, assumed), decline at the Bailey rate 0.53 P^0.84 d/mag, rise 2-3x faster; amplitude
+  from the Kukarkin-Parenago refit with 0.7 mag scatter; tops fade (no flat plateaus).
+- Superoutbursts (SU UMa, WZ Sge): amplitude, rise, plateau length and final decline from Otulakowska-Hypka et al. 2016;
+  plateau fading ~0.12 mag/d (Kato et al. 2013); superhumps of ~0.25 mag (Smak 2010) at P_orb (1 + eps) (Stolz-Schoembs
+  relation), growing over ~1.4 d from maximum and fading 6.3% of their peak per day; supercycle from the cycle (eq. 14).
+- Z Cam standstills 1-1.5 mag below maximum; successive cycle lengths vary (lognormal, sigma 0.3).
+- Flicker: separate datasets in sed.h5, `flicker_time_days` (1-min steps, 2 d, repeat cyclically), `flicker_factor`
+  (columns beta, rho; multiplicative, mean 1; log-normal flux, power spectrum flat below ~45 min, slope 1.3 above; FWHM
+  in quiescence ~0.20 mag, beta 1.10x rho; Bruch 2021, 2022) and `flicker_scale` on the light-curve steps (1 quiet, 0.2
+  in outburst, Bruch 2021 fig. 9). Apply 1 + (flicker_factor - 1) x flicker_scale(t).
+Design (`tools/dwarfnova_library.py`): 128 U Gem, 64 Z Cam, 224 SU UMa, 96 WZ Sge (coverage), each with sky_weight =
+space-density share (Inight et al. 2023) per template, and for WZ Sge times 120 d / its supercycle (median 11.5 yr,
+Kato 2015), because every WZ Sge template holds its superoutburst. Quiescent absolute G per type from Inight et al. 2023.
+Check (44 built on the Mac): share of time at least 1.5 mag above quiescence, median U Gem 6.7% (CRTS median duty
+cycle 5.8-8%, Coppejans et al. 2016), SU UMa 11%; in 8-h nights spent in outburst the stored curve changes by a median
+0.11 mag (42% under 0.05 mag, mostly superoutburst plateaus, which really fade ~0.04 mag per 8 h), before flicker.
+Not included: donor star, bright spot and orbital humps, eclipses, echo outbursts, ER UMa stars. Assumed (not
+fitted): period shapes within each type, white-dwarf temperature ranges, wide-outburst share, standstill chance.
+
 ## Microlensing from a Galactic model (`libin_ulensphys_*`), 2026-12-18
 
 Replaces `libin_ulens_*` for injection. Those events had timescales drawn log-uniform 0.01-500 d with no lens, distance

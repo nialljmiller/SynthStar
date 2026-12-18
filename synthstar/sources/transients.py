@@ -25,6 +25,13 @@ def dwarf_nova(folder, k, name):
                              k["tau_decay"], k["r_out"], k["t_wd"], k["m_wd"], k["incl"])
 
 
+def dwarf_nova_cycle(folder, k, name):
+    from .. import dwarfnova
+    return dwarfnova.make_dwarf_nova_cycle(folder / "sed.h5", *(k[x] for x in (
+        "dn_type", "p_orb_h", "t_cycle_days", "span_days", "m_wd", "t_wd", "r_out", "incl", "abs_g_quiet",
+        "fwhm_flicker", "seed", "wz_amplitude", "standstill_p", "sky_weight", "sources")))
+
+
 def flare_star(folder, k, name):
     from .. import flares
     return flares.make_flare_star(folder / "sed.h5", k["host_type"], k["teff"], k["logg"], k["mh"], k["radius_rsun"],
@@ -88,6 +95,28 @@ GENERATORS = [
                    m_wd=(0.8, "white-dwarf mass (Msun)"),
                    incl=(60.0, "inclination (deg)")),
               dwarf_nova, "Shakura & Sunyaev 1973; Frank, King & Raine 2002; Nauenberg 1972"),
+    Generator("dwarf nova cycle", "transient", "steady disc, published outburst statistics",
+              "a span_days stretch of a dwarf nova's light curve (normal and wide outbursts, superoutbursts with "
+              "superhumps, Z Cam standstills) from published outburst statistics, the light at each step a steady disc "
+              "(accretion rate set so Argus rho follows the light curve) plus the white dwarf; flicker as separate "
+              "datasets (flicker_time_days, flicker_factor [beta, rho], flicker_scale) the image maker multiplies in "
+              "(synthstar/dwarfnova.py); at 10 pc; t = 0 is the start of the stretch",
+              dict(dn_type=(REQUIRED, "U Gem, Z Cam, SU UMa or WZ Sge"),
+                   p_orb_h=(REQUIRED, "orbital period (h)"),
+                   t_cycle_days=(REQUIRED, "mean normal-outburst cycle (days; WZ Sge: unused)"),
+                   span_days=(120.0, "length of the stretch (days)"),
+                   m_wd=(0.8, "white-dwarf mass (Msun)"),
+                   t_wd=(REQUIRED, "white-dwarf temperature (K)"),
+                   r_out=(REQUIRED, "disc outer radius (Rsun)"),
+                   incl=(60.0, "inclination (deg)"),
+                   abs_g_quiet=(REQUIRED, "quiescent absolute Gaia G (sets the quiescent accretion rate)"),
+                   fwhm_flicker=(0.2, "flicker strength in quiescence: FWHM of the rho magnitude distribution (mag)"),
+                   seed=(REQUIRED, "random seed of the light curve and flicker"),
+                   wz_amplitude=(0.0, "WZ Sge: superoutburst amplitude (mag)"),
+                   standstill_p=(0.0, "Z Cam: chance that an outburst ends in a standstill"),
+                   sky_weight=(1.0, "relative number on the sky of stretches like this one (see the library design)"),
+                   sources=("", "references of the parameters")),
+              dwarf_nova_cycle, "Shakura & Sunyaev 1973; outburst statistics: synthstar/dwarfnova.py RELATIONS"),
     Generator("flare star", "transient", "blackbody flares",
               "a quiet star (atmosphere grid) flaring at random over `days`: each flare a blackbody patch whose share of "
               "the disc follows the Tovar Mendoza et al. 2022 shape and whose temperature cools as it fades; energies "
