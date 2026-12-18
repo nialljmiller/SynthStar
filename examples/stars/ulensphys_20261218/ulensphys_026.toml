@@ -1,0 +1,513 @@
+# Physically drawn microlensing (tools/ulens_physical.py); place each at physics.d_source_pc.
+
+[[star]]
+name = "libin_ulensphys_f4338bf73cc9aa"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 5135.3
+logg = 4.567
+mh = 0.0
+radius_rsun = 0.79003
+tE = 44.2408
+u0 = 0.646098
+rho = 0.000480726
+fs = 1.0
+lens = {teff = 3035.8, logg = 5.078, radius_rsun = 0.18785, mh = 0.0, distance_ratio = 0.11472}
+physics = {d_source_pc = 6033.44, d_lens_pc = 692.155, lens_mass_msun = 0.15404, lens_kind = "main sequence", lens_population = "thin disc", source_population = "thick disc", mu_rel_mas_yr = 10.458, v_t_kms = 34.314, theta_e_mas = 1.2667, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_3b15906ef8969e"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3277.3
+logg = 4.914
+mh = 0.0
+radius_rsun = 0.30254
+tE = 11.7503
+u0 = 1.49902
+rho = 0.00174437
+fs = 1.0
+lens = {teff = 3157.0, logg = 4.98, radius_rsun = 0.24211, mh = 0.0, distance_ratio = 0.696709}
+physics = {d_source_pc = 897.331, d_lens_pc = 625.179, lens_mass_msun = 0.2045, lens_kind = "main sequence", lens_population = "thin disc", source_population = "thick disc", mu_rel_mas_yr = 27.941, v_t_kms = 82.807, theta_e_mas = 0.89887, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_9609644cb4008d"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3636.1
+logg = 4.741
+mh = 0.0
+radius_rsun = 0.48957
+tE = 27.1958
+u0 = 0.16227
+rho = 0.000215949
+fs = 1.0
+lens = {teff = 3755.8, logg = 4.704, radius_rsun = 0.53825, mh = 0.0, distance_ratio = 0.297664}
+physics = {d_source_pc = 10817.8, d_lens_pc = 3220.05, lens_mass_msun = 0.53474, lens_kind = "main sequence", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 13.089, v_t_kms = 199.8, theta_e_mas = 0.97461, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_a558aa3818b1b3"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 3914.1
+logg = 4.644
+mh = 0.0
+radius_rsun = 0.60397
+tE = 23.5659
+u0 = 0.341926
+rho = 0.00065258
+fs = 1.0
+lens = {teff = 3242.4, logg = 4.919, radius_rsun = 0.28776, mh = 0.0, distance_ratio = 0.154708}
+physics = {d_source_pc = 1659.24, d_lens_pc = 256.697, lens_mass_msun = 0.25091, lens_kind = "main sequence", lens_population = "thin disc", source_population = "thick disc", mu_rel_mas_yr = 40.205, v_t_kms = 48.924, theta_e_mas = 2.594, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_911f68cadd8373"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 5100.0
+logg = 4.564
+mh = 0.0
+radius_rsun = 0.783
+tE = 188.593
+u0 = 0.525634
+rho = 0.000225945
+fs = 1.0
+lens = {teff = 3916.2, logg = 4.644, radius_rsun = 0.60451, mh = 0.0, distance_ratio = 0.0965355}
+physics = {d_source_pc = 5809.79, d_lens_pc = 560.851, lens_mass_msun = 0.58654, lens_kind = "main sequence", lens_population = "thin disc", source_population = "thick disc", mu_rel_mas_yr = 5.3723, v_t_kms = 14.283, theta_e_mas = 2.7739, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_9445170bad6db4"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 4600.0
+logg = 4.595
+mh = 0.0
+radius_rsun = 0.713
+tE = 87.4197
+u0 = 1.1595
+rho = 0.000404191
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 3542.07, d_lens_pc = 724.601, lens_mass_msun = 0.6, lens_kind = "white dwarf", lens_population = "thin disc", source_population = "thick disc", mu_rel_mas_yr = 9.6767, v_t_kms = 33.239, theta_e_mas = 2.316, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_2d9ab5f879aaef"
+generator = "microlensing star"
+source_type = "MS_F"
+teff = 7066.3
+logg = 4.165
+mh = 0.0
+radius_rsun = 1.6902
+tE = 5.64747
+u0 = 0.615726
+rho = 0.00156345
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 9150.21, d_lens_pc = 1735.47, lens_mass_msun = 0.079392, lens_kind = "brown dwarf", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 35.536, v_t_kms = 292.35, theta_e_mas = 0.54945, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_85acfcc66e1bb9"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3495.4
+logg = 4.789
+mh = 0.0
+radius_rsun = 0.42791
+tE = 28.7367
+u0 = 0.504968
+rho = 0.000193856
+fs = 1.0
+lens = {teff = 2987.1, logg = 5.107, radius_rsun = 0.17244, mh = 0.0, distance_ratio = 0.0645978}
+physics = {d_source_pc = 6428.08, d_lens_pc = 415.24, lens_mass_msun = 0.13901, lens_kind = "main sequence", lens_population = "thin disc", source_population = "thick disc", mu_rel_mas_yr = 20.298, v_t_kms = 39.954, theta_e_mas = 1.5969, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_8065d2a3bbefd1"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 5170.0
+logg = 4.57
+mh = 0.0
+radius_rsun = 0.797
+tE = 39.9282
+u0 = 0.859394
+rho = 0.0005205
+fs = 1.0
+lens = {teff = 3223.3, logg = 4.922, radius_rsun = 0.27955, mh = 0.0, distance_ratio = 0.303707}
+physics = {d_source_pc = 11393.6, d_lens_pc = 3460.32, lens_mass_msun = 0.23836, lens_kind = "main sequence", lens_population = "thick disc", source_population = "halo", mu_rel_mas_yr = 5.7172, v_t_kms = 93.783, theta_e_mas = 0.62499, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_8044582e8dad83"
+generator = "microlensing star"
+source_type = "MS_F"
+teff = 6163.0
+logg = 4.339
+mh = 0.0
+radius_rsun = 1.2138
+tE = 32.1014
+u0 = 0.843588
+rho = 0.0012096
+fs = 1.0
+lens = {teff = 2873.7, logg = 5.156, radius_rsun = 0.14678, mh = 0.0, distance_ratio = 0.338315}
+physics = {d_source_pc = 12123.7, d_lens_pc = 4101.63, lens_mass_msun = 0.11277, lens_kind = "main sequence", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 4.3796, v_t_kms = 85.156, theta_e_mas = 0.38492, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_d77899292cd6ac"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 4897.4
+logg = 4.572
+mh = 0.0
+radius_rsun = 0.76189
+tE = 51.0983
+u0 = 0.997174
+rho = 0.000398844
+fs = 1.0
+lens = {teff = 3332.7, logg = 4.906, radius_rsun = 0.32258, mh = 0.0, distance_ratio = 0.272546}
+physics = {d_source_pc = 11862.6, d_lens_pc = 3233.11, lens_mass_msun = 0.30606, lens_kind = "main sequence", lens_population = "thick disc", source_population = "halo", mu_rel_mas_yr = 5.353, v_t_kms = 82.042, theta_e_mas = 0.74888, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_fcaf58a7500ac4"
+generator = "microlensing star"
+source_type = "MS_G"
+teff = 5930.0
+logg = 4.381
+mh = 0.0
+radius_rsun = 1.1
+tE = 30.9158
+u0 = 1.10886
+rho = 0.000461547
+fs = 1.0
+lens = {teff = 3317.2, logg = 4.908, radius_rsun = 0.31685, mh = 0.0, distance_ratio = 0.110165}
+physics = {d_source_pc = 6292.17, d_lens_pc = 693.173, lens_mass_msun = 0.29679, lens_kind = "main sequence", lens_population = "thin disc", source_population = "halo", mu_rel_mas_yr = 20.811, v_t_kms = 68.383, theta_e_mas = 1.7615, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_08113e41762d45"
+generator = "microlensing star"
+source_type = "MS_G"
+teff = 5575.1
+logg = 4.476
+mh = 0.0
+radius_rsun = 0.93798
+tE = 29.9734
+u0 = 0.722013
+rho = 0.000497545
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 8321.76, d_lens_pc = 2879.26, lens_mass_msun = 0.6, lens_kind = "white dwarf", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 12.838, v_t_kms = 175.23, theta_e_mas = 1.0535, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_768da69cd999d7"
+generator = "microlensing star"
+source_type = "subgiant"
+teff = 5384.9
+logg = 3.656
+mh = 0.0
+radius_rsun = 2.9168
+tE = 6.05845
+u0 = 1.22
+rho = 0.0109735
+fs = 1.0
+lens = {teff = 2870.3, logg = 5.157, radius_rsun = 0.14625, mh = 0.0, distance_ratio = 0.805149}
+physics = {d_source_pc = 6911.01, d_lens_pc = 5564.39, lens_mass_msun = 0.11218, lens_kind = "main sequence", lens_population = "thick disc", source_population = "halo", mu_rel_mas_yr = 10.783, v_t_kms = 284.44, theta_e_mas = 0.17886, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: PARSEC v1.2S isochrone (Bressan et al. 2012; CMD 3.9), [M/H] 0, log age 9.5 (3.2 Gyr); subgiants = label 2 (subgiant branch), giants = labels 3-4 (red giant branch below log g 0 excluded, core helium burning); weighted by the isochrone's IMF weight (Kroupa); radius from log L and log Teff; mix: Reyle et al. 2021, A&A 650, A201 (10 pc): 4 subgiants (beta Hyi, mu Her Aa, delta Pav, delta Eri) among 354 stars of types A-M (Table 3: 4 A, 8 F, 18 G, 38 K, 249 M, the Sun, and 36 possible M companions without a spectral type) = 1.13%"
+
+[[star]]
+name = "libin_ulensphys_479e43e60a9d9e"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 4686.8
+logg = 4.587
+mh = 0.0
+radius_rsun = 0.72857
+tE = 10.3688
+u0 = 0.323159
+rho = 0.00111357
+fs = 1.0
+lens = {teff = 3026.2, logg = 5.084, radius_rsun = 0.18471, mh = 0.0, distance_ratio = 0.646628}
+physics = {d_source_pc = 13777.9, d_lens_pc = 8909.18, lens_mass_msun = 0.15098, lens_kind = "main sequence", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 7.7792, v_t_kms = 328.54, theta_e_mas = 0.22084, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_35013cc1a1f4be"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3723.9
+logg = 4.715
+mh = 0.0
+radius_rsun = 0.52555
+tE = 18.0011
+u0 = 0.224569
+rho = 0.000565394
+fs = 1.0
+lens = {teff = 3330.4, logg = 4.906, radius_rsun = 0.3217, mh = 0.0, distance_ratio = 0.418581}
+physics = {d_source_pc = 5422.52, d_lens_pc = 2269.76, lens_mass_msun = 0.30463, lens_kind = "main sequence", lens_population = "thick disc", source_population = "thick disc", mu_rel_mas_yr = 16.175, v_t_kms = 174.04, theta_e_mas = 0.79719, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_835733afd38da5"
+generator = "microlensing star"
+source_type = "MS_G"
+teff = 5854.1
+logg = 4.402
+mh = 0.0
+radius_rsun = 1.0568
+tE = 19.6877
+u0 = 0.537278
+rho = 0.00199971
+fs = 1.0
+lens = {teff = 3404.1, logg = 4.895, radius_rsun = 0.35036, mh = 0.0, distance_ratio = 0.645604}
+physics = {d_source_pc = 3838.27, d_lens_pc = 2478.0, lens_mass_msun = 0.35199, lens_kind = "main sequence", lens_population = "thick disc", source_population = "thick disc", mu_rel_mas_yr = 11.879, v_t_kms = 139.54, theta_e_mas = 0.64029, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_c78ba7f615374c"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3669.6
+logg = 4.734
+mh = 0.0
+radius_rsun = 0.5046
+tE = 24.346
+u0 = 0.509105
+rho = 0.000742045
+fs = 1.0
+lens = {teff = 3328.2, logg = 4.906, radius_rsun = 0.32091, mh = 0.0, distance_ratio = 0.521692}
+physics = {d_source_pc = 4415.5, d_lens_pc = 2303.53, lens_mass_msun = 0.30334, lens_kind = "main sequence", lens_population = "thick disc", source_population = "thick disc", mu_rel_mas_yr = 10.745, v_t_kms = 117.33, theta_e_mas = 0.71621, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_8cacb28bd2d4aa"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3440.9
+logg = 4.864
+mh = 0.0
+radius_rsun = 0.37645
+tE = 5.86051
+u0 = 0.313137
+rho = 0.00302313
+fs = 1.0
+lens = {teff = 3014.6, logg = 5.091, radius_rsun = 0.18098, mh = 0.0, distance_ratio = 0.889463}
+physics = {d_source_pc = 2248.88, d_lens_pc = 2000.3, lens_mass_msun = 0.14734, lens_kind = "main sequence", lens_population = "thick disc", source_population = "thick disc", mu_rel_mas_yr = 16.049, v_t_kms = 152.18, theta_e_mas = 0.2575, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_cf973250069bdf"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3524.7
+logg = 4.786
+mh = 0.0
+radius_rsun = 0.43603
+tE = 10.4889
+u0 = 0.0621565
+rho = 0.00113077
+fs = 1.0
+lens = {teff = 2541.3, logg = 5.264, radius_rsun = 0.11201, mh = 0.0, distance_ratio = 0.61572}
+physics = {d_source_pc = 7528.01, d_lens_pc = 4635.15, lens_mass_msun = 0.084043, lens_kind = "main sequence", lens_population = "halo", source_population = "thick disc", mu_rel_mas_yr = 8.2951, v_t_kms = 182.27, theta_e_mas = 0.23821, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_381474a860f4ce"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3550.1
+logg = 4.784
+mh = 0.0
+radius_rsun = 0.44319
+tE = 18.3758
+u0 = 0.0743813
+rho = 0.000522878
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 6695.65, d_lens_pc = 1327.26, lens_mass_msun = 0.070447, lens_kind = "brown dwarf", lens_population = "thick disc", source_population = "halo", mu_rel_mas_yr = 11.701, v_t_kms = 73.624, theta_e_mas = 0.5887, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_3a758d6ef379e1"
+generator = "microlensing star"
+source_type = "MS_F"
+teff = 6168.2
+logg = 4.338
+mh = 0.0
+radius_rsun = 1.216
+tE = 42.823
+u0 = 1.33487
+rho = 0.000412964
+fs = 1.0
+lens = {teff = 3358.3, logg = 4.902, radius_rsun = 0.33227, mh = 0.0, distance_ratio = 0.0492364}
+physics = {d_source_pc = 3704.54, d_lens_pc = 182.398, lens_mass_msun = 0.32188, lens_kind = "main sequence", lens_population = "thin disc", source_population = "thick disc", mu_rel_mas_yr = 31.529, v_t_kms = 27.261, theta_e_mas = 3.6965, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_5d5f0aa23b2335"
+generator = "microlensing star"
+source_type = "MS_G"
+teff = 5325.0
+logg = 4.546
+mh = 0.0
+radius_rsun = 0.83276
+tE = 8.54049
+u0 = 1.1636
+rho = 0.00368726
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 12172.1, d_lens_pc = 10217.9, lens_mass_msun = 0.058185, lens_kind = "brown dwarf", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 3.6903, v_t_kms = 178.75, theta_e_mas = 0.086288, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_46d0e383c82776"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 4260.4
+logg = 4.63
+mh = 0.0
+radius_rsun = 0.66109
+tE = 22.0474
+u0 = 0.330154
+rho = 0.000250074
+fs = 1.0
+lens = {teff = 3212.3, logg = 4.924, radius_rsun = 0.27496, mh = 0.0, distance_ratio = 0.131032}
+physics = {d_source_pc = 12091.8, d_lens_pc = 1584.42, lens_mass_msun = 0.23143, lens_kind = "main sequence", lens_population = "thick disc", source_population = "halo", mu_rel_mas_yr = 16.844, v_t_kms = 126.51, theta_e_mas = 1.0167, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_eedc89b1e4078f"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 4176.7
+logg = 4.638
+mh = 0.0
+radius_rsun = 0.64468
+tE = 31.8975
+u0 = 0.926872
+rho = 0.00055092
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 3776.32, d_lens_pc = 1449.69, lens_mass_msun = 0.6, lens_kind = "white dwarf", lens_population = "thick disc", source_population = "thick disc", mu_rel_mas_yr = 16.501, v_t_kms = 113.4, theta_e_mas = 1.4411, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_71bbf8ed53ef40"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3078.8
+logg = 5.051
+mh = 0.0
+radius_rsun = 0.20365
+tE = 59.1084
+u0 = 0.332265
+rho = 0.000218656
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 866.567, d_lens_pc = 291.867, lens_mass_msun = 1.35, lens_kind = "neutron star", lens_population = "thick disc", source_population = "thin disc", mu_rel_mas_yr = 30.885, v_t_kms = 42.733, theta_e_mas = 4.9982, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_61278d36bdc232"
+generator = "microlensing star"
+source_type = "giant"
+teff = 4651.4
+logg = 2.587
+mh = 0.0
+radius_rsun = 10.059
+tE = 2.67869
+u0 = 0.32297
+rho = 0.22283
+fs = 1.0
+lens = {teff = 3249.4, logg = 4.918, radius_rsun = 0.2908, mh = 0.0, distance_ratio = 0.975345}
+physics = {d_source_pc = 837.537, d_lens_pc = 816.888, lens_mass_msun = 0.25561, lens_kind = "main sequence", lens_population = "thick disc", source_population = "thin disc", mu_rel_mas_yr = 34.178, v_t_kms = 132.35, theta_e_mas = 0.25065, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: PARSEC v1.2S isochrone (Bressan et al. 2012; CMD 3.9), [M/H] 0, log age 9.5 (3.2 Gyr); subgiants = label 2 (subgiant branch), giants = labels 3-4 (red giant branch below log g 0 excluded, core helium burning); weighted by the isochrone's IMF weight (Kroupa); radius from log L and log Teff; mix: Golovin et al. 2023, A&A 670, A19 (CNS5, 25 pc, complete to absolute G 19.7): 20 red giants among 4946 main-sequence stars, 264 white dwarfs and 701 brown dwarfs; giants per non-white-dwarf star 20 / 4966 = 0.40%; cross-check Reyle et al. 2021 (10 pc): no giant within 10 pc"
+
+[[star]]
+name = "libin_ulensphys_4e1066edf2212c"
+generator = "microlensing star"
+source_type = "MS_F"
+teff = 6129.5
+logg = 4.344
+mh = 0.0
+radius_rsun = 1.1997
+tE = 7.23132
+u0 = 0.0865288
+rho = 0.000593841
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 5720.2, d_lens_pc = 217.162, lens_mass_msun = 0.074775, lens_kind = "brown dwarf", lens_population = "thick disc", source_population = "thick disc", mu_rel_mas_yr = 82.961, v_t_kms = 85.404, theta_e_mas = 1.6425, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_923ce6bf1979b5"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 4738.5
+logg = 4.583
+mh = 0.0
+radius_rsun = 0.738
+tE = 26.8268
+u0 = 0.506548
+rho = 0.000833527
+fs = 1.0
+lens = {teff = 2576.6, logg = 5.254, radius_rsun = 0.11422, mh = 0.0, distance_ratio = 0.166392}
+physics = {d_source_pc = 4869.99, d_lens_pc = 810.329, lens_mass_msun = 0.085326, lens_kind = "main sequence", lens_population = "thin disc", source_population = "halo", mu_rel_mas_yr = 11.511, v_t_kms = 44.22, theta_e_mas = 0.84549, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_a3e611ae3551cf"
+generator = "microlensing star"
+source_type = "MS_M"
+teff = 3870.1
+logg = 4.652
+mh = 0.0
+radius_rsun = 0.59296
+tE = 27.5418
+u0 = 0.516472
+rho = 0.000227057
+fs = 1.0
+lens = {teff = 4162.0, logg = 4.64, radius_rsun = 0.64185, mh = 0.0, distance_ratio = 0.337978}
+physics = {d_source_pc = 14108.5, d_lens_pc = 4768.37, lens_mass_msun = 0.65536, lens_kind = "main sequence", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 11.416, v_t_kms = 258.05, theta_e_mas = 0.86082, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_f04a94268bde28"
+generator = "microlensing star"
+source_type = "MS_G"
+teff = 5660.0
+logg = 4.449
+mh = 0.0
+radius_rsun = 0.977
+tE = 33.8692
+u0 = 1.14701
+rho = 0.000211356
+fs = 1.0
+lens = {}
+physics = {d_source_pc = 14638.3, d_lens_pc = 3781.12, lens_mass_msun = 1.35, lens_kind = "neutron star", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 15.837, v_t_kms = 283.87, theta_e_mas = 1.4685, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"
+
+[[star]]
+name = "libin_ulensphys_0bac2c5890d781"
+generator = "microlensing star"
+source_type = "MS_K"
+teff = 4493.5
+logg = 4.593
+mh = 0.0
+radius_rsun = 0.70499
+tE = 15.1322
+u0 = 0.287914
+rho = 0.000267047
+fs = 1.0
+lens = {teff = 3269.0, logg = 4.915, radius_rsun = 0.29954, mh = 0.0, distance_ratio = 0.154301}
+physics = {d_source_pc = 12540.6, d_lens_pc = 1935.03, lens_mass_msun = 0.26927, lens_kind = "main sequence", lens_population = "halo", source_population = "halo", mu_rel_mas_yr = 23.63, v_t_kms = 216.76, theta_e_mas = 0.97898, line_of_sight = "l 36 b 39", scaling = "at another source distance D (same lens mass, D_L/D_S, v_t): t_E x sqrt(D/d_source_pc), rho x (D/d_source_pc)^-1/2; the template holds only at d_source_pc"}
+sources = "Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; source star: Kirkpatrick et al. 2024, ApJS 271, 55 (the 20 pc census, arXiv:2312.03639, ancillary table04.csv): every object within 20 pc; masses as adopted there, temperatures from those masses on Mamajek's dwarf sequence; Mamajek's dwarf sequence (data/EEM_dwarf_UBVIJHK_colors_Teff.txt, Pecaut & Mamajek 2013): radius, mass, log g"

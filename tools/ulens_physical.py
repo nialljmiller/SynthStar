@@ -49,20 +49,29 @@ U_MAX = 1.5  # impact parameters drawn uniform 0..U_MAX (the rate is uniform in 
 DETECT = dict(peak_rho_max=21.0, amplitude_min=0.05)  # kept: peak (source x A + lens) brighter than rho 21 at d_source
 D_RANGE_PC = (50.0, 15000.0)
 
-# ---- Galactic model (values to be checked against the papers; see GALAXY_SOURCES)
+# ---- Galactic model (see GALAXY_SOURCES; the papers' values in ~/Argus_work/synthstar_fixes_20261218/lit_microlensing.md)
 GALAXY = dict(R0=8.2, z_sun=0.025,  # kpc
               thin=dict(H=0.300, L=2.6, f=1.0), thick=dict(H=0.900, L=3.6, f=0.12),
               halo=dict(f=0.0051, q=0.64, n=2.77),
-              v_c=233.0, sun_uvw=(11.1, 12.24, 7.25),
-              thin_sigma=(35.0, 20.0, 16.0), thin_drift=10.0, thick_sigma=(67.0, 38.0, 35.0), thick_drift=46.0,
-              halo_sigma=(160.0, 90.0, 90.0), halo_rot=0.0)
-GALAXY_SOURCES = "to be filled from lit_microlensing.md"
+              v_c=238.0, sun_uvw=(11.1, 12.24, 7.25),
+              thin_sigma=(35.0, 22.6, 25.0), thin_drift=10.8, thick_sigma=(67.0, 51.0, 42.0), thick_drift=53.0,
+              halo_sigma=(131.0, 106.0, 85.0), halo_rot=12.0)
+GALAXY_SOURCES = (
+    "densities: Juric et al. 2008, ApJ 673, 864, Table 10 bias-corrected (Z_sun 25 pc; thin H 300 pc, L 2600 pc; thick "
+    "f 0.12, H 900 pc, L 3600 pc; halo f 0.0051, q 0.64, n 2.77); R0 8.2 kpc and circular speed 238 km/s: "
+    "Bland-Hawthorn & Gerhard 2016, ARA&A 54, 529; solar motion (11.1, 12.24, 7.25) km/s: Schoenrich et al. 2010; thin "
+    "disc sigma_R 35, sigma_z 25 km/s (Bland-Hawthorn & Gerhard 2016), sigma_phi = sigma_R x 27.8/43.1 and drift 10.8 "
+    "km/s (Robin et al. 2003, A&A 409, 523, Table 4, 3-5 Gyr ratio and drift); thick disc (67, 51, 42) km/s, drift 53; "
+    "halo (131, 106, 85) km/s, drift 226 (Robin et al. 2003 Table 4); transverse velocity and rate weighting: Han & "
+    "Gould 1995 eq. 3.1, Han 2008 eq. 9; theta_E, kappa: Gould 2000 (natural formalism)")
 
-# ---- lens mass function (Kroupa 2001 initial mass function; remnants as Gould 2000)
-IMF = dict(edges=(0.01, 0.08, 0.5, 120.0), slopes=(0.3, 1.3, 2.3))
-TURNOFF = 1.0  # Msun: initial masses above this are remnants today (an old disc)
-REMNANTS = ((1.0, 8.0, "white dwarf", 0.6), (8.0, 40.0, "neutron star", 1.35), (40.0, 120.0, "black hole", 9.0))
-MF_SOURCES = "to be filled"
+# ---- lens mass function (Kroupa 2001 eq. 2; remnants as Gould 2000, ApJ 535, 928)
+IMF = dict(edges=(0.01, 0.08, 0.5, 100.0), slopes=(0.3, 1.3, 2.3))
+TURNOFF = 1.0  # Msun: initial masses above this are remnants today (an old disc; Gould 2000)
+REMNANTS = ((1.0, 8.0, "white dwarf", 0.6), (8.0, 40.0, "neutron star", 1.35), (40.0, 100.0, "black hole", 5.0))
+MF_SOURCES = ("Kroupa 2001, MNRAS 322, 231, eq. 2 (slopes 0.3, 1.3, 2.3; breaks 0.08, 0.5 Msun; 0.01-100 Msun); "
+              "remnants as Gould 2000, ApJ 535, 928 p. 4: 1-8 Msun -> white dwarf 0.6 Msun, 8-40 -> neutron star 1.35, "
+              "40-100 -> black hole 5 Msun; no binary lenses, no birth kicks")
 
 
 def galactocentric(l, b, d):
@@ -272,7 +281,8 @@ def design(l, b):
                     radius_rsun=float(f"{rad:.5g}"), tE=float(f"{c['t_e'][i]:.6g}"), u0=float(f"{c['u0'][i]:.6g}"),
                     rho=float(f"{rho[i]:.6g}"), fs=1.0, lens=lens, physics=physics,
                     sources="Galactic model and lens mass function: tools/ulens_physical.py GALAXY_SOURCES, MF_SOURCES; "
-                            "sources: " + UL.CENSUS)
+                            "source star: " + (f"{UL.CENSUS}; {UL.DWARFS}" if typ.startswith("MS_") else
+                                               UL.PARSEC + "; mix: " + UL.EVOLVED[typ]["source"]))
         name = "libin_ulensphys_" + hashlib.sha256(json.dumps(keys, sort_keys=True).encode()).hexdigest()[:14]
         jobs.append(dict(family="ulensphys", definition=dict(name=name, **keys)))
     assert len({j["definition"]["name"] for j in jobs}) == N
