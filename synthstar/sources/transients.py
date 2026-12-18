@@ -16,7 +16,8 @@ def microlensing(folder, k, name):
 
 def microlensing_star(folder, k, name):
     return T.make_microlensing_star(folder / "sed.h5", k["source_type"], k["teff"], k["logg"], k["mh"], k["radius_rsun"],
-                                    k["tE"], k["u0"], k["rho"], k["fs"], k["sources"])
+                                    k["tE"], k["u0"], k["rho"], k["fs"], k["sources"], k["lens"] or None,
+                                    k["physics"] or None)
 
 
 def dwarf_nova(folder, k, name):
@@ -68,7 +69,10 @@ GENERATORS = [
                    u0=(REQUIRED, "impact parameter (Einstein radii)"),
                    rho=(0.0, "source radius (Einstein radii); 0 = a point source"),
                    fs=(1.0, "the source's fraction of the baseline light; 1 = no blend"),
-                   sources=("", "references of the star's parameters")),
+                   sources=("", "references of the star's parameters"),
+                   lens=({}, "a luminous lens {teff, logg, radius_rsun, distance_ratio = D_L/D_S, mh}: its own light is "
+                             "the blend (fs ignored, derived); empty = no lens light"),
+                   physics=({}, "the event's physical parameters (lens mass, distances, velocities), copied to meta.json")),
               microlensing_star, "Paczynski 1986; see sources"),
     Generator("dwarf nova", "transient", "steady disc",
               "dwarf-nova outburst: a steady optically thick disc whose accretion rate rises, plateaus and decays, plus "

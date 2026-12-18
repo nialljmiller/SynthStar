@@ -194,18 +194,38 @@ def make_microlensing(out, t_e, u0, bp_rp, rho=0.0, fs=1.0):
     return write(out, WAVE, time, flux, attrs)
 
 
-def make_microlensing_star(out, source_type, teff, logg, mh, radius_rsun, t_e, u0, rho=0.0, fs=1.0, sources=""):
+def make_microlensing_star(out, source_type, teff, logg, mh, radius_rsun, t_e, u0, rho=0.0, fs=1.0, sources="",
+                           lens=None, physics=None):
     """A star from the atmosphere grid (teff, logg, mh; config.toml [colors] stellar_atm) of radius radius_rsun, its own
     light at 10 pc, magnified as make_microlensing does: light = (fs A + 1 - fs) x the star, the same time steps.
     The star is the whole unlensed light (the source fs of it, the rest an unlensed blend of the same colour), so its
-    quiet magnitudes are the baseline's. How far and how bright: the observation's."""
+    quiet magnitudes are the baseline's. How far and how bright: the observation's.
+    lens: optional dict (teff, logg, radius_rsun, distance_ratio = D_L / D_S, mh) of a luminous lens: its own light,
+    unmagnified, is then the blend instead of fs (fs is derived, the source's share in rho), and since the template is
+    the system seen from 10 pc at the source's distance, the lens is put at 10 pc x distance_ratio (brighter by
+    (D_S / D_L)^2). physics: optional dict of the event's physical parameters, copied into meta.json."""
     from synthstar import binary
     from synthstar.flares import argus_ab, quiet_surface
 
     sed = quiet_surface(teff, logg, mh) * (radius_rsun * RSUN / (DISTANCE_PC * PC)) ** 2  # f_lambda at 10 pc
     time, A = lensing_steps(t_e, u0, rho)
-    flux = lensed(sed, A, fs)
-    peak = sed * (fs * A.max() + 1 - fs)
+    lens_attrs = {}
+    if lens:  # a luminous lens: its own light, unmagnified, is the blend (fs is then ignored and derived)
+        lens_sed = quiet_surface(lens["teff"], lens["logg"], lens.get("mh", 0.0)) * (
+            lens["radius_rsun"] * RSUN / (lens["distance_ratio"] * DISTANCE_PC * PC)) ** 2
+        flux = A[:, None] * sed[None, :] + lens_sed[None, :]
+        peak = sed * A.max() + lens_sed
+        fs = float(10 ** (-0.4 * (argus_ab(sed, "rho") - argus_ab(sed + lens_sed, "rho"))))  # source share, rho band
+        if not np.isfinite(fs):  # Argus filters not installed: the share in 5500-7500 A
+            band = (WAVE >= 5500) & (WAVE <= 7500)
+            fs = float(sed[band].sum() / (sed + lens_sed)[band].sum())
+        lens_attrs = dict(lens_teff=float(lens["teff"]), lens_logg=float(lens["logg"]),
+                          lens_radius_rsun=float(lens["radius_rsun"]), lens_distance_ratio=float(lens["distance_ratio"]),
+                          lens_rho=argus_ab(lens_sed, "rho"), lens_beta=argus_ab(lens_sed, "beta"))
+        sed = sed + lens_sed  # the baseline: source and lens
+    else:
+        flux = lensed(sed, A, fs)
+        peak = sed * (fs * A.max() + 1 - fs)
     quiet = dict(G=float(binary.vega_mag(WAVE, sed, "G")), beta=argus_ab(sed, "beta"), rho=argus_ab(sed, "rho"))
     attrs = dict(kind="microlensing", model="microlensing_star", reference="Paczynski 1986; source: " + sources,
                  z=float("nan"), peak_days=0.0, distance_pc=DISTANCE_PC, source_type=source_type,
@@ -213,6 +233,7 @@ def make_microlensing_star(out, source_type, teff, logg, mh, radius_rsun, t_e, u
                  t_e=float(t_e), u0=float(u0), rho=float(rho), fs=float(fs), peak_A=float(A.max()),
                  end_steps_A_minus_1=float(max(A[0], A[-1]) - 1), quiet_G=quiet["G"], quiet_beta=quiet["beta"],
                  quiet_rho=quiet["rho"], peak_beta=argus_ab(peak, "beta"), peak_rho=argus_ab(peak, "rho"),
+                 **lens_attrs, **{k: (float(v) if isinstance(v, (int, float)) else str(v)) for k, v in (physics or {}).items()},
                  params=f"t_E {t_e:g} d, u0 {u0:g}, rho {rho:g}, fs {fs:g}; {source_type} source {teff:g} K, log g "
                         f"{logg:g}, [M/H] {mh:g}, R {radius_rsun:g} Rsun; baseline at 10 pc G {quiet['G']:.2f} (Vega), "
                         f"rho {quiet['rho']:.2f} (AB); peak A {A.max():.1f}")
