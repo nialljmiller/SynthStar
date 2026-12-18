@@ -88,6 +88,36 @@ both stars' mass, Teff, radius, log g and stage and the out-of-eclipse absolute 
 `data/library/deb_20261216.json` from `tools/deb_library.py` and the committed isochrone points
 `data/library/deb_parsec_constant_sfr.csv`; the old families are kept as they are.
 
+## Microlensing from a Galactic model (`libin_ulensphys_*`), 2026-12-18
+
+Replaces `libin_ulens_*` for injection. Those events had timescales drawn log-uniform 0.01-500 d with no lens, distance
+or velocity behind them; placed by the image maker, most kept events were longer than 100 d and implied lens-source
+speeds of a few km/s (review of the f247 nights, 2026-12-18). `tools/ulens_physical.py` draws each event from a Galactic
+model along one line of sight (default l 36, b +39, the f247 field): source distance from the Jurić et al. 2008 star
+density (thin and thick disc, halo) times distance squared, lens distance along the way, lens mass from the Kroupa 2001
+initial mass function with stars above 1 Msun turned into remnants as in Gould 2000 (white dwarfs 0.6, neutron stars
+1.35, black holes 5 Msun), velocities from rotation plus the dispersions of each population (Bland-Hawthorn & Gerhard
+2016; Robin et al. 2003), and impact parameter uniform 0-1.5. 400,000 such events are weighted by how often they
+happen (n_S D_S^2 n_L theta_E D_L^2 mu_rel; Han 2008 eq. 9), and the 1024 templates are drawn by that weight from the
+events whose peak is brighter than Argus rho 21 with at least 0.05 mag of brightening (no dust). Source stars are the
+per-unit-volume mix of `libin_ulens_*`. A lens on the main sequence adds its own unmagnified light (the blend), so the
+events change colour slightly; remnants and brown dwarfs are dark.
+
+Each template is the source and lens seen from 10 pc at the design source distance `physics.d_source_pc` in meta.json;
+the image maker places the source there (t_E and rho hold only at that distance; at another distance D they scale as
+sqrt(D/d) and (D/d)^-1/2). meta.json also has lens mass and kind, lens distance, populations, mu_rel, v_t and theta_E.
+
+Check (`tools/ulens_physical.py`, the same model on Galactic-plane sight lines l 30-60, |b| 1.5-2, sources within 8 kpc):
+rate-weighted mean t_E 53-58 d, median 40-43 d, 5% below 10 d. Published disc samples: mean 61.5 +- 5.0 d with very few
+events below 10 d (OGLE-IV, |l| > 20 deg; Mróz et al. 2020), 61.0 +- 8.3 d (ZTF; Rodriguez et al. 2022), 51.7 +- 3.3 d,
+median 42.0 d (ZTF DR17; Medford et al. 2023). At l 36, b +39 the model gives mean 33 d, median 23 d (sources mostly
+thick disc and halo, faster); no survey has measured high-latitude timescales; Han 2008 predicts 19-27 d for bright
+nearby sources. Library: t_E 5-95% 4.6-86 d, design source distances 1.6-14 kpc (median 6.5), 72% luminous lenses.
+Not included: annual parallax, binary lenses, unrelated blends, dust (lens and source get the image maker's one distance).
+
+The finite-source magnification (`transients.magnification`) now integrates A - 1 without cancellation: far from the
+lens (u >> rho) the old sum lost A - 1 entirely (u = 50 lens radii, rho 3e-5: out by about 2e-4 of the baseline).
+
 ## Microlensing of ordinary stars (`libin_ulens_*`), 2026-12-16
 
 The `libin_microlensing_*` sources are MESA templates picked by Gaia BP-RP alone (median absolute rho -0.1, mostly
