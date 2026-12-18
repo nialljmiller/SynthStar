@@ -245,6 +245,9 @@ def make_dwarf_nova_cycle(out, kind, p_orb_h, t_cycle_days, span_days, m_wd, t_w
                  n_events=len(events), events=str([{k: (round(v, 3) if isinstance(v, float) else v) for k, v in e.items()}
                                                    for e in events]),
                  sky_weight=float(sky_weight), sources=sources,
+                 params=f"{kind}, P_orb {p_orb_h:g} h, cycle {t_cycle_days:g} d, {len(events)} events in {span_days:g} d; "
+                        f"M_wd {m_wd:g}, T_wd {t_wd:g} K, r_out {r_out:g} Rsun, i {incl:g} deg; at 10 pc rho "
+                        f"{rho_q:.2f} quiescent, {float(argus_ab(flux[int(np.argmax(mag[rows]))], 'rho')):.2f} peak",
                  flicker_note="apply 1 + (flicker_factor - 1) x flicker_scale(t); flicker_factor repeats every "
                               f"{f_time[-1] + 1 / 1440:g} d; columns beta, rho")
     T.write(out, W, t[rows], flux.astype(np.float32), attrs)
