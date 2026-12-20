@@ -1,13 +1,20 @@
 """Design of the glint library (libin_glint_*, 1024 glints), 2026-12-17: physical model (synthstar/glints.py).
 
 Physical quantities drawn per object (ranges: widest plausible; most are assumptions, marked):
-- orbit class shares among the kept glints: high 0.6, medium 0.2, low 0.2 (assumption: Corbett et al. 2020 and
-  Tanaka et al. 2025 find most glints in high orbits, Corbett et al. 2023 most in low orbit).
-- range: high 36,000-41,000 km (geostationary belt, slant range); medium 8,000-25,000 km (log-uniform; navigation
-  orbits and transfer/eccentric orbits); low 400-3,000 km (log-uniform).
-- motion: high 10-20 arcsec/s eastward against the stars (position angle 90 +- 5 deg; geostationary 15 arcsec/s, Nir
-  et al. 2021); medium and low: transverse speed 1-4 and 3-7.6 km/s over the range, any direction.
-- Earth's shadow radius around the antisolar point: 9, 14, 50 deg (Corbett et al. 2020).
+- orbit class shares among the kept glints: low 0.45, medium 0.45, high 0.10. Vasquez Soto (2024, UNC PhD thesis,
+  ch. 2) fitted orbits to 1,176 Evryscope glint tracklets: low (below 2,000 km) 40.3%, medium (2,000-35,786 km) 51.1%,
+  geostationary belt and above 8.6%; his 2-minute exposures miss many fast low-orbit objects, and Argus's short
+  exposures will not, so low is set above the measured 40%.
+- altitude: low 400-2,000 km (log-uniform); medium 75% lower (2,000-8,000 km, log-uniform) and 25% upper
+  (20,000-35,000 km), since the thesis finds most medium-orbit glints in lower MEO, few up to ~25,000 km and a second
+  group near the top of MEO (split assumed from its text); high 10% in the geostationary belt (35,786 km), 90% above it
+  (36,000-100,000 km, log-uniform), since 103 of his 113 high orbits lie above the belt.
+- range: slant range from the altitude at an elevation drawn uniform in sin(elevation) between 20 and 90 deg.
+- motion: geostationary belt 10-20 arcsec/s eastward against the stars (position angle 90 +- 5 deg; geostationary
+  15 arcsec/s, Nir et al. 2021); every other object: transverse speed 0.3-1 x its circular orbital speed at that
+  altitude, over the range, any direction.
+- Earth's shadow radius around the antisolar point: arcsin(R_earth / (R_earth + altitude)), which gives Corbett et
+  al. 2020's 50, 14 and 9 deg for low orbit, 20,000 km and the geostationary belt.
 - facet: area 0.001-30 m2 (log-uniform: debris fragment to solar-panel section); specular reflectivity 0.05-0.95
   (cover glass to metal foil); RMS slope error 0.001-0.1 rad (log-uniform: optically flat glass to crinkled foil);
   incidence 0-80 deg.
@@ -39,10 +46,10 @@ N, PER_FILE, SEED = 1024, 32, 20261217
 TAG = "glint_20261217"
 MANIFEST = REPO / "data/library" / f"{TAG}.json"
 STARS = REPO / "examples/stars" / TAG
-SOURCES = ("Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Fankhauser et al. "
+SOURCES = ("Vasquez Soto 2024 (PhD thesis, UNC); Corbett et al. 2020, 2023; Nir et al. 2021; Karpov & Peloton 2022; Tanaka et al. 2025; Fankhauser et al. "
            "2023; design: tools/glint_library.py")
-SHARES = dict(high=0.6, medium=0.2, low=0.2)
-SHADOW = dict(high=9.0, medium=14.0, low=50.0)
+SHARES = dict(low=0.45, medium=0.45, high=0.10)
+R_EARTH, GM_EARTH, GEO_ALT = 6371.0, 398600.4, 35786.0  # km, km3/s2, km
 M05_LIMIT = 17.0
 FACET_M2, FACET_Q = (0.001, 30.0), float(sys.argv[sys.argv.index("--q") + 1]) if "--q" in sys.argv else 1.0  # N(>area) ~ area^-q; q = 1 reproduces the Tomo-e count slope (printed comparison)
 SPIN_S = (float(sys.argv[sys.argv.index("--spin-min") + 1]) if "--spin-min" in sys.argv else 0.5, 300.0)
@@ -55,19 +62,28 @@ def logu(rng, lo, hi):
 
 
 def draw(rng, oc):
-    if oc == "high":
-        rng_km, rate, pa = rng.uniform(36000, 41000), rng.uniform(10, 20), (90 + rng.normal(0, 5)) % 360
+    if oc == "low":
+        alt = logu(rng, 400, 2000)
+    elif oc == "medium":
+        alt = logu(rng, 2000, 8000) if rng.uniform() < 0.75 else rng.uniform(20000, 35000)
     else:
-        rng_km = logu(rng, 8000, 25000) if oc == "medium" else logu(rng, 400, 3000)
-        v = rng.uniform(1, 4) if oc == "medium" else rng.uniform(3, 7.6)
+        alt = GEO_ALT if rng.uniform() < 0.10 else logu(rng, 36000, 100000)
+    el = np.arcsin(rng.uniform(np.sin(np.radians(20)), 1.0))
+    r = R_EARTH + alt
+    rng_km = float(np.sqrt(r ** 2 - (R_EARTH * np.cos(el)) ** 2) - R_EARTH * np.sin(el))
+    if alt == GEO_ALT:
+        rate, pa = rng.uniform(10, 20), (90 + rng.normal(0, 5)) % 360
+    else:
+        v = rng.uniform(0.3, 1.0) * np.sqrt(GM_EARTH / r)
         rate, pa = v / rng_km * 206265.0, rng.uniform(0, 360)
+    shadow = float(np.degrees(np.arcsin(R_EARTH / r)))
     lo, hi = FACET_M2
     facet = float((lo ** -FACET_Q - rng.uniform() * (lo ** -FACET_Q - hi ** -FACET_Q)) ** (-1 / FACET_Q))
     return dict(facet_area_m2=facet, reflectivity=rng.uniform(0.05, 0.95), roughness_rad=logu(rng, 0.001, 0.1),
                 incidence_deg=rng.uniform(0, 80), offset_sigma=3.72 * np.sqrt(rng.uniform()),
                 spin_period_s=logu(rng, *SPIN_S), spin_phase=rng.uniform(), sweep_factor=np.sqrt(1 - rng.uniform() ** 2),
                 body_area_m2=facet * logu(rng, 1, 30), albedo=rng.uniform(0.05, 0.3), phase_deg=rng.uniform(20, 160),
-                range_km=rng_km, orbit_class=oc, rate_arcsec_s=rate, position_angle_deg=pa, shadow_radius_deg=SHADOW[oc])
+                range_km=rng_km, orbit_class=oc, rate_arcsec_s=rate, position_angle_deg=pa, shadow_radius_deg=shadow)
 
 
 def light_curve(p):
@@ -85,7 +101,7 @@ def light_curve(p):
 def design():
     rng = np.random.default_rng(SEED)
     want = {oc: int(round(N * s)) for oc, s in SHARES.items()}
-    want["high"] += N - sum(want.values())
+    want["low"] += N - sum(want.values())
     rows, tried = [], {oc: 0 for oc in SHARES}
     for oc in SHARES:
         got = 0
