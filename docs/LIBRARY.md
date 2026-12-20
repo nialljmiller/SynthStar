@@ -130,10 +130,12 @@ at most 0.5 s, at least 2 mag above the steady light, 0.5 s-equivalent magnitude
 calibrations, not physics: the facet-area distribution N(>A) ~ A^-1, chosen because it reproduces the Tomo-e count
 slope (ratio of counts brighter than 15.5 and 11 on the 0.5 s scale: 4.6, measured about 5), and the orbit-class shares
 among kept glints (low 0.45, medium 0.45, high 0.10; Vasquez Soto 2024, UNC PhD thesis, fitted Evryscope glint orbits: low 40%, medium 51%, geostationary and above 9%, with fast low orbits undercounted). Altitudes follow the thesis (most medium-orbit glints below 8,000 km; most high orbits above the geostationary belt); range is the slant range at a random elevation above 20 deg; Earth's shadow radius is computed from the altitude. Compared with survey measurements
-(printed by the tool): flash FWHM 16/50/84% 0.006/0.046/0.21 s (measured 0.001-0.3 s); peak G 7.9/11.3/13.8 (measured
-4-16); 57% show more than one flash within 2 mag of the brightest inside 60 s (Tomo-e: 70% in sequences); median 11
+(printed by the tool): flash FWHM 16/50/84% 0.003/0.026/0.17 s (measured 0.001-0.3 s); peak G 5.6/9.1/12.4 (measured
+4-16); 72% show more than one flash within 2 mag of the brightest inside 60 s (Tomo-e: 70% in sequences); median 13
 flashes in a 30 s track of 5 or more (ZTF 9), longest 59 (ZTF 384: faster tumblers than 0.5 s are not drawn, to keep
-files small); steady light 2-19 mag below the flash (measured at least 2-6).
+files small); steady light 2-17 mag below the flash (measured at least 2-6). With these orbit shares the count ratio
+brighter than 15.5 and 11 on the 0.5 s scale is 2.6 (Tomo-e about 5, from a mostly high-orbit sample); the facet-area
+slope barely changes it (2.6-3.3 for slopes 1-2), because nearby low-orbit glints are bright whatever their facet.
 
 ## High-amplitude delta Scuti stars (`lib_hads_*`), 2026-12-17
 
