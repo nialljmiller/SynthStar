@@ -207,17 +207,25 @@ def unpack(track, workers=8):
 
 
 # ---------------------------------------------------------------- constant-star templates
+COOL_DWARFS = C.DATA / "cool_dwarf_templates.h5"  # M dwarfs beyond the tracks' colours (tools/cool_dwarf_templates.py)
+
+
 class Templates:
-    """MESA SEDs (f_lambda at 10 pc) indexed by Gaia BP-RP, metal-poor track preferred."""
+    """MESA SEDs (f_lambda at 10 pc) indexed by Gaia BP-RP, metal-poor track preferred; plus the main-sequence M-dwarf
+    spectra of data/cool_dwarf_templates.h5 (atmosphere grid at Mamajek's dwarf sequence, K7V-M9.5V), which the
+    tracks do not reach (they stop at BP-RP about 2.46)."""
 
     def __init__(self, stride=1):
         import astropy.units as u
         import h5py
 
         waves, fluxes, colours, g, feh = None, [], [], [], []
-        for path in sorted(glob.glob(str(C.RUNS / "*_sed" / "seds.h5"))):
+        paths = sorted(glob.glob(str(C.RUNS / "*_sed" / "seds.h5"))) + ([str(COOL_DWARFS)] if COOL_DWARFS.exists() else [])
+        for path in paths:
             with h5py.File(path) as f:
                 w = f["wavelength"][:]
+                if waves is not None and (len(w) != len(waves) or not np.allclose(w, waves)):
+                    raise ValueError(f"{path}: wavelengths differ from the other templates'")
                 waves = w
                 sel = slice(None, None, stride)
                 fluxes.append(f["flux"][sel])

@@ -12,7 +12,8 @@ those). The generators and their keys: python -m synthstar.sources. A star file 
 by the Argus image maker: python -m argus_image.field_library --gaia-list RA DEC --write my_field.toml. A star folder holds
 
     star.toml    the definition it was built from (every key)
-    meta.json    what was built: kind, engine, model parameters; real stars also position, ephemeris, sightline E(B-V)
+    meta.json    what was built: kind, engine, model parameters, the atmosphere grid configured (path, sha256); real
+                 stars also position, ephemeris, sightline E(B-V)
     sed.h5       the model: SEDs against time (transients, before dust) or one cycle at 10 pc (periodic)
     catalogue/   (sets) the catalogue files
     summary.md   the same, to read
@@ -21,12 +22,14 @@ Stars already built from the same definition are skipped; a changed definition u
 unless the name is given to --rebuild.
 """
 import argparse
+import hashlib
 import json
 import shutil
 import sys
 import time
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
@@ -60,6 +63,18 @@ def is_built(kind, definition):
     return star_toml.exists() and tomllib.loads(star_toml.read_text())[kind] == written
 
 
+@lru_cache
+def atmosphere_grid():
+    """The atmosphere grid configured for this build (config.toml [colors] stellar_atm) and its flux cube's sha256,
+    written into every meta.json (whether or not the object's light comes from it)."""
+    path = Path(C.colors_path("stellar_atm")) / "flux_cube.bin"
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 22), b""):
+            digest.update(block)
+    return dict(atmosphere_grid=str(path.parent), atmosphere_grid_sha256=digest.hexdigest())
+
+
 def build_star(kind, gen, definition, keys):
     """Run the generator into stars/<name>/ and write star.toml, meta.json and summary.md next to its output."""
     name = definition["name"]
@@ -74,7 +89,7 @@ def build_star(kind, gen, definition, keys):
         return False
     meta.pop("generator", None)  # the transient makers' own name for their engine
     meta = dict(name=name, generator=gen.name, engine=meta.pop("engine", gen.engine), timing=gen.timing,
-                built=time.strftime("%Y-%m-%d %H:%M:%S"), **meta)
+                built=time.strftime("%Y-%m-%d %H:%M:%S"), **atmosphere_grid(), **meta)
     as_json = json.dumps(meta, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
     (folder / "meta.json").write_text(as_json)
     (folder / "star.toml").write_text(f"# made by make_stars.py; stars/{name}/\n" + "\n".join(table(f"[{kind}]", definition)))

@@ -78,18 +78,28 @@ def gaia_mags(wave, flam, ebv=0.0):
     return vega_mag(wave, seen, "G"), vega_mag(wave, seen, "Gbp") - vega_mag(wave, seen, "Grp")
 
 
-INTRINSIC = np.round(np.arange(-0.40, 2.461, 0.02), 2)  # intrinsic BP-RP grid (the MESA templates' range)
 EBV_GRID = np.round(np.arange(0.0, 4.001, 0.05), 2)
 
 
 @cache
+def intrinsic_grid():
+    """Intrinsic BP-RP grid of the inversion: -0.40 to the reddest template's colour, every 0.02 mag (2.46 with the
+    MESA tracks alone; about 5.1 with data/cool_dwarf_templates.h5)."""
+    from .seds import Templates
+
+    top = float(np.floor(np.max(Templates().colour) / 0.02) * 0.02)
+    return np.round(np.arange(-0.40, top + 1e-6, 0.02), 2)
+
+
+@cache
 def template_grid():
-    """For the MESA template of each intrinsic BP-RP (Templates.index, as every star's SED is chosen): its BP-RP and
-    A_G seen through each E(B-V) of EBV_GRID. Arrays (intrinsic, E(B-V))."""
+    """For the template of each intrinsic BP-RP of intrinsic_grid() (Templates.index, as every star's SED is chosen):
+    its BP-RP and A_G seen through each E(B-V) of EBV_GRID. Arrays (intrinsic, E(B-V))."""
     from .seds import Templates
 
     templates = Templates()
     wave = templates.wave.value
+    INTRINSIC = intrinsic_grid()
     colour, a_g = np.zeros((len(INTRINSIC), len(EBV_GRID))), np.zeros((len(INTRINSIC), len(EBV_GRID)))
     for i, c in enumerate(INTRINSIC):
         flux = templates.flux[templates.index(c)]
@@ -112,6 +122,7 @@ def deredden(G, bp_rp, ebv):
     seen through that dust, is the measured one; its A_G. Colours beyond the templates' take the end template."""
     G, bp_rp, ebv = (np.atleast_1d(np.asarray(x, float)) for x in (G, bp_rp, ebv))
     colour, a_g = template_grid()
+    INTRINSIC = intrinsic_grid()
     seen, extinction = on_ebv(colour, ebv), on_ebv(a_g, ebv)
     # the reddened colour rises with the intrinsic one, except where neighbouring templates (other metallicities)
     # redden differently: above E(B-V) ~ 0.9, by up to 0.05 mag at E(B-V) = 4; their running maximum is used
@@ -127,6 +138,7 @@ def redden_gaia(G0, intrinsic, ebv):
     """The inverse of deredden: G and BP-RP of stars of dust-free G0 and intrinsic BP-RP seen through E(B-V) ebv."""
     G0, intrinsic, ebv = (np.atleast_1d(np.asarray(x, float)) for x in (G0, intrinsic, ebv))
     colour, a_g = template_grid()
+    INTRINSIC = intrinsic_grid()
     seen, extinction = on_ebv(colour, ebv), on_ebv(a_g, ebv)
     a_G = np.array([np.interp(c, INTRINSIC, row) for c, row in zip(intrinsic, extinction)])
     bp_rp = np.array([np.interp(c, INTRINSIC, row) for c, row in zip(intrinsic, seen)])

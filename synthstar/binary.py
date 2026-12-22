@@ -31,6 +31,7 @@ from functools import lru_cache
 import json
 import logging
 import time
+import warnings
 
 import h5py
 import numpy as np
@@ -52,11 +53,23 @@ DWARFS = C.DATA / "EEM_dwarf_UBVIJHK_colors_Teff.txt"
 
 
 # ---------------------------------------------------------------- spectra and photometry (MESA colors data)
+_CLAMPED = set()  # sides of the atmosphere grid already reported by surface_sed
+
+
 def surface_sed(teff, logg, mh):
     """Surface flux F_lambda (erg/s/cm2/A) from the atmosphere grid (config.toml [colors] stellar_atm; Kurucz 2003 by
     default): bilinear in (Teff, log g) in log flux at the nearest [M/H] with spectra at both bracketing Teff; empty
-    grid points take the nearest filled log g at that Teff. Outside the grid the edge spectra are used (clamped)."""
+    grid points take the nearest filled log g at that Teff. Outside the grid the edge spectra are used (clamped), with
+    a warning naming the grid: Kurucz 2003 alone stops at 3,500 K, so cooler stars need the BT-Settl extension
+    (config.toml.example)."""
     T, Gg, M, wave, flux = atmosphere_cube()
+    side = ("Teff below" if teff < T[0] else "Teff above" if teff > T[-1] else
+            "log g below" if logg < Gg[0] else "log g above" if logg > Gg[-1] else None)
+    if side and side not in _CLAMPED:  # once per process and side, so a star of many spectra does not repeat it
+        _CLAMPED.add(side)
+        warnings.warn(f"surface_sed: Teff {teff:.0f} K, log g {logg:.2f} ({side} the atmosphere grid "
+                      f"{C.colors_path('stellar_atm')}: Teff {T[0]:.0f}-{T[-1]:.0f} K, log g {Gg[0]:g}-{Gg[-1]:g}): "
+                      f"the edge spectrum is used; further cases on this side are not reported", stacklevel=2)
     i1 = int(np.clip(np.searchsorted(T, teff), 1, len(T) - 1))
     im = int(nearest_meta(_coverage()[2][i1 - 1][None, :], M, mh)[0])
     j1 = int(np.clip(np.searchsorted(Gg, logg), 1, len(Gg) - 1))

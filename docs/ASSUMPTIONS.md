@@ -104,7 +104,12 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   through that E(B−V), is the measured one gives the intrinsic colour, and its A_G the dust-free G. At observation that
   SED, scaled to the dust-free G, is seen through the dust where the star is observed: at its real position, exactly as
   Gaia measured it; in a synthetic field, through the new sightline. Only colour is matched (not gravity, metallicity
-  or mass). Above E(B−V) ≈ 0.9 neighbouring templates of other metallicities redden slightly differently (≤ 0.05 mag
+  or mass). The tracks stop at BP-RP about 2.46, so since 2026-12-22 the templates also hold 176 main-sequence M-dwarf
+  spectra (`data/cool_dwarf_templates.h5`, `tools/cool_dwarf_templates.py`): the atmosphere grid (BT-Settl below
+  3,500 K) at Teff 2,350-4,100 K every 10 K, radius and mass from Mamajek's dwarf sequence (version 2022.04.16), [M/H]
+  0, BP-RP 1.63-5.17; their synthetic G-RP at a given BP-RP is within 0.025 mag of Mamajek's measured dwarf colours
+  (K7V-M9.5V). Over BP-RP 1.6-2.46 they compete with the tracks' pre-main-sequence and giant rows, and the mild
+  preference for metal-poor tracks usually picks those. Above E(B−V) ≈ 0.9 neighbouring templates of other metallicities redden slightly differently (≤ 0.05 mag
   in BP−RP at E(B−V) = 4); the inversion uses their running maximum. Sources with no or blended BP−RP take a median
   colour.
 - **Pulsators** (`synthstar/rsp.py`): MESA RSP models whose linear period of the star's own mode is tuned to the
@@ -143,7 +148,9 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
 - **Atmospheres** (one setting: config.toml `[colors] stellar_atm`, read by the MESA runs, by
   `synthstar/binary.surface_sed` and by the grid check `synthstar/history.inside_atmosphere_grid`). Default: MESA's
   Kurucz 2003 grid, 3500-50000 K, log g 0-5, [M/H] -2.5 to +0.5; cooler stars get the 3500 K spectrum (clamped) and
-  are flagged outside the grid. For cool stars (Miras, M dwarfs) `tools/extend_atmosphere_grid.py` adds BT-Settl
+  are flagged outside the grid (`surface_sed` warns once per side of the grid, 2026-12-22). config.toml.example now
+  names the extended grid below, with which the libin_* flare, microlensing, binary and dwarf-nova libraries were built
+  on Wren (2026-12-16 to 18); every meta.json records the grid configured and its sha256 (`make_stars.py`). For cool stars (Miras, M dwarfs) `tools/extend_atmosphere_grid.py` adds BT-Settl
   spectra (Allard et al. 2012, from SVO as SED_Tools downloads them) below 3500 K: solar-scaled (alpha 0) only, at
   Kurucz's [M/H] nodes, which BT-Settl has at [M/H] 0 (2000-3400 K, log g -0.5 to 6), +0.5 (2600-3400 K) and -0.5
   (2600-3400 K, log g 4-4.5 only). Metal-poor stars below 3500 K therefore take the nearest [M/H] with a spectrum and
