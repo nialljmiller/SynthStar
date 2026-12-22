@@ -142,9 +142,10 @@ GENERATORS = [
                    fwhm_e33_min=(REQUIRED, "true FWHM (minutes) of a 1e33 erg flare"),
                    fwhm_slope=(REQUIRED, "FWHM ~ E^fwhm_slope"),
                    fwhm_scatter=(0.2, "scatter of log10 FWHM (dex)"),
-                   t_peak_k=(14000.0, "median blackbody temperature at the peak of a 1e34 erg flare (K; Howard et al. 2020)"),
+                   t_peak_k=(14000.0, "median blackbody temperature at the peak of a 1e34 erg flare (K; Howard et al. "
+                                      "2020, whose g'-band energies are 0.7-0.9 x the code's: synthstar/flares.py)"),
                    t_peak_slope=(0.128, "T_peak ~ E^t_peak_slope (Howard et al. 2020, Table 2)"),
-                   t_peak_scatter=(0.14, "scatter of log10 T_peak (dex)"),
+                   t_peak_scatter=(0.14, "scatter of log10 T_peak (dex; ASSUMED)"),
                    t_end_k=(8000.0, "temperature as a flare fades (K; Kowalski et al. 2013)"),
                    t_end_scatter=(600.0, "scatter of t_end_k (K)"),
                    sources=("", "references of the drawn parameters")),

@@ -145,10 +145,23 @@ def energies_and_widths(out, folders):
         drawn = star["rate33"] * ((grid / 1e33) ** (1 - star["alpha"]) - (star["e_max"] / 1e33) ** (1 - star["alpha"]))
         ax[0].loglog(grid, drawn, c + "--", lw=0.8)
         ax[1].loglog(meta["flare_energy_erg"], meta["flare_fwhm_min"], ".", color=c, ms=3)
+    # each host type's relation, as its stars were drawn (the median; the scatter is fwhm_scatter dex)
     grid = np.geomspace(1e29, 1e37, 50)
-    ax[1].loglog(grid, 3.05 * (grid / 1e33) ** 0.39, "k-", label="relation drawn from (3.05 min at 1e33 erg, E^0.39)")
-    ax[1].loglog([10 ** 34.1], [8.2], "r*", ms=12, label="Howard et al. 2019: median 8.2 min at 10^34.1 erg")
-    ax[1].legend(fontsize=8)
+    rel = {}
+    for folder in folders:
+        star = tomllike(folder)
+        rel[star["host_type"]] = (star["fwhm_e33_min"], star["fwhm_slope"])
+    for k, (host, (w33, b)) in enumerate(sorted(rel.items())):
+        ax[1].loglog(grid, w33 * (grid / 1e33) ** b, ("k-", "k--", "k:", "k-.")[k % 4],
+                     label=f"{host}: {w33:g} min at 1e33 erg, E^{b:g}")
+    # the measured flares behind the K and M relations: Howard et al. 2019 Table 1 FWHM against energy on the code's
+    # scale (energy / 4.59, tools/flare_scales.py); 2.0 min is their cadence floor
+    rows = [l.rstrip("\n").split("\t") for l in open(ROOT / "data/howard2019_table1.tsv")
+            if not l.startswith("#") and l.strip()]
+    ie, iw = rows[0].index("logE"), rows[0].index("FWHM")
+    he = np.array([10 ** float(r[ie]) / 4.59 for r in rows[3:]]); hw = np.array([float(r[iw]) for r in rows[3:]])
+    ax[1].loglog(he, hw, "+", color="0.6", ms=4, zorder=0, label="Howard et al. 2019 Table 1 (energy / 4.59)")
+    ax[1].legend(fontsize=7)
     ax[0].set_title("flares per day above E: stars (steps) against the power law each was drawn from (dashed)", fontsize=9)
     ax[0].set_xlabel("bolometric flare energy E (erg)")
     ax[1].set_xlabel("bolometric flare energy (erg)")

@@ -87,9 +87,17 @@ COMPLEX_LOW, COMPLEX_HIGH = 0.30, 0.70  # share of complex flares at and below 1
 PEAKS = ((2, 0.318), (3, 0.082), (4, 0.023))  # number of peaks of a complex flare, weights from Howard & MacGregor 2022
 T_PEAK_CLIP = (7000.0, 42000.0)  # K: Howard et al. 2020 maximum peak 42,000 K; Kowalski et al. 2013 peaks from 8,900 K
 T_END_CLIP = (4900.0, 9500.0)    # K: Kowalski et al. 2013 gradual-decay temperatures, lowest 4,900 K
-T_SLOPE_FROM = 1e33              # erg: Howard et al. 2020's temperature-energy relation is for superflares (97% of their
-#                                  flares above 1e33 erg); smaller flares keep the 1e33 erg value (about 10,400 K median,
-#                                  inside Kowalski et al. 2013's 9,000-14,000 K peaks)
+T_SLOPE_FROM = 1e33              # erg: Howard et al. 2020's temperature-energy relation is from superflares (their
+#                                  printed rows: 10^33.8-10^35.0 erg in the g' band); smaller flares keep the 1e33 erg
+#                                  value (about 10,400 K median, inside Kowalski et al. 2013's 9,000-14,000 K peaks)
+# Peak temperature 14,000 K x (E / 1e34 erg)^0.128 (t_peak_k, t_peak_slope): Howard et al. 2020 Table 2 fits
+# log T = 0.128 log E_g' - 0.193 with E_g' the flare's energy in the Evryscope g' band (4 pi d^2, no bolometric step);
+# for the same light E_g' is 0.7-0.9 x the code's energy (tools/flare_scales.py: Howard 2019's g'/0.19 is 3.7-4.6 x the
+# code's), so a 1e34 erg code flare gets 13,800-14,200 K from their fit: the 14,000 K (their sample median) agrees.
+# Their "peak temperature" is the mean over the flare's half-maximum width; here it is the temperature at the peak,
+# cooling with the light (temperature()), so the code's mean over the half-maximum width is somewhat lower (not
+# computed). The scatter 0.14 dex is ASSUMED (their peak temperatures spread +0.20 / -0.12 dex about 14,000 K,
+# energy trend included).
 X_MAX = 0.1                      # largest share of the visible disc a flare covers at its peak: about the smallest of
 #                                  the 11-32% the most extreme measured flare needed (Schmidt et al. 2014, ultracool
 #                                  dwarf, 16,000-10,000 K); measured M-dwarf flares cover 0.002-0.5% (Kowalski et al.
@@ -102,7 +110,8 @@ def draw_flares(rng, rate33, alpha, e_min, e_max, days, fwhm_e33_min, fwhm_slope
     """Flares at random over 0..days. Times: Poisson, rate33 per day above E_REF, i.e. rate33 (e_min / E_REF)^(1 - alpha)
     above e_min. Bolometric energies: dN/dE ~ E^-alpha on e_min..e_max. True FWHM (minutes): fwhm_e33_min
     (E / E_REF)^fwhm_slope x 10^N(0, fwhm_scatter). Peak temperature: log10 T = log10 t_peak_k + t_peak_slope
-    log10(max(E, T_SLOPE_FROM) / 1e34 erg) + N(0, t_peak_scatter) (Howard et al. 2020); temperature as it fades: t_end_k + N(0, t_end_scatter).
+    log10(max(E, T_SLOPE_FROM) / 1e34 erg) + N(0, t_peak_scatter) (Howard et al. 2020, on the code's energy scale: see
+    T_SLOPE_FROM); temperature as it fades: t_end_k + N(0, t_end_scatter).
     A share of complex flares (COMPLEX_*) made of 2-4 peaks. Returns flares, each a list of components
     (t_peak days, fwhm days, energy erg, T_peak K, T_end K); a complex flare's energy is split between its peaks."""
     n = rng.poisson(rate33 * (e_min / E_REF) ** (1 - alpha) * days)

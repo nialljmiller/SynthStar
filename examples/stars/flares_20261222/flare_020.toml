@@ -1,0 +1,609 @@
+# Flare-star coverage templates; not population weights.
+
+[[star]]
+name = "libin_flare_d50fc775b177cf"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5807.6
+logg = 4.416
+mh = 0.0
+radius_rsun = 1.0318
+days = 10.0
+rate33 = 0.001795
+alpha = 2.422
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4000002
+
+[[star]]
+name = "libin_flare_81f82995055fe1"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5313.3
+logg = 4.55
+mh = 0.0
+radius_rsun = 0.8285
+days = 10.0
+rate33 = 0.0002523
+alpha = 1.922
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4001235
+
+[[star]]
+name = "libin_flare_b6a3dfbbef3275"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5504.1
+logg = 4.487
+mh = 0.0
+radius_rsun = 0.9185
+days = 10.0
+rate33 = 0.002976
+alpha = 2.384
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4002000
+
+[[star]]
+name = "libin_flare_9a479cbbf00b34"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5977.8
+logg = 4.361
+mh = 0.0
+radius_rsun = 1.1334
+days = 10.0
+rate33 = 0.0001093
+alpha = 1.659
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4003378
+
+[[star]]
+name = "libin_flare_fc61070f3b589f"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5877.2
+logg = 4.395
+mh = 0.0
+radius_rsun = 1.0697
+days = 10.0
+rate33 = 0.007399
+alpha = 2.037
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4004033
+
+[[star]]
+name = "libin_flare_7435d3b40adc4d"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5601.7
+logg = 4.47
+mh = 0.0
+radius_rsun = 0.9498
+days = 10.0
+rate33 = 7.225e-05
+alpha = 2.624
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4005005
+
+[[star]]
+name = "libin_flare_6be32742bbc6db"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5387.7
+logg = 4.527
+mh = 0.0
+radius_rsun = 0.8575
+days = 10.0
+rate33 = 0.0008521
+alpha = 1.55
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4006050
+
+[[star]]
+name = "libin_flare_9a02dfad9cb2da"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5730.2
+logg = 4.431
+mh = 0.0
+radius_rsun = 1.004
+days = 10.0
+rate33 = 0.0004505
+alpha = 2.212
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4007108
+
+[[star]]
+name = "libin_flare_886c88f063ffae"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5684.1
+logg = 4.439
+mh = 0.0
+radius_rsun = 0.9921
+days = 10.0
+rate33 = 0.00406
+alpha = 1.598
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4008064
+
+[[star]]
+name = "libin_flare_62109de0a862f7"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5434.6
+logg = 4.508
+mh = 0.0
+radius_rsun = 0.8858
+days = 10.0
+rate33 = 0.0001554
+alpha = 2.146
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4009968
+
+[[star]]
+name = "libin_flare_d61dca8a4ef3f7"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5648.6
+logg = 4.453
+mh = 0.0
+radius_rsun = 0.9716
+days = 10.0
+rate33 = 0.001263
+alpha = 2.011
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4010019
+
+[[star]]
+name = "libin_flare_2e25df6e4d4ecf"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5831.1
+logg = 4.409
+mh = 0.0
+radius_rsun = 1.0443
+days = 10.0
+rate33 = 0.0001851
+alpha = 2.633
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4011124
+
+[[star]]
+name = "libin_flare_e3e1d2c772d999"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5931.1
+logg = 4.38
+mh = 0.0
+radius_rsun = 1.1007
+days = 10.0
+rate33 = 0.001163
+alpha = 2.263
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4012128
+
+[[star]]
+name = "libin_flare_7dae63d80ed5fe"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5550.4
+logg = 4.482
+mh = 0.0
+radius_rsun = 0.9272
+days = 10.0
+rate33 = 0.0006403
+alpha = 1.798
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4013297
+
+[[star]]
+name = "libin_flare_7df3f3d11f4b8c"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5359.6
+logg = 4.536
+mh = 0.0
+radius_rsun = 0.8454
+days = 10.0
+rate33 = 0.005203
+alpha = 2.526
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4014019
+
+[[star]]
+name = "libin_flare_333ded854b0d19"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5760.9
+logg = 4.428
+mh = 0.0
+radius_rsun = 1.0102
+days = 10.0
+rate33 = 5.299e-05
+alpha = 1.836
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4015516
+
+[[star]]
+name = "libin_flare_477a6c6c4a3440"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5751.9
+logg = 4.429
+mh = 0.0
+radius_rsun = 1.0084
+days = 10.0
+rate33 = 0.006302
+alpha = 2.114
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4016007
+
+[[star]]
+name = "libin_flare_5d9efec7e6d10d"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5365.7
+logg = 4.535
+mh = 0.0
+radius_rsun = 0.8477
+days = 10.0
+rate33 = 6.091e-05
+alpha = 1.642
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4018090
+
+[[star]]
+name = "libin_flare_56a03b23077f40"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5535.9
+logg = 4.483
+mh = 0.0
+radius_rsun = 0.9244
+days = 10.0
+rate33 = 0.001032
+alpha = 2.677
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4018042
+
+[[star]]
+name = "libin_flare_97fe9a306828af"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5942.6
+logg = 4.375
+mh = 0.0
+radius_rsun = 1.1087
+days = 10.0
+rate33 = 0.000518
+alpha = 1.979
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4019190
+
+[[star]]
+name = "libin_flare_2ccf709954d1e2"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5868.6
+logg = 4.398
+mh = 0.0
+radius_rsun = 1.0648
+days = 10.0
+rate33 = 0.001561
+alpha = 1.749
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4020071
+
+[[star]]
+name = "libin_flare_2a631d0bf3e43a"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5613.7
+logg = 4.466
+mh = 0.0
+radius_rsun = 0.9553
+days = 10.0
+rate33 = 0.0002083
+alpha = 2.289
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4021200
+
+[[star]]
+name = "libin_flare_1d518b02019cd2"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5466.7
+logg = 4.495
+mh = 0.0
+radius_rsun = 0.9056
+days = 10.0
+rate33 = 0.003529
+alpha = 1.862
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4022028
+
+[[star]]
+name = "libin_flare_69bf69dc077bc6"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5654.6
+logg = 4.451
+mh = 0.0
+radius_rsun = 0.9745
+days = 10.0
+rate33 = 0.0001283
+alpha = 2.477
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4023356
+
+[[star]]
+name = "libin_flare_dd3417dfedc11d"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5695.4
+logg = 4.436
+mh = 0.0
+radius_rsun = 0.9952
+days = 10.0
+rate33 = 0.0007566
+alpha = 1.89
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4024057
+
+[[star]]
+name = "libin_flare_07d42fa6ca5403"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5425.4
+logg = 4.512
+mh = 0.0
+radius_rsun = 0.8802
+days = 10.0
+rate33 = 0.0003643
+alpha = 2.466
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4025404
+
+[[star]]
+name = "libin_flare_9fe09759d696ea"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5572.4
+logg = 4.477
+mh = 0.0
+radius_rsun = 0.9368
+days = 10.0
+rate33 = 0.008955
+alpha = 1.703
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4026034
+
+[[star]]
+name = "libin_flare_052e3f046db195"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5909.4
+logg = 4.386
+mh = 0.0
+radius_rsun = 1.0881
+days = 10.0
+rate33 = 8.309e-05
+alpha = 2.353
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4027065
+
+[[star]]
+name = "libin_flare_dd4ffd3a9e3287"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5984.1
+logg = 4.359
+mh = 0.0
+radius_rsun = 1.1378
+days = 10.0
+rate33 = 0.002589
+alpha = 2.575
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4028073
+
+[[star]]
+name = "libin_flare_93b33f877beae9"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5495.3
+logg = 4.488
+mh = 0.0
+radius_rsun = 0.9168
+days = 10.0
+rate33 = 9.024e-05
+alpha = 2.063
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4029867
+
+[[star]]
+name = "libin_flare_7f8382fc2f76dd"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5325.0
+logg = 4.546
+mh = 0.0
+radius_rsun = 0.8328
+days = 10.0
+rate33 = 0.002219
+alpha = 2.238
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4030056
+
+[[star]]
+name = "libin_flare_5c3cdd47bd4145"
+generator = "flare star"
+host_type = "sun_like"
+teff = 5793.4
+logg = 4.421
+mh = 0.0
+radius_rsun = 1.0242
+days = 10.0
+rate33 = 0.0002843
+alpha = 1.501
+e_min = 1e+33
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 4.55
+fwhm_slope = 0.39
+fwhm_scatter = 0.17
+sources = "rates: Shibayama et al. 2013 (1e34 erg once in 800 yr on Sun-like stars; more on young fast rotators), on the code's energy scale (tools/flare_scales.py); alpha: Maehara et al. 2015 (1.5), Shibayama 2013 (2.0-2.2), Okamoto et al. 2021 (to 2.7); widths: Maehara et al. 2015 eq. 7 (decay time, as FWHM via the code's flare shape); scatter Tu et al. 2021 (tools/flare_scales.py)"
+seed = 4031576

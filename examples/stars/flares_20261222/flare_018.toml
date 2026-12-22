@@ -1,0 +1,609 @@
+# Flare-star coverage templates; not population weights.
+
+[[star]]
+name = "libin_flare_1cc88fe9b88b5d"
+generator = "flare star"
+host_type = "K"
+teff = 4429.3
+logg = 4.594
+mh = 0.0
+radius_rsun = 0.6985
+days = 10.0
+rate33 = 0.04115
+alpha = 2.276
+e_min = 2.322e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3064000
+
+[[star]]
+name = "libin_flare_981918309f281e"
+generator = "flare star"
+host_type = "K"
+teff = 4728.4
+logg = 4.584
+mh = 0.0
+radius_rsun = 0.7362
+days = 10.0
+rate33 = 0.001901
+alpha = 2.051
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3065000
+
+[[star]]
+name = "libin_flare_3bb8509c288a39"
+generator = "flare star"
+host_type = "K"
+teff = 5146.1
+logg = 4.568
+mh = 0.0
+radius_rsun = 0.7922
+days = 10.0
+rate33 = 0.1216
+alpha = 2.187
+e_min = 4.368e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3066000
+
+[[star]]
+name = "libin_flare_d4c84d8ae2f3dc"
+generator = "flare star"
+host_type = "K"
+teff = 3997.4
+logg = 4.652
+mh = 0.0
+radius_rsun = 0.616
+days = 10.0
+rate33 = 0.01285
+alpha = 1.864
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3067000
+
+[[star]]
+name = "libin_flare_a89413375f2a5d"
+generator = "flare star"
+host_type = "K"
+teff = 4227.5
+logg = 4.633
+mh = 0.0
+radius_rsun = 0.6546
+days = 10.0
+rate33 = 0.148
+alpha = 1.977
+e_min = 2.719e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3068000
+
+[[star]]
+name = "libin_flare_a5be04845bfa93"
+generator = "flare star"
+host_type = "K"
+teff = 4914.8
+logg = 4.571
+mh = 0.0
+radius_rsun = 0.7637
+days = 10.0
+rate33 = 0.006981
+alpha = 2.32
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3069000
+
+[[star]]
+name = "libin_flare_31cb78cb14c377"
+generator = "flare star"
+host_type = "K"
+teff = 4799.9
+logg = 4.577
+mh = 0.0
+radius_rsun = 0.7494
+days = 10.0
+rate33 = 0.03047
+alpha = 1.935
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3070000
+
+[[star]]
+name = "libin_flare_5330a1e612518b"
+generator = "flare star"
+host_type = "K"
+teff = 4356.7
+logg = 4.612
+mh = 0.0
+radius_rsun = 0.6818
+days = 10.0
+rate33 = 0.00329
+alpha = 2.147
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3071000
+
+[[star]]
+name = "libin_flare_17d8092d992820"
+generator = "flare star"
+host_type = "K"
+teff = 4292.9
+logg = 4.627
+mh = 0.0
+radius_rsun = 0.6676
+days = 10.0
+rate33 = 0.09241
+alpha = 1.969
+e_min = 1.627e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3072000
+
+[[star]]
+name = "libin_flare_e35e7c74b81a75"
+generator = "flare star"
+host_type = "K"
+teff = 4865.4
+logg = 4.573
+mh = 0.0
+radius_rsun = 0.7586
+days = 10.0
+rate33 = 0.01674
+alpha = 2.113
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3073000
+
+[[star]]
+name = "libin_flare_f4f779b07a2cf0"
+generator = "flare star"
+host_type = "K"
+teff = 4970.0
+logg = 4.569
+mh = 0.0
+radius_rsun = 0.7694
+days = 10.0
+rate33 = 0.05194
+alpha = 2.004
+e_min = 1.057e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3074000
+
+[[star]]
+name = "libin_flare_fae2d827eeacb0"
+generator = "flare star"
+host_type = "K"
+teff = 4172.9
+logg = 4.638
+mh = 0.0
+radius_rsun = 0.6439
+days = 10.0
+rate33 = 0.001521
+alpha = 2.292
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3075000
+
+[[star]]
+name = "libin_flare_0f7b8f727daf9d"
+generator = "flare star"
+host_type = "K"
+teff = 4090.5
+logg = 4.646
+mh = 0.0
+radius_rsun = 0.6287
+days = 10.0
+rate33 = 0.02439
+alpha = 2.161
+e_min = 1.02e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3076000
+
+[[star]]
+name = "libin_flare_dd4b1a94b80c11"
+generator = "flare star"
+host_type = "K"
+teff = 5051.1
+logg = 4.566
+mh = 0.0
+radius_rsun = 0.7779
+days = 10.0
+rate33 = 0.004155
+alpha = 1.89
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3077000
+
+[[star]]
+name = "libin_flare_b6e7700d255b04"
+generator = "flare star"
+host_type = "K"
+teff = 4624.3
+logg = 4.593
+mh = 0.0
+radius_rsun = 0.7173
+days = 10.0
+rate33 = 0.1926
+alpha = 2.241
+e_min = 7.245e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3078000
+
+[[star]]
+name = "libin_flare_18238d94710872"
+generator = "flare star"
+host_type = "K"
+teff = 4532.8
+logg = 4.594
+mh = 0.0
+radius_rsun = 0.7079
+days = 10.0
+rate33 = 0.005302
+alpha = 2.086
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3079000
+
+[[star]]
+name = "libin_flare_b4c854bd7659a6"
+generator = "flare star"
+host_type = "K"
+teff = 4545.7
+logg = 4.594
+mh = 0.0
+radius_rsun = 0.7089
+days = 10.0
+rate33 = 0.2222
+alpha = 2.105
+e_min = 5.974e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3080000
+
+[[star]]
+name = "libin_flare_5c1e8ecd5cc571"
+generator = "flare star"
+host_type = "K"
+teff = 4610.6
+logg = 4.594
+mh = 0.0
+radius_rsun = 0.7149
+days = 10.0
+rate33 = 0.006475
+alpha = 1.947
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3081000
+
+[[star]]
+name = "libin_flare_e3e428fc4ad5b8"
+generator = "flare star"
+host_type = "K"
+teff = 5106.6
+logg = 4.565
+mh = 0.0
+radius_rsun = 0.7843
+days = 10.0
+rate33 = 0.01997
+alpha = 2.301
+e_min = 1.432e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3082000
+
+[[star]]
+name = "libin_flare_48140cbc3773ff"
+generator = "flare star"
+host_type = "K"
+teff = 4035.9
+logg = 4.65
+mh = 0.0
+radius_rsun = 0.6212
+days = 10.0
+rate33 = 0.003602
+alpha = 2.026
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3083000
+
+[[star]]
+name = "libin_flare_8e41c4be322df7"
+generator = "flare star"
+host_type = "K"
+teff = 4111.0
+logg = 4.644
+mh = 0.0
+radius_rsun = 0.6321
+days = 10.0
+rate33 = 0.0631
+alpha = 1.898
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3084000
+
+[[star]]
+name = "libin_flare_8f5a6ef574fb4e"
+generator = "flare star"
+host_type = "K"
+teff = 5032.7
+logg = 4.567
+mh = 0.0
+radius_rsun = 0.7759
+days = 10.0
+rate33 = 0.001727
+alpha = 2.183
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3085000
+
+[[star]]
+name = "libin_flare_58c2f271bdcd65"
+generator = "flare star"
+host_type = "K"
+teff = 4839.4
+logg = 4.574
+mh = 0.0
+radius_rsun = 0.756
+days = 10.0
+rate33 = 0.08136
+alpha = 2.078
+e_min = 2.191e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3086000
+
+[[star]]
+name = "libin_flare_75e7a732b159be"
+generator = "flare star"
+host_type = "K"
+teff = 4318.1
+logg = 4.622
+mh = 0.0
+radius_rsun = 0.673
+days = 10.0
+rate33 = 0.01378
+alpha = 2.218
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3087000
+
+[[star]]
+name = "libin_flare_21a4f25fcb5fdb"
+generator = "flare star"
+host_type = "K"
+teff = 4409.4
+logg = 4.599
+mh = 0.0
+radius_rsun = 0.6939
+days = 10.0
+rate33 = 0.0263
+alpha = 2.044
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3088000
+
+[[star]]
+name = "libin_flare_f6e63a29bbb32f"
+generator = "flare star"
+host_type = "K"
+teff = 4747.4
+logg = 4.582
+mh = 0.0
+radius_rsun = 0.7396
+days = 10.0
+rate33 = 0.002767
+alpha = 2.252
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3089000
+
+[[star]]
+name = "libin_flare_f72560e7d8e127"
+generator = "flare star"
+host_type = "K"
+teff = 4930.4
+logg = 4.571
+mh = 0.0
+radius_rsun = 0.7653
+days = 10.0
+rate33 = 0.1759
+alpha = 1.872
+e_min = 2.149e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3090000
+
+[[star]]
+name = "libin_flare_436717951b5d3d"
+generator = "flare star"
+host_type = "K"
+teff = 4211.5
+logg = 4.635
+mh = 0.0
+radius_rsun = 0.6515
+days = 10.0
+rate33 = 0.008089
+alpha = 2.211
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3091000
+
+[[star]]
+name = "libin_flare_0eb1a66d7719ce"
+generator = "flare star"
+host_type = "K"
+teff = 3974.1
+logg = 4.65
+mh = 0.0
+radius_rsun = 0.6131
+days = 10.0
+rate33 = 0.1017
+alpha = 2.327
+e_min = 5.307e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3092000
+
+[[star]]
+name = "libin_flare_296312ed782300"
+generator = "flare star"
+host_type = "K"
+teff = 5169.0
+logg = 4.57
+mh = 0.0
+radius_rsun = 0.7968
+days = 10.0
+rate33 = 0.01092
+alpha = 2.0
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3093000
+
+[[star]]
+name = "libin_flare_6ed4c8645e2bdc"
+generator = "flare star"
+host_type = "K"
+teff = 4663.8
+logg = 4.589
+mh = 0.0
+radius_rsun = 0.7244
+days = 10.0
+rate33 = 0.04843
+alpha = 2.14
+e_min = 1.709e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3094000
+
+[[star]]
+name = "libin_flare_8beb4908e20f5c"
+generator = "flare star"
+host_type = "K"
+teff = 4494.3
+logg = 4.593
+mh = 0.0
+radius_rsun = 0.705
+days = 10.0
+rate33 = 0.002272
+alpha = 1.911
+e_min = 1e+31
+e_max = 8.317637711026742e+36
+fwhm_e33_min = 3.6
+fwhm_slope = 0.161
+fwhm_scatter = 0.343
+sources = "rates: Jackman 2021 (K2-K8: 1.7-2.2 yr), Howard 2019 (active K5-K7: 0.5 d above 1e33 isotropic), on the code's energy scale (tools/flare_scales.py); alpha: Jackman 2021 (1.85-1.97), Howard 2019 (2.34); widths: Howard et al. 2019 Table 1 FWHM, censored fit on the code's energy scale (tools/flare_scales.py), K5-K7"
+seed = 3095001
