@@ -181,8 +181,10 @@ def flicker_scale(m, amp_peak, ratio_out=0.2):
 
 
 def pick_rows(t, m, tol=0.005, max_gap=0.5):
-    """Indices of the fine grid to keep so that linear interpolation between kept rows stays within tol mag, with
-    at most max_gap days between rows (greedy)."""
+    """Indices of the fine grid to keep so that a straight line IN FLUX between kept rows (how the image maker
+    interpolates stored spectra, argus_image/timed.py) stays within tol mag of the light curve m (magnitudes above
+    quiescence, positive brighter), with at most max_gap days between rows (greedy)."""
+    flux = 10 ** (0.4 * np.asarray(m, float))
     keep = [0]
     i = 0
     n = len(t)
@@ -191,8 +193,8 @@ def pick_rows(t, m, tol=0.005, max_gap=0.5):
         best = i + 1
         while j < n and t[j] - t[i] <= max_gap:
             seg = slice(i, j + 1)
-            lin = m[i] + (m[j] - m[i]) * (t[seg] - t[i]) / (t[j] - t[i])
-            if np.max(np.abs(lin - m[seg])) > tol:
+            lin = flux[i] + (flux[j] - flux[i]) * (t[seg] - t[i]) / (t[j] - t[i])
+            if np.max(np.abs(2.5 * np.log10(lin / flux[seg]))) > tol:
                 break
             best = j
             j = j + max(1, (j - i) // 4)
