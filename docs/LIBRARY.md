@@ -123,10 +123,11 @@ mean amplitude is the difference (clipped 1.5-6 mag; WZ Sge 6-9.5), each outburs
 Before, amplitudes came from the cycle length independently of quiescence, so peaks scattered widely about the
 relation and 18 of 48 test outbursts had outer discs below 6500 K. Check (48 built on the Mac, files 000, 004, 006,
 009, 013 and 014): no peak reaches the top of the accretion-rate grid (5 WZ Sge peaks did); every relation peak has an
-outer disc of 6607 K or more (the coolest, 7.0-7.2 h U Gem and Z Cam stars); quiescent G medians U Gem 7.82, Z Cam 8.01, SU UMa 10.20, WZ Sge 11.81 (Inight 7.83, 7.83,
-9.90, 11.77); outbursts bluer than quiescence in 41 of 48 (the others hold no outburst maximum). Mean amplitudes
-come out above the cycle-length relation (median +1.25 mag SU UMa, +1.08 Z Cam, +0.02 U Gem) and no longer follow
-the cycle length; with that relation as the amplitude instead, SU UMa quiescence was 1.5 mag brighter than Inight's.
+outer disc of 6607 K or more (the coolest, 7.0-7.2 h U Gem and Z Cam stars); quiescent G medians U Gem 7.82, Z Cam
+8.01, SU UMa 10.20, WZ Sge 11.81 (Inight 7.83, 7.83, 9.90, 11.77); outbursts bluer than quiescence in 41 of 48 (the
+other 7 stretches hold no outburst). Mean amplitudes come out above the cycle-length relation (median +1.25 mag SU
+UMa, +1.08 Z Cam, +0.02 U Gem) and no longer follow the cycle length; with that relation as the amplitude instead, SU
+UMa quiescence was 1.5 mag brighter than Inight's.
 
 ## Microlensing from a Galactic model (`libin_ulensphys_*`), 2026-12-18
 
