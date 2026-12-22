@@ -1,0 +1,609 @@
+# Dwarf novae with outburst cycles (tools/dwarfnova_library.py); weight by sky_weight.
+
+[[star]]
+name = "libin_dncycle_8c748c633a2b17"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 2.1289
+t_cycle_days = 16.877
+span_days = 120.0
+m_wd = 0.898
+t_wd = 16881.0
+r_out = 0.2565
+incl = 74.65
+abs_g_quiet = 9.92
+abs_v_peak = 5.098
+fwhm_flicker = 0.4168
+seed = 202612444
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_4eaabde4c5e6bc"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.829
+t_cycle_days = 26.442
+span_days = 120.0
+m_wd = 0.963
+t_wd = 17715.0
+r_out = 0.2343
+incl = 38.85
+abs_g_quiet = 11.78
+abs_v_peak = 5.874
+fwhm_flicker = 0.1657
+seed = 202612445
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_16ce88003c6b49"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.8342
+t_cycle_days = 28.749
+span_days = 120.0
+m_wd = 0.96
+t_wd = 12856.0
+r_out = 0.2346
+incl = 40.96
+abs_g_quiet = 10.528
+abs_v_peak = 5.133
+fwhm_flicker = 0.204
+seed = 202612446
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_416ca9d7d8448a"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 2.0554
+t_cycle_days = 20.347
+span_days = 120.0
+m_wd = 0.784
+t_wd = 14106.0
+r_out = 0.2406
+incl = 10.81
+abs_g_quiet = 9.08
+abs_v_peak = 5.157
+fwhm_flicker = 0.198
+seed = 202612447
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_79d421c7c28c94"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.832
+t_cycle_days = 102.398
+span_days = 120.0
+m_wd = 0.988
+t_wd = 13047.0
+r_out = 0.2364
+incl = 26.84
+abs_g_quiet = 11.46
+abs_v_peak = 5.134
+fwhm_flicker = 0.23
+seed = 202612448
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_a43656abd57184"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.4751
+t_cycle_days = 19.705
+span_days = 120.0
+m_wd = 0.701
+t_wd = 16668.0
+r_out = 0.183
+incl = 56.38
+abs_g_quiet = 11.572
+abs_v_peak = 5.425
+fwhm_flicker = 0.1588
+seed = 202612449
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_f18764ae363ac7"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.7196
+t_cycle_days = 16.085
+span_days = 120.0
+m_wd = 1.049
+t_wd = 13499.0
+r_out = 0.2299
+incl = 50.42
+abs_g_quiet = 10.421
+abs_v_peak = 4.592
+fwhm_flicker = 0.225
+seed = 202612450
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_2f4db66719370c"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.5245
+t_cycle_days = 139.807
+span_days = 120.0
+m_wd = 0.937
+t_wd = 12617.0
+r_out = 0.2041
+incl = 14.84
+abs_g_quiet = 9.461
+abs_v_peak = 5.8
+fwhm_flicker = 0.2161
+seed = 202612451
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_613bdd5bbe3840"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.7754
+t_cycle_days = 48.7
+span_days = 120.0
+m_wd = 0.863
+t_wd = 13694.0
+r_out = 0.2222
+incl = 50.83
+abs_g_quiet = 9.731
+abs_v_peak = 5.328
+fwhm_flicker = 0.1106
+seed = 202612452
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_31a60d3c5c022c"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.5073
+t_cycle_days = 133.598
+span_days = 120.0
+m_wd = 0.819
+t_wd = 15391.0
+r_out = 0.1946
+incl = 65.29
+abs_g_quiet = 8.02
+abs_v_peak = 5.369
+fwhm_flicker = 0.3121
+seed = 202612453
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_25255a1ef7a259"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.5303
+t_cycle_days = 77.889
+span_days = 120.0
+m_wd = 0.868
+t_wd = 17017.0
+r_out = 0.2
+incl = 15.29
+abs_g_quiet = 8.274
+abs_v_peak = 4.756
+fwhm_flicker = 0.1763
+seed = 202612454
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_4489cb8fff44a0"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.5213
+t_cycle_days = 108.968
+span_days = 120.0
+m_wd = 0.711
+t_wd = 17706.0
+r_out = 0.1879
+incl = 40.81
+abs_g_quiet = 9.969
+abs_v_peak = 4.479
+fwhm_flicker = 0.2367
+seed = 202612455
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_63e53ff1546d9f"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 2.0271
+t_cycle_days = 140.934
+span_days = 120.0
+m_wd = 0.73
+t_wd = 14807.0
+r_out = 0.2335
+incl = 39.23
+abs_g_quiet = 8.711
+abs_v_peak = 5.618
+fwhm_flicker = 0.3202
+seed = 202612456
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_bbec301a14ccb6"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.6136
+t_cycle_days = 119.205
+span_days = 120.0
+m_wd = 0.685
+t_wd = 13469.0
+r_out = 0.194
+incl = 32.25
+abs_g_quiet = 9.705
+abs_v_peak = 5.302
+fwhm_flicker = 0.1884
+seed = 202612457
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_58516a69459726"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 2.1324
+t_cycle_days = 16.149
+span_days = 120.0
+m_wd = 0.958
+t_wd = 17552.0
+r_out = 0.2615
+incl = 54.34
+abs_g_quiet = 9.193
+abs_v_peak = 5.335
+fwhm_flicker = 0.2513
+seed = 202612458
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_1bbc962ad4c84e"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.7817
+t_cycle_days = 32.613
+span_days = 120.0
+m_wd = 0.679
+t_wd = 13527.0
+r_out = 0.2082
+incl = 55.54
+abs_g_quiet = 10.541
+abs_v_peak = 4.621
+fwhm_flicker = 0.1774
+seed = 202612459
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_b54df63f28458c"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.4271
+t_cycle_days = 36.169
+span_days = 120.0
+m_wd = 0.603
+t_wd = 12576.0
+r_out = 0.1711
+incl = 73.01
+abs_g_quiet = 9.801
+abs_v_peak = 5.35
+fwhm_flicker = 0.1736
+seed = 202612460
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_90276da4825673"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 2.0897
+t_cycle_days = 28.376
+span_days = 120.0
+m_wd = 0.681
+t_wd = 13516.0
+r_out = 0.2344
+incl = 63.73
+abs_g_quiet = 9.797
+abs_v_peak = 4.826
+fwhm_flicker = 0.2919
+seed = 202612461
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_1bf7d47d01b8fb"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.7832
+t_cycle_days = 76.468
+span_days = 120.0
+m_wd = 0.951
+t_wd = 12030.0
+r_out = 0.2292
+incl = 70.87
+abs_g_quiet = 11.028
+abs_v_peak = 5.045
+fwhm_flicker = 0.1822
+seed = 202612462
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_a3ad34a1716376"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.9608
+t_cycle_days = 162.639
+span_days = 120.0
+m_wd = 0.972
+t_wd = 17090.0
+r_out = 0.2471
+incl = 11.68
+abs_g_quiet = 8.954
+abs_v_peak = 4.473
+fwhm_flicker = 0.1696
+seed = 202612463
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_9607268ef195de"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.7968
+t_cycle_days = 157.722
+span_days = 120.0
+m_wd = 0.772
+t_wd = 17687.0
+r_out = 0.2171
+incl = 61.46
+abs_g_quiet = 10.527
+abs_v_peak = 5.104
+fwhm_flicker = 0.1598
+seed = 202612464
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_5693d515869782"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.5045
+t_cycle_days = 170.198
+span_days = 120.0
+m_wd = 0.924
+t_wd = 16046.0
+r_out = 0.2013
+incl = 72.99
+abs_g_quiet = 8.645
+abs_v_peak = 5.239
+fwhm_flicker = 0.166
+seed = 202612465
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_79549f89a4717d"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.617
+t_cycle_days = 46.89
+span_days = 120.0
+m_wd = 0.595
+t_wd = 16643.0
+r_out = 0.1868
+incl = 70.14
+abs_g_quiet = 8.613
+abs_v_peak = 5.225
+fwhm_flicker = 0.1692
+seed = 202612466
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_ece4b4568f7d9a"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.7089
+t_cycle_days = 32.81
+span_days = 120.0
+m_wd = 0.714
+t_wd = 17597.0
+r_out = 0.2048
+incl = 23.91
+abs_g_quiet = 8.02
+abs_v_peak = 5.225
+fwhm_flicker = 0.1687
+seed = 202612467
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_48fdf7e84d8734"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.7571
+t_cycle_days = 82.258
+span_days = 120.0
+m_wd = 0.834
+t_wd = 12017.0
+r_out = 0.2183
+incl = 23.76
+abs_g_quiet = 9.18
+abs_v_peak = 5.017
+fwhm_flicker = 0.2174
+seed = 202612468
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_3aa78bddff5590"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 2.1366
+t_cycle_days = 89.983
+span_days = 120.0
+m_wd = 0.698
+t_wd = 12336.0
+r_out = 0.2399
+incl = 42.85
+abs_g_quiet = 9.666
+abs_v_peak = 4.665
+fwhm_flicker = 0.2523
+seed = 202612469
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_c6f331eeb904bd"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.6278
+t_cycle_days = 196.134
+span_days = 120.0
+m_wd = 1.024
+t_wd = 16777.0
+r_out = 0.2196
+incl = 18.15
+abs_g_quiet = 10.741
+abs_v_peak = 5.264
+fwhm_flicker = 0.1083
+seed = 202612470
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_e4893bf3f7605b"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 2.0993
+t_cycle_days = 73.913
+span_days = 120.0
+m_wd = 0.884
+t_wd = 13805.0
+r_out = 0.2527
+incl = 68.97
+abs_g_quiet = 10.581
+abs_v_peak = 5.825
+fwhm_flicker = 0.2936
+seed = 202612471
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_279cb08e133d53"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.5322
+t_cycle_days = 35.958
+span_days = 120.0
+m_wd = 0.756
+t_wd = 16328.0
+r_out = 0.1923
+incl = 18.37
+abs_g_quiet = 10.446
+abs_v_peak = 5.163
+fwhm_flicker = 0.2701
+seed = 202612472
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_0d670cf561247d"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 2.0548
+t_cycle_days = 189.035
+span_days = 120.0
+m_wd = 1.093
+t_wd = 15862.0
+r_out = 0.2644
+incl = 45.51
+abs_g_quiet = 11.086
+abs_v_peak = 5.407
+fwhm_flicker = 0.2205
+seed = 202612473
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_8e0ec02660081a"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.5422
+t_cycle_days = 143.095
+span_days = 120.0
+m_wd = 0.706
+t_wd = 17973.0
+r_out = 0.1894
+incl = 17.25
+abs_g_quiet = 8.638
+abs_v_peak = 5.299
+fwhm_flicker = 0.1691
+seed = 202612474
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"
+
+[[star]]
+name = "libin_dncycle_8a5d0bdc238e9b"
+generator = "dwarf nova cycle"
+dn_type = "SU UMa"
+p_orb_h = 1.7065
+t_cycle_days = 280.417
+span_days = 120.0
+m_wd = 0.575
+t_wd = 15278.0
+r_out = 0.1925
+incl = 79.12
+abs_g_quiet = 11.642
+abs_v_peak = 5.131
+fwhm_flicker = 0.1529
+seed = 202612475
+standstill_p = 0.0
+sky_weight = 0.0016686
+sources = "peaks: Patterson 2011 (eq. 3; WZ Sge superoutbursts); types, densities and quiescent G: Inight et al. 2023 Tables 3-4; Otulakowska-Hypka et al. 2016 Table 1; periods: Gaensicke et al. 2009, Knigge 2006 gap; cycles: Simonsen 2011, Cannizzo et al. 2012; WZ Sge: Kato 2015; flicker: Bruch 2021; outburst shapes: synthstar/dwarfnova.py RELATIONS; see tools/dwarfnova_library.py"

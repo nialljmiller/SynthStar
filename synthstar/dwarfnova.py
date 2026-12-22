@@ -32,6 +32,10 @@ RELATIONS = dict(
     so_plateau="D_P = 1.42 A_SO + 4.10 d (Otulakowska-Hypka et al. 2016 Table A1); plateau decline median 0.120 mag/d, "
                "10-90% 0.077-0.16 (Kato et al. 2013 Table 69)",
     so_final="final decline tau_d = 1.02 tau_r + 0.83 d/mag, Otulakowska-Hypka et al. 2016 eq. 22",
+    peak="normal-outburst maximum M_V = 5.70 - 0.287 P (Patterson 2011 eq. 3; 46 stars, 1.3-14.6 h; Warner 1987 eq. 13: "
+         "5.64 - 0.259 P), the direction-averaged disc, i.e. as seen at i = 56.7 deg (Paczynski & Schwarzenberg-Czerny "
+         "1980 correction zero there); WZ Sge superoutburst maximum M_V = 4.5 +- 0.3 (Patterson 2011, six stars); "
+         "SU UMa superoutbursts follow from so_amplitude (about 0.8 mag above normal maxima, Patterson 2011)",
     supercycle="log P_sc = 1.32 + 0.66 log T_c (scatter 0.24 dex), Otulakowska-Hypka et al. 2016 eq. 14",
     superhumps="period P_orb (1 + eps), log eps = 1.97 log P_orb[d] + 0.73 (Otulakowska-Hypka 2016 eq. 4); amplitude "
                "0.25 mag (Smak 2010, low inclination), growing over the first ~1.4 d from maximum (stage A, ~20 "
@@ -63,10 +67,13 @@ def _segments_normal(rng, p_h, amp, wide):
     return rise, max(dur - rise - decline, 0.0), decline
 
 
-def light_curve(rng, kind, p_h, t_c, span, wz_super=None, standstill_p=0.0):
+def light_curve(rng, kind, p_h, t_c, span, wz_super=None, standstill_p=0.0, a_no_mean=None, a_no_scatter=0.7):
     """Magnitude above quiescence (positive = brighter) on a fine grid (1/1440 d) over a span-day stretch of the
     star's light curve, the stretch starting at a random point of a longer simulated history; and the list of events.
-    kind: 'U Gem', 'Z Cam', 'SU UMa', 'WZ Sge'."""
+    kind: 'U Gem', 'Z Cam', 'SU UMa', 'WZ Sge'. Each normal outburst's amplitude: a_no_mean + N(0, a_no_scatter),
+    clipped 1.5-6 mag; a_no_mean None: the Kukarkin-Parenago mean of the cycle t_c (RELATIONS kp) with the relation's
+    scatter 0.7 (the 2026-12-18 library); a star tied to the peak-brightness relation passes its own mean amplitude
+    and the outburst-to-outburst scatter (make_dwarf_nova_cycle)."""
     dt = 1 / 1440
     lead = 3 * max(t_c, 1.0) + (10 ** (1.32 + 0.66 * np.log10(t_c)) * 3 if kind == "SU UMa" else 0)
     total = lead + span
@@ -74,7 +81,8 @@ def light_curve(rng, kind, p_h, t_c, span, wz_super=None, standstill_p=0.0):
     m = np.zeros_like(t)
     sh = np.zeros_like(t)  # superhump amplitude (mag) envelope
     events = []
-    a_no_mean = 2.31 + 0.64 * np.log10(t_c)
+    if a_no_mean is None:
+        a_no_mean = 2.31 + 0.64 * np.log10(t_c)
     p_sc = 10 ** (1.32 + 0.66 * np.log10(t_c) + rng.normal(0, 0.24)) if kind == "SU UMa" else np.inf
     next_super = rng.uniform(0, p_sc) if kind == "SU UMa" else np.inf
 
@@ -97,13 +105,13 @@ def light_curve(rng, kind, p_h, t_c, span, wz_super=None, standstill_p=0.0):
         clock = rng.uniform(0, t_c)
         while clock < total:
             if kind == "SU UMa" and clock >= next_super:
-                a_no = float(np.clip(a_no_mean + rng.normal(0, 0.7), 1.5, 6.0))
+                a_no = float(np.clip(a_no_mean + rng.normal(0, a_no_scatter), 1.5, 6.0))
                 ev = _superoutburst(rng, add, sh, t, clock, 1.043 * a_no + 0.68)
                 events.append(ev)
                 end = ev["end"]
                 next_super += p_sc
             else:
-                amp = float(np.clip(a_no_mean + rng.normal(0, 0.7), 1.5, 6.0))
+                amp = float(np.clip(a_no_mean + rng.normal(0, a_no_scatter), 1.5, 6.0))
                 wide = (kind in ("U Gem", "Z Cam")) and rng.random() < 1 / 3
                 rise, plateau, decline = _segments_normal(rng, p_h, amp, wide)
                 if kind == "Z Cam" and rng.random() < standstill_p:
@@ -203,16 +211,37 @@ def pick_rows(t, m, tol=0.005, max_gap=0.5):
     return np.array(sorted(set(keep)))
 
 
+AMP_SCATTER = 0.25  # mag, outburst-to-outburst scatter of one star's normal-outburst amplitude (ASSUMED from the
+#   widths 0.18-0.39 mag of Gaussians fitted to AAVSO visual maxima of U Gem, SS Aur and SS Cyg, Harrison et al. 2004,
+#   which include about 0.2 mag of visual-estimate error; no paper gives it directly)
+AMP_RANGE = (1.5, 6.0)  # mag, a normal outburst's amplitude, as the 2026-12-18 library clipped them
+WZ_AMP_RANGE = (6.0, 9.5)  # mag, WZ Sge superoutburst amplitude, as the 2026-12-18 design clipped Kato's 7.7 +- 1.2
+I_REF = float(np.degrees(np.arccos((np.sqrt(7) - 1) / 3)))  # 56.73 deg: where the inclination correction of the
+#   peak relations (Paczynski & Schwarzenberg-Czerny 1980, -2.5 log[(1 + 1.5 cos i) cos i]) is zero
+
+
 def make_dwarf_nova_cycle(out, kind, p_orb_h, t_cycle_days, span_days, m_wd, t_wd, r_out, incl, abs_g_quiet,
-                          fwhm_flicker, seed, wz_amplitude=0.0, standstill_p=0.0, sky_weight=1.0, sources=""):
+                          fwhm_flicker, seed, wz_amplitude=0.0, standstill_p=0.0, sky_weight=1.0, sources="",
+                          abs_v_peak=None, amp_scatter=None):
+    """Quiescence (both ways, at 10 pc): the accretion rate whose white dwarf + disc, seen at the star's inclination,
+    has absolute Gaia G abs_g_quiet (the white dwarf alone if that is brighter). Then:
+    - abs_v_peak given (tied to the peak relation, RELATIONS peak): the accretion rate whose disc, seen at I_REF, has
+      Johnson V = abs_v_peak (the star's mean normal-outburst maximum; WZ Sge: its superoutburst maximum) is the peak;
+      the same disc at the star's inclination sets the peak's rho; the star's mean amplitude is quiescent rho - peak
+      rho, clipped to AMP_RANGE (WZ Sge: WZ_AMP_RANGE), and normal outbursts scatter about it by amp_scatter (None:
+      AMP_SCATTER). wz_amplitude is not used.
+    - abs_v_peak None (the 2026-12-18 library): outburst amplitudes from the cycle length (Kukarkin-Parenago) with
+      scatter 0.7 mag each, independent of any peak; WZ Sge superoutburst amplitude wz_amplitude."""
     from synthstar import binary
+    from synthstar import config as C
     from synthstar.flares import argus_ab
+    from synthstar.rsp import AMPLITUDE_FILTER, band_mags
 
     rng = np.random.default_rng(seed)
     W = T.WAVE
     r_in = T.wd_radius(m_wd)
     wd = np.pi * T.planck(W, t_wd) * (r_in / (T.DISTANCE_PC * T.PC)) ** 2
-    disc = lambda mdot: T.disc_flux(W, mdot * T.MSUN / T.YEAR, m_wd, r_in, r_out * T.RSUN, incl, T.DISTANCE_PC)
+    disc = lambda mdot, i=incl: T.disc_flux(W, mdot * T.MSUN / T.YEAR, m_wd, r_in, r_out * T.RSUN, i, T.DISTANCE_PC)
     grid = np.array([disc(md) for md in MDOT_GRID])
     g_wd = binary.vega_mag(W, wd, "G")
     g_tot = np.array([binary.vega_mag(W, wd + s, "G") for s in grid])
@@ -222,7 +251,29 @@ def make_dwarf_nova_cycle(out, kind, p_orb_h, t_cycle_days, span_days, m_wd, t_w
         i_q = int(np.argmin(np.abs(g_tot - abs_g_quiet)))
     rho_tot = np.array([argus_ab(wd + s, "rho") for s in grid])
     rho_q = rho_tot[i_q]
-    t, m, sh, events = light_curve(rng, kind, p_orb_h, t_cycle_days, span_days, wz_amplitude, standstill_p)
+    extra = {}
+    if abs_v_peak is not None:
+        amp_scatter = AMP_SCATTER if amp_scatter is None else amp_scatter
+        v_ref = band_mags(W, wd[None, :] + np.array([disc(md, I_REF) for md in MDOT_GRID]),
+                          C.colors_data() / AMPLITUDE_FILTER)
+        if not v_ref[-1] <= abs_v_peak <= v_ref[0]:
+            raise SystemExit(f"peak M_V {abs_v_peak:.2f} outside the accretion-rate grid's {v_ref[-1]:.2f}-{v_ref[0]:.2f}")
+        mdot_peak = float(np.exp(np.interp(abs_v_peak, v_ref[::-1], np.log(MDOT_GRID)[::-1])))
+        rho_peak = float(argus_ab(wd + disc(mdot_peak), "rho"))
+        lo, hi = WZ_AMP_RANGE if kind == "WZ Sge" else AMP_RANGE
+        amp = float(np.clip(rho_q - rho_peak, lo, hi))
+        t4 = 3 * T.G * m_wd * T.MSUN * mdot_peak * T.MSUN / T.YEAR / (8 * np.pi * T.SIGMA_SB * (r_out * T.RSUN) ** 3) \
+            * (1 - np.sqrt(r_in / (r_out * T.RSUN)))
+        extra = dict(abs_v_peak=float(abs_v_peak), peak_relation_inclination_deg=I_REF, peak_mdot_msun_yr=mdot_peak,
+                     peak_t_outer_disc_k=float(t4 ** 0.25), peak_rho_relation=rho_peak, amp_mean_rho=amp,
+                     amp_clipped_mag=float(amp - (rho_q - rho_peak)), amp_scatter=float(amp_scatter))
+        if kind == "WZ Sge":
+            t, m, sh, events = light_curve(rng, kind, p_orb_h, t_cycle_days, span_days, amp, standstill_p)
+        else:
+            t, m, sh, events = light_curve(rng, kind, p_orb_h, t_cycle_days, span_days, 0.0, standstill_p,
+                                           a_no_mean=amp, a_no_scatter=amp_scatter)
+    else:
+        t, m, sh, events = light_curve(rng, kind, p_orb_h, t_cycle_days, span_days, wz_amplitude, standstill_p)
     w, p_sh, eps = superhump_wave(t, p_orb_h)
     mag = m + sh * w  # magnitudes above quiescence including superhumps
     rows = pick_rows(t, mag)
@@ -231,6 +282,7 @@ def make_dwarf_nova_cycle(out, kind, p_orb_h, t_cycle_days, span_days, m_wd, t_w
     ok = np.arange(i_q, len(MDOT_GRID))
     lr, lm = rho_tot[ok][::-1], np.log(MDOT_GRID[ok])[::-1]
     reach = lr[0]
+    clipped = float(max(reach - target.min(), 0.0))  # mag the brightest stored step falls short (grid top)
     logm = np.interp(np.maximum(target, reach), lr, lm)
     flux = np.array([wd + disc(np.exp(v)) for v in logm])
     amp_peak = float(m.max()) if m.max() > 0 else 1.0
@@ -242,7 +294,8 @@ def make_dwarf_nova_cycle(out, kind, p_orb_h, t_cycle_days, span_days, m_wd, t_w
                  span_days=float(span_days), m_wd=float(m_wd), t_wd=float(t_wd), r_out_rsun=float(r_out),
                  incl_deg=float(incl), quiet_G=float(g_tot[i_q] if g_wd >= abs_g_quiet else g_wd),
                  quiet_rho=float(rho_q), peak_rho=float(argus_ab(flux[int(np.argmax(mag[rows]))], "rho")),
-                 peak_beta=float(argus_ab(flux[int(np.argmax(mag[rows]))], "beta")), quiet_beta=float(argus_ab(flux[0], "beta")),
+                 peak_beta=float(argus_ab(flux[int(np.argmax(mag[rows]))], "beta")),
+                 quiet_beta=float(argus_ab(wd + grid[i_q], "beta")), peak_clipped_mag=clipped, **extra,
                  superhump_period_days=float(p_sh), superhump_excess=float(eps), flicker_fwhm_rho_quiet=float(fwhm_flicker),
                  n_events=len(events), events=str([{k: (round(v, 3) if isinstance(v, float) else v) for k, v in e.items()}
                                                    for e in events]),

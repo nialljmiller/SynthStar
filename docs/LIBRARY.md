@@ -115,6 +115,19 @@ cycle 5.8-8%, Coppejans et al. 2016), SU UMa 11%; in 8-h nights spent in outburs
 Not included: donor star, bright spot and orbital humps, eclipses, echo outbursts, ER UMa stars. Assumed (not
 fitted): period shapes within each type, white-dwarf temperature ranges, wide-outburst share, standstill chance.
 
+Design of 2026-12-22 (`data/library/dncycle_20261222.json`; the 2026-12-18 one is kept and still builds the same):
+peaks tied to the orbital period. Each star's mean normal-outburst maximum is M_V = 5.70 - 0.287 P(h) (Patterson 2011
+eq. 3; WZ Sge superoutburst maximum 4.5) plus 0.3 mag star-to-star scatter, as seen at i = 56.7 deg (the relation's
+direction-averaged disc), and the star's own inclination changes what is seen. Quiescence stays Inight's; the star's
+mean amplitude is the difference (clipped 1.5-6 mag; WZ Sge 6-9.5), each outburst scattering about it by 0.25 mag.
+Before, amplitudes came from the cycle length independently of quiescence, so peaks scattered widely about the
+relation and 18 of 48 test outbursts had outer discs below 6500 K. Check (48 built on the Mac, files 000, 004, 006,
+009, 013 and 014): no peak reaches the top of the accretion-rate grid (5 WZ Sge peaks did); every relation peak has an
+outer disc of 6686 K or more; quiescent G medians U Gem 7.82, Z Cam 8.01, SU UMa 10.20, WZ Sge 11.81 (Inight 7.83, 7.83,
+9.90, 11.77); outbursts bluer than quiescence in 41 of 48 (the others hold no outburst maximum). Mean amplitudes
+come out above the cycle-length relation (median +1.25 mag SU UMa, +1.08 Z Cam, +0.02 U Gem) and no longer follow
+the cycle length; with that relation as the amplitude instead, SU UMa quiescence was 1.5 mag brighter than Inight's.
+
 ## Microlensing from a Galactic model (`libin_ulensphys_*`), 2026-12-18
 
 Replaces `libin_ulens_*` for injection. Those events had timescales drawn log-uniform 0.01-500 d with no lens, distance

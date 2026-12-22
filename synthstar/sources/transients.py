@@ -29,7 +29,7 @@ def dwarf_nova_cycle(folder, k, name):
     from .. import dwarfnova
     return dwarfnova.make_dwarf_nova_cycle(folder / "sed.h5", *(k[x] for x in (
         "dn_type", "p_orb_h", "t_cycle_days", "span_days", "m_wd", "t_wd", "r_out", "incl", "abs_g_quiet",
-        "fwhm_flicker", "seed", "wz_amplitude", "standstill_p", "sky_weight", "sources")))
+        "fwhm_flicker", "seed", "wz_amplitude", "standstill_p", "sky_weight", "sources", "abs_v_peak", "amp_scatter")))
 
 
 def flare_star(folder, k, name):
@@ -110,6 +110,12 @@ GENERATORS = [
                    r_out=(REQUIRED, "disc outer radius (Rsun)"),
                    incl=(60.0, "inclination (deg)"),
                    abs_g_quiet=(REQUIRED, "quiescent absolute Gaia G (sets the quiescent accretion rate)"),
+                   abs_v_peak=(None, "absolute Johnson V of the star's mean normal-outburst maximum (WZ Sge: of its "
+                                     "superoutburst maximum) as seen at i = 56.7 deg (the peak relations' direction-"
+                                     "averaged disc); sets the peak accretion rate, and with abs_g_quiet the star's "
+                                     "mean amplitude; none: amplitudes from the cycle length (2026-12-18 library)"),
+                   amp_scatter=(None, "with abs_v_peak: outburst-to-outburst scatter of the amplitude (mag; default "
+                                      "0.25, synthstar/dwarfnova.py AMP_SCATTER)"),
                    fwhm_flicker=(0.2, "flicker strength in quiescence: FWHM of the rho magnitude distribution (mag)"),
                    seed=(REQUIRED, "random seed of the light curve and flicker"),
                    wz_amplitude=(0.0, "WZ Sge: superoutburst amplitude (mag)"),
