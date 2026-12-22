@@ -112,27 +112,35 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   preference for metal-poor tracks usually picks those. Above E(B−V) ≈ 0.9 neighbouring templates of other metallicities redden slightly differently (≤ 0.05 mag
   in BP−RP at E(B−V) = 4); the inversion uses their running maximum. Sources with no or blended BP−RP take a median
   colour.
-- **Pulsators** (`synthstar/rsp.py`): MESA RSP models whose linear period of the star's own mode is tuned to the
-  Gaia (or ASAS-SN) period, run to the limit cycle, then one cycle with an SED every ≤ 25 s from MESA's colors module.
+- **Pulsators** (`synthstar/rsp.py`): MESA RSP models whose linear period of the star's own mode is tuned to the Gaia
+  (or ASAS-SN) period, run to the limit cycle, then one cycle with an SED every ≤ 25 s from MESA's colors module.
   Placed on the night with the catalogue period and epoch, so the timing of each maximum is a prediction with the
   catalogue's propagated uncertainty. Amplitudes and shapes are the models' predictions, not fitted. RR Lyrae
-  amplitudes, checked 2026-12-15 in Gaia G against 40,000 Gaia DR3 RR Lyrae (the first 40,000 rows of the archive table with
-  a fundamental period and a G amplitude, which follow sky position, not a random sample; median peak-to-peak G per 0.05 d of
-  period): the library's RRab at [M/H] -1.5 give 1.05, 0.87, 0.72, 0.64, 0.49 mag at 0.44, 0.47, 0.50, 0.56, 0.60 d
-  (Gaia 0.82, 0.90, 0.82, 0.69, 0.51-0.69: close), but 0.28, 0.18, 0.24, 0.12 mag at 0.63, 0.69, 0.74, 0.80 d (Gaia
-  0.51, 0.53, 0.50, 0.40: two to three times too small); at [M/H] 0 and -0.5 the 0.50-0.51 d models give 0.38-0.49
-  mag. The ten Gaia RRab modelled as themselves (`gaia_*`) give 0.37-1.22 mag against their own Gaia 0.34-1.19 mag
-  (median ratio 0.83, but not correlated star by star). The small amplitudes are the models' (bolometric amplitude
-  equals the G amplitude to 0.1 mag, so neither the bolometric correction nor the atmosphere grid causes them). Cause:
-  the library grid (tools/library_grid.py) gives every RRab of one [M/H] the same L and mass (e.g. 44 Lsun, 0.68 Msun
-  at [M/H] -1.5; 28 Lsun, 0.55 Msun at 0) and varies only the period, so a longer period is reached only by a cooler
-  model: static Teff falls from ~6900 K at 0.44 d to ~6100 K at 0.65-0.80 d (196 of 320 models at the L asked for,
-  121 at 1.05-1.5x it, 3 at 0.95x), i.e. to the cool edge of the region where stars pulsate, where RSP's convection
-  (set A) damps the pulsation. Real long-period RRab are more luminous (evolved off the horizontal branch); a grid
-  that raises L with period would put them back inside the strip (not done: it needs a new grid and MESA runs). In the
-  Argus bands a model's blue (beta) amplitude is ~1.3x and its red (rho) amplitude ~0.88x its G amplitude. Mass assumptions
-  by class: RR Lyrae from [M/H]; classical Cepheids from the Bono et al. (2000) mass–luminosity relation; Type II
-  Cepheids 0.55 M☉; HADS from the Gaia FLAME mass, radiative (convection off).
+  amplitudes, checked 2026-12-15 in Gaia G against 40,000 Gaia DR3 RR Lyrae (the first 40,000 rows of the archive
+  table with a fundamental period and a G amplitude, which follow sky position, not a random sample; median
+  peak-to-peak G per 0.05 d of period): the library's RRab at [M/H] -1.5 give 1.05, 0.87, 0.72, 0.64, 0.49 mag at
+  0.44, 0.47, 0.50, 0.56, 0.60 d (Gaia 0.82, 0.90, 0.82, 0.69, 0.51-0.69: close), but 0.28, 0.18, 0.24, 0.12 mag at
+  0.63, 0.69, 0.74, 0.80 d (Gaia 0.51, 0.53, 0.50, 0.40: two to three times too small); at [M/H] 0 and -0.5 the
+  0.50-0.51 d models give 0.38-0.49 mag. The ten Gaia RRab modelled as themselves (`gaia_*`) give 0.37-1.22 mag
+  against their own Gaia 0.34-1.19 mag (median ratio 0.83, but not correlated star by star). The small amplitudes are
+  the models' (bolometric amplitude equals the G amplitude to 0.1 mag, so neither the bolometric correction nor the
+  atmosphere grid causes them). Cause: the library grid (tools/library_grid.py) gives every RRab of one [M/H] the same
+  L and mass (e.g. 44 Lsun, 0.68 Msun at [M/H] -1.5; 28 Lsun, 0.55 Msun at 0) and varies only the period, so a longer
+  period is reached only by a cooler model: static Teff falls from ~6900 K at 0.44 d to ~6100 K at 0.65-0.80 d (196 of
+  320 models at the L asked for, 121 at 1.05-1.5x it, 3 at 0.95x), i.e. to the cool edge of the region where stars
+  pulsate, where RSP's convection (set A) damps the pulsation. Real long-period RRab are more luminous (evolved off
+  the horizontal branch); a grid that raises L with period would put them back inside the strip. Since 2026-12-22 the
+  grid does (design rr_lyrae_20261222, tools/library_grid.py; designed and tested on the Mac, not yet built): L at
+  0.75 of the way from Marconi et al.'s (2015) blue to red edge, never below the old L nor 0.2 dex above it. The 0.75
+  is calibrated on Gaia: RSP models at [Fe/H] -1.75 to -2.0 give 0.54, 0.52 and 0.55 mag in G at 0.67, 0.74 and 0.80 d
+  (Gaia medians in those cells 0.61, 0.46, 0.46), and 0.73 at 0.56 d (Gaia 0.84); mid-strip gave 0.84-0.86 at
+  0.74-0.80 d. So long-period RRab amplitudes are now partly fitted, not predicted. The same design takes [Fe/H] from
+  each star's G-band period and phi31 (RRab) or R21 (RRc), since Gaia DR3's own metallicity reads long-period RRab
+  about 1 dex too metal-rich; counts alpha elements in Z; and sets helium Y = 0.2485 + 0.725 Z (was X = 0.75 at every
+  Z, so Y fell to 0.197 at the metal-rich end). In the Argus bands a model's blue (beta) amplitude is ~1.3x and its
+  red (rho) amplitude ~0.88x its G amplitude. Mass assumptions by class: RR Lyrae from [Fe/H]; classical Cepheids from
+  the Bono et al. (2000) mass–luminosity relation; Type II Cepheids 0.55 M☉; HADS from the Gaia FLAME mass, radiative
+  (convection off).
 - **HADS amplitudes** (2026-12-16). With convection off nothing limits a HADS model's amplitude: it stays where RSP's
   starting kick put it (radius swing proportional to the kick, 2.5-30 km/s). A HADS given an amplitude is run at the
   kick for it (`rsp.kick_for_amplitude`: a 40-period calibration at 10 km/s, the kick scaled by target / measured

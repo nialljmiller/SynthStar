@@ -2,6 +2,9 @@
 and a variable's physical parameters (distance, reddening along its sightline, composition, mass) for MESA RSP or
 PHOEBE. Used by make_stars.py (Gaia variables, Gaia field sets).
 """
+import json
+from pathlib import Path
+
 import astropy.units as u
 from astropy.coordinates import SkyCoord
 from astropy.table import Table
@@ -9,6 +12,7 @@ from astroquery.vizier import Vizier
 import numpy as np
 
 from . import dust
+from .composition import Y_P
 
 RADIUS_DEG = 0.52  # Gaia query radius: reaches the far corner of the default readout window (56 minipixes, 26.3'),
 # at most a diagonal from the field when the window is shifted to stay on the sensor (schema [field] window)
@@ -18,6 +22,16 @@ MIN_PLX_SNR = 3.0  # parallax S/N for a parallax distance; below it, a period-lu
 # period-Wesenheit relations, Milky Way, W = G - 1.90 (BP - RP) (Ripepi et al. 2019, A&A 625, A14, eq. 2 and Table 3)
 PW_RELATIONS = {"DCEP F": (-2.701, -3.320), "DCEP 1O": (-2.976, -4.095), "T2CEP": (-1.194, -2.381)}
 TRY_RRD = False  # attempt the double-mode search anyway (synthstar.rsp.accept_double_mode)
+# RR Lyrae metallicity scales (Muraveva et al. 2025, A&A, Sects. 3.2 and 4.2): Crestani et al. (2021) = Carretta et al.
+# (2009) + 0.08 dex; Crestani = Liu et al. (2020) + 0.21 dex
+CRESTANI_MINUS_C09 = 0.08
+CRESTANI_MINUS_LIU = 0.21
+# [Fe/H] from rr_lyrae_feh is used only for stars Gaia gave a metallicity (its own check of the Fourier fit) and within
+# this range: the relations' calibrators span -3.06 to +0.11 (Muraveva et al. 2025 Table 1); outside it (0.05% of
+# RRab, 1.2% of RRc with a Gaia metallicity; a quarter of RRc without one, R21 up to 1.4) they are extrapolated far
+FEH_RANGE = (-3.5, 0.5)
+_CAL = json.loads((Path(__file__).resolve().parents[1] / "data" / "solar_calibration.json").read_text())
+DY_DZ = (_CAL["Y_sun"] - Y_P) / _CAL["Z_sun"]  # helium enrichment as composition.from_feh (0.725)
 
 
 def field_name(ra, dec):
@@ -132,13 +146,17 @@ def classify_variables(stars, data):
             pf, p1 = float(v["PF"]), float(v["P1O"])
             pf, p1 = (pf if np.isfinite(pf) and pf > 0 else np.nan), (p1 if np.isfinite(p1) and p1 > 0 else np.nan)
             row.update(amp_G=float(v["ptpG"]), G_mean=float(v["Gmagavg"]), epoch_bjd=float(v["EpochG"]) + 2455197.5,
-                       mh=float(v["[M/H]"]) if "[M/H]" in v.colnames else np.nan)
+                       mh=np.nan, mh_gaia=float(v["[M/H]"]) if "[M/H]" in v.colnames else np.nan)
             if np.isfinite(pf) and np.isfinite(p1):
                 row.update(kind="RRd", period=pf, period2=p1, model="MESA RSP (experimental)" if TRY_RRD else None,
                            why="" if TRY_RRD else "double-mode RR Lyrae: RSP gives no stable double-mode solution (tested: "
                                "convection sets A and C decay to F only; B and D cannot be built) - held constant")
             else:
                 row.update(kind="RRab" if np.isfinite(pf) else "RRc", period=pf if np.isfinite(pf) else p1)
+                if "phi31G" in v.colnames and np.isfinite(row["mh_gaia"]):  # [Fe/H] from the Fourier parameters
+                    phi31, r21 = (float(v[c]) if not np.ma.is_masked(v[c]) else np.nan for c in ("phi31G", "R21G"))
+                    feh = float(rr_lyrae_feh(row["kind"], row["period"], phi31, r21))
+                    row["mh"] = feh if FEH_RANGE[0] <= feh <= FEH_RANGE[1] else np.nan  # else the -1.5 fallback
                 if not np.isfinite(row["epoch_bjd"]):
                     row["why"] = "no Gaia epoch of maximum: cannot phase a model"
                 else:
@@ -206,11 +224,40 @@ def show(rows, block_n=3):
         print(f"  {i:>2}  {r['source']:>19}  {r['kind']:<17} {r['G']:6.2f} {amp:>7} {per:>9}  {r['model'] or r['why']}")
 
 
-def rr_lyrae_recipe(mh):
-    """An RR Lyrae's dust-free M_G (Garofalo et al. 2022), mass (assumed from [M/H]: 0.75 at -2.1, 0.68 at -1.5, 0.55 at
-    0.0), X, Z and opacities from its [M/H]."""
-    return dict(M_G=0.32 * mh + 1.11, mass=float(np.interp(mh, [-2.1, -1.5, 0.0], [0.75, 0.68, 0.55])), x=0.75,
-                z=Z_SUN * 10 ** mh, kap="a09" if mh < -1.0 else "gs98")
+def rr_lyrae_feh(kind, period, phi31, r21):
+    """An RR Lyrae's [Fe/H] on the Carretta et al. (2009) scale from Gaia DR3's G-band period (d) and Fourier
+    parameters (vari_rrlyrae phi31_g in radians, r21_g), or NaN. Replaces Gaia DR3's own value (its [M/H] column),
+    which is the Nemec et al. (2013) Kepler-band relation through a phase transformation and reads RRab ~0.4 dex too
+    metal-rich, most at long period (Li et al. 2023; Muraveva et al. 2025; review A3, 2026-12-20).
+    RRab: Muraveva et al. 2025 eq. 2, -5.55 P + 0.94 phi31 - 0.37 (Crestani scale; intrinsic scatter 0.21 dex), the
+    relation of the Gaia DR4 pipeline. RRc: Li et al. 2023 eq. 2, -1.737 - 9.968 (P - 0.3) - 5.041 (R21 - 0.2) (Liu
+    scale; scatter 0.19 dex), + 0.21 dex to the Crestani scale (Muraveva's eq. 3 for RRc also needs the second-harmonic
+    amplitude, which vari_rrlyrae does not hold). Then - 0.08 dex to the Carretta scale."""
+    if kind == "RRab":
+        feh = -5.55 * np.asarray(period, float) + 0.94 * np.asarray(phi31, float) - 0.37
+    elif kind == "RRc":
+        feh = -1.737 - 9.968 * (np.asarray(period, float) - 0.3) - 5.041 * (np.asarray(r21, float) - 0.2) + CRESTANI_MINUS_LIU
+    else:
+        return np.nan
+    return feh - CRESTANI_MINUS_C09
+
+
+def rr_lyrae_recipe(feh):
+    """An RR Lyrae's dust-free M_G (Garofalo et al. 2022), mass (assumed from [Fe/H]: 0.75 at -2.1, 0.68 at -1.5, 0.55
+    at 0.0), X, Z and opacities from its [Fe/H] (Carretta et al. 2009 scale; rr_lyrae_feh).
+    Metals (2026-12-22): [alpha/Fe] assumed +0.4 at [Fe/H] <= -1, falling linearly to 0 at [Fe/H] = 0 (the Galactic
+    halo and disc trend; the Marconi et al. 2015 RR Lyrae models use +0.4); the opacity tables are scaled-solar, so the
+    alpha elements are counted in Z (Salaris et al. 1993): [M/H] = [Fe/H] + log10(0.638 x 10^[alpha/Fe] + 0.362),
+    Z = Z_SUN x 10^[M/H]. Helium Y = Y_P + dY/dZ Z as composition.from_feh (Y_P 0.2485, dY/dZ 0.725 from the solar
+    calibration) and X = 1 - Y - Z (was X = 0.75 at every Z, so Y = 0.25 - Z fell below primordial; review A1)."""
+    alpha = 0.4 * min(max(-float(feh), 0.0), 1.0) + 0.0
+    mh = feh + float(np.log10(0.638 * 10 ** alpha + 0.362))
+    z = Z_SUN * 10 ** mh
+    y = Y_P + DY_DZ * z
+    note = (f"[alpha/Fe] {alpha:+.2f} (assumed) -> [M/H] {mh:+.2f} (Salaris et al. 1993) -> Z = {Z_SUN} x 10^[M/H] = "
+            f"{z:.6f}; Y = {Y_P} + {DY_DZ:.3f} Z = {y:.4f}, X = {1 - y - z:.4f}")
+    return dict(M_G=0.32 * feh + 1.11, mass=float(np.interp(feh, [-2.1, -1.5, 0.0], [0.75, 0.68, 0.55])), x=1.0 - y - z,
+                z=z, mh=mh, alpha_fe=alpha, kap="a09" if feh < -1.0 else "gs98", note=note)
 
 
 def physical(row, stars, ra, dec):
@@ -238,12 +285,17 @@ def physical(row, stars, ra, dec):
     cepheid = row["kind"].startswith("DCEP") or row["kind"] in ("BL Her", "W Vir")
     hads = row["kind"] == "HADS"
     mh, mh_note = row["mh"], f"Gaia photometric [M/H] = {row['mh']:+.2f}"
+    if row["kind"] in ("RRab", "RRc"):
+        mh_note = (f"[Fe/H] = {mh:+.2f} (Carretta et al. 2009 scale) from Gaia DR3's period and G-band "
+                   + ("phi31 (Muraveva et al. 2025 eq. 2)" if row["kind"] == "RRab" else "R21 (Li et al. 2023 eq. 2 + 0.21)")
+                   + f"; Gaia DR3's own [M/H] {row.get('mh_gaia', np.nan):+.2f}")
     if hads:
         mh, mh_note = 0.0, "assumed solar ([M/H] = 0): HADS are Population I"
     if not np.isfinite(mh) and row["kind"] == "RRd":  # Gaia derives no [M/H] for double-mode RR Lyrae
         mh, mh_note = -1.5, "Gaia gives no [M/H] for RRd: assumed -1.5 (typical of Galactic double-mode RR Lyrae)"
     if not np.isfinite(mh) and row["kind"] in ("RRab", "RRc"):
-        mh, mh_note = -1.5, "Gaia gives no [M/H]: assumed -1.5 (old population, as for Type II Cepheids)"
+        mh, mh_note = -1.5, ("Gaia gives no metallicity, or the Fourier relation falls outside -3.5..+0.5: [Fe/H] assumed "
+                             "-1.5 (old population, as for Type II Cepheids)")
     if not np.isfinite(mh):
         if not cepheid:
             return None, "no Gaia [M/H]"
@@ -294,6 +346,7 @@ def physical(row, stars, ra, dec):
     ebv, ebv_note = sightline(star_ra, star_dec, d_pc)
     a_G = extinction_G(row["G_mean"], colour, ebv)
     z = Z_SUN * 10 ** mh
+    z_note = None  # RR Lyrae: their own (rr_lyrae_recipe)
     if row["kind"].startswith("DCEP"):
         x = 0.73
         y = 1.0 - x - z
@@ -320,9 +373,11 @@ def physical(row, stars, ra, dec):
                          f"table 2022.04.16); HADS are slightly evolved, so this may underestimate; X = 0.70 as MESA's rsp_Delta_Scuti")
         else:
             return None, "no Gaia DR3 FLAME mass or GSP-Phot Teff"
-    else:
-        x, mass = rr_lyrae_recipe(mh)["x"], rr_lyrae_recipe(mh)["mass"]
-        mass_note = "assumed from [M/H] (0.75 at -2.1, 0.68 at -1.5, 0.55 at 0.0)"
+    else:  # RR Lyrae: composition from [Fe/H] with alpha elements and helium (rr_lyrae_recipe)
+        r = rr_lyrae_recipe(mh)
+        x, mass, z = r["x"], r["mass"], r["z"]
+        mass_note = "assumed from [Fe/H] (0.75 at -2.1, 0.68 at -1.5, 0.55 at 0.0)"
+        z_note = f"{mh_note}; {r['note']}"
     notes_extra = {}
     if hads:
         notes_extra["convection"] = ("RADIATIVE MODEL: convection off (RSP_alfa = 0). With RSP's turbulent convection "
@@ -331,5 +386,5 @@ def physical(row, stars, ra, dec):
     return dict(dm=round(float(dm), 3), ebv=round(ebv, 4), A_G=round(a_G, 4), distance_pc=round(float(d_pc), 1),
                 z=round(z, 6), x=x, mass=round(float(mass), 3), kap="a09" if mh < -1.0 else "gs98",
                 notes=dict(distance=how, ebv=f"{ebv_note}; A_G {a_G:.3f} (CCM89 through the star's MESA template)",
-                           z=f"{mh_note} -> Z = {Z_SUN} x 10^[M/H]; X = {x}", mass=mass_note,
+                           z=z_note or f"{mh_note} -> Z = {Z_SUN} x 10^[M/H]; X = {x}", mass=mass_note,
                            opacities="alpha-enhanced (a09)" if mh < -1.0 else "solar-scaled (gs98)", **notes_extra)), ""

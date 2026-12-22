@@ -56,6 +56,43 @@ Going forward each design point records the Sobol seed and row it came from (`dr
 `tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
 A new plan must get a new file name; the existing one stays as it is.
 
+## RR Lyrae library redesign (`lib_rrab_*_fe*`, `lib_rrc_*_fe*`), 2026-12-22
+
+Designed and tested on the Mac; NOT built (the 543 templates need MESA RSP runs on Wren, 0.5-2 h each). It replaces
+the `lib_rrab_*_mh*` / `lib_rrc_*_mh*` grid for new work (review A1, A3, A11, 2026-12-20). `python
+tools/library_grid.py rr_lyrae` writes `queue/rr_lyrae_20261222_NNN.toml` (never overwrites); names
+`lib_rrab_p<P>_fe<[Fe/H]>`, so they cannot collide with the old `_mh` names. Gaia data:
+`data/library/gaia_rrlyrae_fourier.ecsv` (vari_rrlyrae with phi31G, R21G; not in git; fetched from CDS or, when CDS
+fails as on 2026-12-22, its CfA mirror).
+
+Metallicity. Gaia DR3's RR Lyrae [M/H] is the Nemec et al. (2013) Kepler relation applied to Gaia's phi31 (reproduced
+here to 1e-6 dex for all 113,202 RRab and 20,375 RRc). It reads RRab too metal-rich, most at long period: median -0.83
+at 0.70-0.80 d, against -1.91 (Crestani scale) from Muraveva et al. (2025) eq. 2, the relation the Gaia DR4 pipeline
+uses. `gaia.rr_lyrae_feh` now gives [Fe/H] on the Carretta et al. (2009) scale from Muraveva eq. 2 (RRab: P, phi31G)
+or Li et al. (2023) eq. 2 + 0.21 dex (RRc: P, R21G), minus 0.08 dex (Crestani to Carretta), for stars Gaia gave a
+metallicity, within -3.5 to +0.5. Check on globular clusters (Harris 2010 values as listed by Li et al. 2023 Table 4):
+M3 RRab median -1.67, RRc -1.56 (cluster -1.50; Gaia DR3 -1.36, -1.52); M15 RRab -2.15, RRc -2.32 (cluster -2.37; Gaia
+-2.06, -2.26). Grid cells (5 or more stars): RRab 481 -> 354, RRc 231 -> 189; cells at [Fe/H] >= 0: RRab 89 -> 24, RRc
+25 -> 0. The Gaia stars modelled as themselves (`gaia.physical`) use the same [Fe/H], so their distances without a
+parallax (from M_G) change too.
+
+Composition. MESA's `a09` opacity tables are the Asplund et al. (2009) solar mixture, not alpha-enhanced (table
+headers checked). So alpha elements are counted in Z (Salaris et al. 1993): [M/H] = [Fe/H] + log10(0.638 x
+10^[alpha/Fe] + 0.362), with [alpha/Fe] assumed +0.4 at [Fe/H] <= -1 and falling linearly to 0 at 0; Z = 0.0169 x
+10^[M/H]. Helium Y = 0.2485 + 0.725 Z (composition.py's law), X = 1 - Y - Z. Template Y is 0.2485-0.2703; it was as
+low as 0.197 with X = 0.75 at every Z.
+
+Luminosity. RRab get L at which Marconi et al. (2015) eq. 1 puts a model of their period, mass and Z at 0.75 of the
+way from the fundamental blue edge (Table 2) to the red edge (eq. 4), kept between the old L (M_G = 0.32 [Fe/H] +
+1.11) and 0.2 dex above it. RRc keep the old L. Over the grid, log L above the old L has median 0 below 0.55 d, 0.05
+at 0.63-0.70 d, 0.07 at 0.70-0.80 d and 0.11 at 0.80-1.00 d. The 0.75 is calibrated, not predicted. Mac RSP tests at
+0.743 d, [Fe/H] -1.75 gave G amplitudes 0.84, 0.67, 0.52 and 0.38 mag at strip fractions 0.5, 0.65, 0.75 and 0.85;
+Gaia's median in that cell is 0.46 (16-84%: 0.37-0.63). At 0.75: 0.54 mag at 0.673 d (Gaia 0.61, 0.42-0.78), 0.55 at
+0.804 d, [Fe/H] -2.0 (Gaia 0.46, 0.36-0.59); a 0.563 d model at the mid-strip L, 0.02 dex above the old L that 0.75
+gives there, has 0.73 (Gaia 0.84, 0.72-0.98). The old grid gave 0.12-0.28 mag at 0.63-0.80 d ([M/H] -1.5). The model amplitudes are
+nearly flat from 0.67 to 0.80 d, where Gaia's fall from 0.61 to 0.46. Every built test ran at the L asked for (RSP did
+not step it).
+
 ## Contact binaries with temperature from the period (`libin_contact_*`), 2026-12-22
 
 Replaces `libnm_contact_*` (2026-10-20 coverage design) for new work. Those drew the primary's temperature uniformly
