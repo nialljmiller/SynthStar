@@ -33,7 +33,10 @@ def wuma(folder, k, name):
     sma = B.sma_rsun(k["period"], m1 * (1 + k["q"]))
     orbit = dict(period=k["period"], incl=k["incl"], q=k["q"], sma=sma, teff1=k["teff1"], teff2=k["teff2"],
                  requiv1=B.contact_requiv(k["period"], k["q"], sma, k["fillout"]))
-    return write_binary(folder, orbit, True, k, name, "W UMa")
+    out = write_binary(folder, orbit, True, k, name, "W UMa")
+    if k["sources"]:  # a population design (tools/contact_library.py)
+        out["reference"] += "; population: " + k["sources"]
+    return out
 
 
 def detached(folder, k, name):
@@ -75,7 +78,8 @@ GENERATORS = [
                    teff2=(REQUIRED, "secondary Teff (K)"),
                    fillout=(REQUIRED, "PHOEBE fillout factor: 0 inner, 1 outer critical surface"),
                    distance=(REQUIRED, "distance (pc)"),
-                   mh=(0.0, "[M/H] of the atmospheres")),
+                   mh=(0.0, "[M/H] of the atmospheres"),
+                   sources=("", "references of the population design")),
               wuma, "Prsa et al. 2016", parallel=False),
     Generator("detached EB", "periodic", "PHOEBE", "detached eclipsing binary, circular or eccentric",
               dict(period=(REQUIRED, "orbital period (days)"),

@@ -56,6 +56,20 @@ Going forward each design point records the Sobol seed and row it came from (`dr
 `tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
 A new plan must get a new file name; the existing one stays as it is.
 
+## Contact binaries with temperature from the period (`libin_contact_*`), 2026-12-22
+
+Replaces `libnm_contact_*` (2026-10-20 coverage design) for new work. Those drew the primary's temperature uniformly
+over 4400-7500 K independently of the period, so they sat on average 959 K from the measured period-temperature
+relation and 284 of 512 were more than 600 K off it (review R2, 2026-12-20). `tools/contact_library.py`: period
+log-uniform 0.22-1.0 d as before; primary temperature from Jayasinghe et al. 2020 (ASAS-SN contact binaries with
+spectra; eq. 3, 6598 + 5260 log(P/0.5 d), up to 0.5 d; eq. 4, 7041 - 843 log(P/0.5 d), above) with 300 K scatter,
+truncated at 2 sigma and 4400-7500 K; kept only where the primary's Roche-lobe radius is 0.80-1.35 x the main-sequence
+radius at its mass (Eker et al. 2018), the 5-95% range of primaries with radial-velocity masses (WUMaCat). Secondary
+temperature, mass ratio, fill-out and inclination as before. Check: 512 kept of 569 draws; temperature minus the
+relation, per period bin, median within 74 K, scatter 216-263 K; four built on the Mac (PHOEBE) are bluer at longer
+period (BP-RP at maximum 0.92 and 0.89 at 0.32-0.33 d, 0.74 at 0.49 d, 0.58 at 0.59 d). The relation jumps by 443 K at
+0.5 d, where the paper splits its two populations.
+
 ## High-amplitude delta Scuti stars (`lib_hads_*`), 2026-12-17
 
 13 observed HADS (ASAS-SN, Jayasinghe et al.; amplitudes from VizieR II/366 in `data/library/asassn_hads_amplitudes.ecsv`),

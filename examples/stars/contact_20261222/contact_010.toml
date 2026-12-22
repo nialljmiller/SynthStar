@@ -1,0 +1,417 @@
+# Contact-binary coverage templates; not population weights.
+
+[[star]]
+name = "libin_contact_1f0f0154516407"
+generator = "W UMa"
+period = 0.52607
+q = 0.2485
+incl = 77.758
+teff1 = 6705.9
+teff2 = 6204.2
+fillout = 0.2156
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_fb0e1838bb93b1"
+generator = "W UMa"
+period = 0.634458
+q = 0.4762
+incl = 75.685
+teff1 = 6578.6
+teff2 = 6639.4
+fillout = 0.0333
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_09de6093f0fd08"
+generator = "W UMa"
+period = 0.235985
+q = 0.9659
+incl = 83.211
+teff1 = 5054.8
+teff2 = 4750.6
+fillout = 0.6755
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_843a7559197095"
+generator = "W UMa"
+period = 0.745178
+q = 0.1807
+incl = 85.869
+teff1 = 7215.9
+teff2 = 7053.5
+fillout = 0.5799
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_939d63a6eec884"
+generator = "W UMa"
+period = 0.443538
+q = 0.5604
+incl = 65.931
+teff1 = 6319.4
+teff2 = 5738.2
+fillout = 0.3269
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_616b060d74d380"
+generator = "W UMa"
+period = 0.265094
+q = 0.1419
+incl = 89.053
+teff1 = 5089.0
+teff2 = 5033.7
+fillout = 0.279
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_50276a00583434"
+generator = "W UMa"
+period = 0.591813
+q = 0.6422
+incl = 45.773
+teff1 = 7197.0
+teff2 = 6610.9
+fillout = 0.4329
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_c18a9546f4511a"
+generator = "W UMa"
+period = 0.394688
+q = 0.5062
+incl = 78.935
+teff1 = 6159.0
+teff2 = 5937.3
+fillout = 0.725
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_0a2b5b55f306ad"
+generator = "W UMa"
+period = 0.326295
+q = 0.2939
+incl = 77.068
+teff1 = 5688.4
+teff2 = 5128.2
+fillout = 0.5169
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_d8721af4fd27bc"
+generator = "W UMa"
+period = 0.489544
+q = 0.8528
+incl = 74.663
+teff1 = 7132.6
+teff2 = 7245.2
+fillout = 0.617
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_0bad37c9a87622"
+generator = "W UMa"
+period = 0.321134
+q = 0.3559
+incl = 87.191
+teff1 = 5491.7
+teff2 = 5196.9
+fillout = 0.0704
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_963bf569dca53d"
+generator = "W UMa"
+period = 0.713163
+q = 0.6552
+incl = 78.138
+teff1 = 6781.0
+teff2 = 6881.2
+fillout = 0.5349
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_cb914d5915c789"
+generator = "W UMa"
+period = 0.463712
+q = 0.1548
+incl = 80.799
+teff1 = 6862.4
+teff2 = 6487.4
+fillout = 0.3932
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_63cf060c87fbc9"
+generator = "W UMa"
+period = 0.66712
+q = 0.9369
+incl = 88.262
+teff1 = 7007.6
+teff2 = 6812.1
+fillout = 0.1011
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_a5b1e7ad3ca956"
+generator = "W UMa"
+period = 0.224304
+q = 0.5466
+incl = 40.063
+teff1 = 4618.5
+teff2 = 4168.8
+fillout = 0.6351
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_2ee479bd65d88f"
+generator = "W UMa"
+period = 0.270912
+q = 0.336
+incl = 61.97
+teff1 = 4776.3
+teff2 = 4599.3
+fillout = 0.4514
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_33a6b1b5349601"
+generator = "W UMa"
+period = 0.553459
+q = 0.7229
+incl = 85.461
+teff1 = 7125.2
+teff2 = 6358.5
+fillout = 0.3092
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_307235540856fb"
+generator = "W UMa"
+period = 0.384503
+q = 0.3705
+incl = 82.835
+teff1 = 6213.6
+teff2 = 6153.3
+fillout = 0.2091
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_43ade24bffe3f2"
+generator = "W UMa"
+period = 0.860893
+q = 0.8674
+incl = 75.302
+teff1 = 6772.5
+teff2 = 6229.2
+fillout = 0.7435
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_6c24c4b0987f09"
+generator = "W UMa"
+period = 0.514532
+q = 0.4471
+incl = 82.181
+teff1 = 6983.9
+teff2 = 6865.6
+fillout = 0.694
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_d65cc3edbaa7aa"
+generator = "W UMa"
+period = 0.305366
+q = 0.8302
+incl = 79.828
+teff1 = 5731.9
+teff2 = 5236.8
+fillout = 0.0636
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_cca13e03475dba"
+generator = "W UMa"
+period = 0.341247
+q = 0.7545
+incl = 89.894
+teff1 = 5383.2
+teff2 = 5029.8
+fillout = 0.5983
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_cbe792dd910beb"
+generator = "W UMa"
+period = 0.412545
+q = 0.9805
+incl = 86.349
+teff1 = 5906.7
+teff2 = 5914.0
+fillout = 0.7806
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_e7892b538dd69c"
+generator = "W UMa"
+period = 0.764162
+q = 0.4908
+incl = 73.786
+teff1 = 6925.2
+teff2 = 6445.0
+fillout = 0.1506
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_cc79589b1b1d32"
+generator = "W UMa"
+period = 0.252217
+q = 0.6025
+incl = 76.167
+teff1 = 5388.9
+teff2 = 5130.4
+fillout = 0.2462
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_433f5ea20a040a"
+generator = "W UMa"
+period = 0.622366
+q = 0.2228
+incl = 84.012
+teff1 = 6791.4
+teff2 = 5986.5
+fillout = 0.487
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_c8c4a9835095ab"
+generator = "W UMa"
+period = 0.221566
+q = 0.9913
+incl = 76.0
+teff1 = 4632.7
+teff2 = 4724.5
+fillout = 0.0765
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_f86b5651c23ebe"
+generator = "W UMa"
+period = 0.660924
+q = 0.4939
+incl = 83.535
+teff1 = 7289.6
+teff2 = 6920.1
+fillout = 0.611
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_e88777f11b2731"
+generator = "W UMa"
+period = 0.459145
+q = 0.5995
+incl = 86.197
+teff1 = 6447.6
+teff2 = 6243.9
+fillout = 0.5109
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_68d5f4b6fba68e"
+generator = "W UMa"
+period = 0.704057
+q = 0.2122
+incl = 68.718
+teff1 = 6656.8
+teff2 = 5976.9
+fillout = 0.3685
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_8a182c60d42496"
+generator = "W UMa"
+period = 0.379241
+q = 0.8135
+incl = 87.547
+teff1 = 6144.5
+teff2 = 5512.6
+fillout = 0.719
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
+
+[[star]]
+name = "libin_contact_87eba38c2339c7"
+generator = "W UMa"
+period = 0.545589
+q = 0.2782
+incl = 80.114
+teff1 = 7250.3
+teff2 = 7143.3
+fillout = 0.4269
+distance = 10.0
+mh = 0.0
+sources = "temperature from period: Jayasinghe et al. 2020 eqs. 3-4 (sigma 300 K); primary near the main sequence: Eker et al. 2018 Table 5, WUMaCat (Latkovic et al. 2021) radial-velocity systems; see tools/contact_library.py"
