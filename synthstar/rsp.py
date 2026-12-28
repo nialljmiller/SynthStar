@@ -93,7 +93,8 @@ MASS = {"RRab": 0.68, "RRc": 0.68, "RRd": 0.68, "Type II Cepheid": 0.55, "BL Her
 MODE = {"RRab": 0, "RRc": 1, "RRd": 0, "Type II Cepheid": 0, "DCEP F": 0, "DCEP 1O": 1, "BL Her": 0, "W Vir": 0,
         "HADS": 0}
 STAR = C.STAR_BIN
-RUN_LIMIT_S = 4 * 3600  # wall-clock budget of one MESA run; a star whose run exceeds it gets no model (held constant)
+RUN_LIMIT_S = 12 * 3600  # wall-clock budget of one MESA run; a star whose run exceeds it gets no model (held constant).
+#                          Was 4 h: on Wren with 2 threads 26 of 543 RR Lyrae (25 RRc) ran out (Niall 2026-12-28: 12 h)
 DM_RUN_LIMIT_S = 8 * 3600  # the long RRd double-mode runs
 SED_INSTRUMENT = C.REPO / "filters" / "SEDonly" / "SEDonly"
 KICK = {"RRab": 40.0, "RRc": 20.0, "RRd": 30.0, "Type II Cepheid": 5.0,  # km/s, near full amplitude
