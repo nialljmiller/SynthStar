@@ -228,6 +228,14 @@ def build_sed_instrument():
     (SED_INSTRUMENT / "SEDonly").write_text("rho_sed.dat\n")
 
 
+def fortran_real(x):
+    """x as a Fortran double-precision literal for an inlist: Python's shortest repr with a d exponent (5.9e-05 ->
+    5.9d-05, 0.000105 -> 0.000105d0, 0.75 -> 0.75d0). A bare f"{x}d0" gives 5.9e-05d0 for any value below 1e-4, which
+    MESA cannot read ("Cannot match namelist object name d0"): every RR Lyrae with Z < 1e-4 failed that way."""
+    s = repr(float(x))
+    return s.replace("e", "d") if "e" in s else s + "d0"
+
+
 def inlist(params, stage):
     star_job = ["show_log_description_at_start = .false.", "save_model_when_terminate = .true.",
                 f"save_model_filename = '{stage}.mod'",
@@ -237,8 +245,8 @@ def inlist(params, stage):
     else:
         star_job += ["create_RSP_model = .true.", "initial_zfracs = 6", "set_initial_age = .true.", "initial_age = 0",
                      "set_initial_model_number = .true.", "initial_model_number = 0"]
-    controls = [f"RSP_mass = {params['mass']}d0", f"RSP_Teff = {params['teff']:.4f}d0", f"RSP_L = {params['L']:.5f}d0",
-                f"RSP_X = {params.get('x', X)}d0", f"RSP_Z = {params.get('z', Z)}d0", "photo_interval = 100000000", "write_profiles_flag = .false.",
+    controls = [f"RSP_mass = {fortran_real(params['mass'])}", f"RSP_Teff = {params['teff']:.4f}d0", f"RSP_L = {params['L']:.5f}d0",
+                f"RSP_X = {fortran_real(params.get('x', X))}", f"RSP_Z = {fortran_real(params.get('z', Z))}", "photo_interval = 100000000", "write_profiles_flag = .false.",
                 "terminal_interval = 2000"] + list(params.get("extra_controls", []))
     if stage == "lina":
         controls += ["max_model_number = 1", "history_interval = 1000"]
@@ -251,8 +259,8 @@ def inlist(params, stage):
         controls += [f"RSP_max_num_periods = {params['limit_periods']}", f"history_interval = {params.get('history_interval', 200)}",
                      f"RSP_GREKM_avg_abs_limit = {params.get('grekm', '5d-4')}",  # 0d0 (brackets): run all periods
                      f"RSP_target_steps_per_cycle = {params.get('limit_steps', 300)}",
-                     f"RSP_kick_vsurf_km_per_sec = {params.get('kick', 5.0)}d0",
-                     f"RSP_fraction_1st_overtone = {params.get('fraction_1o', 1.0 if params['mode'] == 1 else 0.0)}d0"]
+                     f"RSP_kick_vsurf_km_per_sec = {fortran_real(params.get('kick', 5.0))}",
+                     f"RSP_fraction_1st_overtone = {fortran_real(params.get('fraction_1o', 1.0 if params['mode'] == 1 else 0.0))}"]
     else:
         controls += [f"RSP_target_steps_per_cycle = {params['steps']}", f"RSP_max_num_periods = {params.get('fine_periods', 3)}",
                      "history_interval = 1"]
@@ -263,7 +271,7 @@ def inlist(params, stage):
         return f"&{name}\n" + "".join(f"      {ln}\n" for ln in lines) + "/\n"
 
     return (block("star_job", star_job) + "&eos\n/\n"
-            + block("kap", [f"Zbase = {params.get('z', Z)}d0"] + KAP[params.get("kap", KAP_MIX)])
+            + block("kap", [f"Zbase = {fortran_real(params.get('z', Z))}"] + KAP[params.get("kap", KAP_MIX)])
             + block("colors", ["use_colors = .true.", f"instrument = '{instrument}'",
                                f"vega_sed = '{C.colors_path('vega_sed')}'",
                                f"stellar_atm = '{C.colors_path('stellar_atm')}'",
