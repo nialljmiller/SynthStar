@@ -111,6 +111,13 @@ EXTRA_CONTROLS = {"HADS": ["RSP_alfa = 0d0"],
                   "BL Her": ["RSP_nz = 200", "RSP_nz_outer = 60", "RSP_T_anchor = 11d3"],
                   # W Vir: the static envelope build needs a looser anchor tolerance (MESA's own suggestion)
                   "W Vir": ["RSP_nz = 200", "RSP_nz_outer = 60", "RSP_T_anchor = 11d3", "RSP_T_anchor_tolerance = 1d-5"]}
+# Eddy-viscous dissipation alpha_m (RSP_alfam): MESA's default 0.25 (controls.defaults; convective set A). Paxton et al.
+# (2019, ApJS 243, 10, section 2) find it "strongly affects" the amplitude with "little effect on the shape of the light
+# curve" (their 6000 K Cepheid: peak-to-peak bolometric amplitude about 0.73, 0.63, 0.54 mag at alpha_m 0.25, 0.35,
+# 0.45), and RSP's first-overtone amplitudes "systematically too large" against OGLE RRc. A star may set its own
+# (sources/pulsators.py key eddy_viscosity -> target["alfam"]); the double-mode search's convective sets A-D, added
+# after it, set their own value.
+ALFAM_DEFAULT = 0.25
 # non-linear acceptance: the limit cycle's period within this fraction of Gaia's (the F/1O period ratio is
 # ~0.70-0.75, so this also confirms the mode)
 MODE_TOL = 0.02
@@ -359,8 +366,12 @@ def tune_teff(label, target, base, L):
     """The linear model at L with Teff tuned until the period of the star's mode equals Gaia's to 0.1%, or None
     if the linear analysis fails (e.g. the static envelope cannot be built)."""
     mode, p_target = MODE[target["kind"]], target["period"]
+    extra = list(EXTRA_CONTROLS.get(target["kind"], []))
+    if target.get("alfam") is not None:  # this star's eddy viscosity (in every stage, so LINA's strip edges follow it)
+        extra.append(f"RSP_alfam = {fortran_real(target['alfam'])}")
     params = dict(mass=target["mass"] if "mass" in target else MASS[target["kind"]], L=L, mode=mode, z=target.get("z", Z),
-                  kap=target.get("kap", KAP_MIX), x=target.get("x", X), extra_controls=EXTRA_CONTROLS.get(target["kind"], []))
+                  kap=target.get("kap", KAP_MIX), x=target.get("x", X), extra_controls=extra,
+                  alfam=float(target.get("alfam") if target.get("alfam") is not None else ALFAM_DEFAULT))
     # first guess from the period-Teff scaling (P ~ Teff^-3.5 at fixed L, M), anchored on a 6400 K RRab
     p0 = p_target / (0.745 if mode == 1 else 1.0)
     teffs, periods = [6400.0 * (0.594 * (params["L"] / 47.0) ** 0.84 * (0.68 / params["mass"]) ** 0.68 / p0) ** (1 / 3.48)], []
@@ -472,7 +483,8 @@ def accept_double_mode(label, target, base):
 
     def one(name):
         p = dict(found, extra_controls=list(found.get("extra_controls", [])) + CONVECTION_SETS[name], fraction_1o=0.5,
-                 kick=KICK["RRd"], limit_periods=DM_PERIODS, grekm="0d0", history_interval=20, limit_steps=300)
+                 kick=KICK["RRd"], limit_periods=DM_PERIODS, grekm="0d0", history_interval=20, limit_steps=300,
+                 alfam=float(next(c.split("=")[1].strip()[:-2] for c in CONVECTION_SETS[name] if c.startswith("RSP_alfam "))))
         d = base / f"dm_{name}"
         shutil.rmtree(d, ignore_errors=True)
         try:
@@ -718,7 +730,7 @@ def pack(fine_dir, out, params, target):
                        gaia_period=target["period"], gaia_epoch_bjd=target["epoch_bjd"], mass=params["mass"],
                        L=params["L"], teff_static=params["teff"], X=params.get("x", X), Z=params.get("z", Z), linear_period=params["linear_period"],
                        nonlinear_period=params.get("nonlinear_period", np.nan), distance_modulus=target.get("dm", DM),
-                       ebv=target.get("ebv", EBV),
+                       ebv=target.get("ebv", EBV), rsp_alfam=params.get("alfam", ALFAM_DEFAULT),
                        flux_units="erg s^-1 cm^-2 A^-1 (f_lambda at 10 pc)")
         f.create_dataset("wavelength", data=wave)
         f.create_dataset("flux", data=np.array([s[:, 1] for s in seds]), compression="gzip", compression_opts=4)

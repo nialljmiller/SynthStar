@@ -130,14 +130,21 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   320 models at the L asked for, 121 at 1.05-1.5x it, 3 at 0.95x), i.e. to the cool edge of the region where stars
   pulsate, where RSP's convection (set A) damps the pulsation. Real long-period RRab are more luminous (evolved off
   the horizontal branch); a grid that raises L with period would put them back inside the strip. Since 2026-12-22 the
-  grid does (design rr_lyrae_20261222, tools/library_grid.py; designed and tested on the Mac, not yet built): L at
+  grid does (design rr_lyrae_20261222, tools/library_grid.py): L at
   0.75 of the way from Marconi et al.'s (2015) blue to red edge, never below the old L nor 0.2 dex above it. The 0.75
   is calibrated on Gaia: RSP models at [Fe/H] -1.75 to -2.0 give 0.54, 0.52 and 0.55 mag in G at 0.67, 0.74 and 0.80 d
   (Gaia medians in those cells 0.61, 0.46, 0.46), and 0.73 at 0.56 d (Gaia 0.84); mid-strip gave 0.84-0.86 at
   0.74-0.80 d. So long-period RRab amplitudes are now partly fitted, not predicted. The same design takes [Fe/H] from
   each star's G-band period and phi31 (RRab) or R21 (RRc), since Gaia DR3's own metallicity reads long-period RRab
   about 1 dex too metal-rich; counts alpha elements in Z; and sets helium Y = 0.2485 + 0.725 Z (was X = 0.75 at every
-  Z, so Y fell to 0.197 at the metal-rich end). In the Argus bands a model's blue (beta) amplitude is ~1.3x and its
+  Z, so Y fell to 0.197 at the metal-rich end). Built on Wren (2026-12-22..28), its RRab match Gaia (median model/Gaia
+  1.00) but its RRc are 1.25x Gaia (1.39 below 0.28 d, 1.12-1.14 above 0.35 d; 1.5-1.6 at [Fe/H] -0.75 and -0.5). A
+  test of 8 RRc cells at L x 10^(-0.10 ... +0.15) found no single L that fits (2026-12-28: higher L runs into the
+  first-overtone hot edge near 7200-7300 K, where RSP steps L back and the amplitude falls steeply; lower L leaves the
+  long-period cells barely pulsating), as Paxton et al. (2019) found RSP's first-overtone amplitudes "systematically
+  too large" against OGLE RRc. A star may now set RSP's eddy viscosity (key `eddy_viscosity`, RSP_alfam; default
+  0.25), which Paxton et al. name as the control that sets the amplitude more than the shape; 0.35 and 0.45 are being
+  tested on the same cells. In the Argus bands a model's blue (beta) amplitude is ~1.3x and its
   red (rho) amplitude ~0.88x its G amplitude. Mass assumptions by class: RR Lyrae from [Fe/H]; classical Cepheids from
   the Bono et al. (2000) mass–luminosity relation; Type II Cepheids 0.55 M☉; HADS from the Gaia FLAME mass, radiative
   (convection off).

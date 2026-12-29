@@ -23,6 +23,8 @@ def rsp_star(kinds):
         dm = float(5 * np.log10(k["distance"]) - 5)
         target = dict(source=0, kind=kind, period=k["period"], epoch_bjd=float("nan"), dm=dm, ebv=0.0, z=k["z"],
                       mass=k["mass"], kap=k["kap"], x=k["hydrogen"])
+        if k.get("eddy_viscosity") is not None:
+            target["alfam"] = float(k["eddy_viscosity"])
         if k["L"] is not None:
             target["L"] = k["L"]
         else:  # L from M_G: rsp.luminosity uses G_mean - dm
@@ -39,7 +41,10 @@ def rsp_star(kinds):
         meta = dict(kind=kind, reference="MESA RSP (Paxton et al. 2019)", period=k["period"],
                     params=f"P {k['period']:g} d (model {q.get('nonlinear_period', float('nan')):.5f}); L {q['L']:.2f} Lsun "
                            f"(x {q.get('L_factor', 1.0)} the L asked for), Teff {q['teff']:.0f} K; mass {k['mass']:g} Msun, "
-                           f"X {k['hydrogen']:g}, Z {k['z']:g}, {k['kap']} opacities; at {k['distance']:g} pc")
+                           f"X {k['hydrogen']:g}, Z {k['z']:g}, {k['kap']} opacities"
+                           + (f"; eddy viscosity alpha_m {k['eddy_viscosity']:g}" if k.get("eddy_viscosity") is not None else "")
+                           + f"; at {k['distance']:g} pc")
+        meta["rsp_alfam"] = q.get("alfam", rsp.ALFAM_DEFAULT)
         if k.get("amplitude_V") is not None:  # the run stays unscaled: another amplitude needs no MESA
             meta["amplitude"] = dict(rsp.scale_amplitude(folder / "sed.h5", float(k["amplitude_V"])), run=run.name,
                                      run_kick_km_s=q["kick"], run_amplitude_target_V=target["amplitude_V"])
@@ -58,7 +63,9 @@ def keys(modes=None, amplitude=False):
              z=(REQUIRED, "metal mass fraction Z"),
              mass=(REQUIRED, "mass (Msun)"),
              hydrogen=(0.75, "hydrogen mass fraction X (the RSP setup's default, as M3)"),
-             kap=("a09", "opacities: a09 (alpha-enhanced) or gs98 (scaled solar)"))
+             kap=("a09", "opacities: a09 (alpha-enhanced) or gs98 (scaled solar)"),
+             eddy_viscosity=(None, "RSP eddy-viscous dissipation alpha_m (RSP_alfam), which sets the amplitude more than the "
+                                   "shape (Paxton et al. 2019); none: MESA's default 0.25 (convective set A)"))
     if amplitude:
         k.update(amplitude_V=(None, "peak-to-peak Johnson V amplitude (mag): the MESA run's kick is chosen for it and the "
                                     "pulsation scaled to it exactly (rsp.scale_amplitude); none: RSP's own at its default kick"),

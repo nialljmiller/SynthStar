@@ -85,3 +85,23 @@ def test_extended_grid_keeps_the_flux():
     nodes = np.geomspace(1000.0, 20000.0, 300)
     edges = np.concatenate([[nodes[0]], 0.5 * (nodes[1:] + nodes[:-1]), [nodes[-1]]])
     assert np.isclose(np.sum(ext.bin_mean(w, f, nodes) * np.diff(edges)), np.trapezoid(f, w), rtol=1e-6)
+
+
+@pytest.mark.parametrize("alfam, line", [(None, None), (0.35, "RSP_alfam = 0.35d0"), (0.45, "RSP_alfam = 0.45d0")])
+def test_star_eddy_viscosity_reaches_every_inlist_stage(tmp_path, monkeypatch, alfam, line):
+    """A star's eddy_viscosity is written into the linear analysis and so into every later stage; none: MESA's default."""
+    seen = []
+
+    def fake_linear(params, directory):
+        seen.append(params)
+        return None  # stop after the first linear analysis
+
+    monkeypatch.setattr(rsp, "linear", fake_linear)
+    target = dict(kind="RRc", period=0.33, mass=0.66, z=0.0019, x=0.748, kap="a09")
+    if alfam is not None:
+        target["alfam"] = alfam
+    assert rsp.tune_teff("t", target, tmp_path, 40.0) is None
+    params = dict(seen[0], teff=7000.0, limit_periods=800, kick=20.0)
+    controls = [ln.strip() for ln in rsp.inlist(params, "limit").splitlines() if "RSP_alfam" in ln]
+    assert controls == ([] if line is None else [line])
+    assert params["alfam"] == (rsp.ALFAM_DEFAULT if alfam is None else alfam)
