@@ -65,6 +65,11 @@ v19-1994i-corr and v19-2012aw-corr have negative flux near their peaks, set to 0
 peak_on 'stored': the light as written is scaled so its brightest step in Vega B is M (meta.json peak_correction_mag
 gives the change; hsiao and salt3 move by less than 1e-4 mag). Names differ from 20261229's (the key is part of the
 definition); 20261229 is not delivered.
+Built on Wren 2026-12-30 (jobs 8820, 8821): 1844 of 1856, every peak within 1e-4 mag of M. Not built: the 12
+snana-2007ny objects. sncosmo's snana-2007ny model is NaN at every phase and wavelength (its 2D spline; 61,866 of 61,866
+grid values), which the stored-light peak refuses; the 20261229 build, intrinsic_20261215 (`libin_sncosmo_*`) and
+nonmesa_20261020 (`libnm_sncosmo_*`) set its peak with sncosmo's NaN and stored it (12 objects each; the 20261229 ones
+checked NaN, the older ones not opened).
 
 ## Supernovae without host dust (`libin_supernova_*`, `libin_snia_salt_*`), 2026-12-29
 
