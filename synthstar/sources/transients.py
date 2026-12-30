@@ -7,7 +7,7 @@ from . import REQUIRED, Generator
 def supernova(folder, k, name):
     params = {key: float(value) for key, value in k["params"].items()}
     return T.make_sncosmo(folder / "sed.h5", k["model"], k["M"], k["band"], k["magsys"], params,
-                          k["host_ebv"], k["version"] or None)
+                          k["host_ebv"], k["version"] or None, k["late_fade"])
 
 
 def microlensing(folder, k, name):
@@ -57,7 +57,10 @@ GENERATORS = [
                    M=(REQUIRED, "rest-frame peak absolute magnitude in `band`"),
                    band=("bessellb", "sncosmo bandpass of M"),
                    magsys=("ab", "magnitude system of M"),
-                   host_ebv=(0.0, "host-galaxy E(B-V), CCM89 R_V 3.1, rest frame"),
+                   host_ebv=(0.0, "host-galaxy E(B-V), CCM89 R_V 3.1, rest frame; 0: none (the observation adds it)"),
+                   late_fade=("total", "after the model's last step: 'total' fades its last spectrum at the rate of its "
+                                       "total light over its last 10 days, 'per colour' each wavelength at its own rate "
+                                       "for 10 days (transients.SN_COLOUR_DAYS), then all at the total light's"),
                    version=("", "sncosmo model version (default: sncosmo's)"),
                    params=({}, "the model's own parameters, e.g. {x1 = 0, c = 0} for SALT2/3")),
               supernova, "Barbary et al. (sncosmo); the model's own reference"),

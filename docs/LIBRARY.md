@@ -56,6 +56,32 @@ Going forward each design point records the Sobol seed and row it came from (`dr
 `tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
 A new plan must get a new file name; the existing one stays as it is.
 
+## Supernovae without host dust (`libin_supernova_*`, `libin_snia_salt_*`), 2026-12-29
+
+Design `supernovae_20261229` (`python tools/supernova_library.py` -> `data/library/supernovae_20261229.json` and
+`examples/stars/supernovae_20261229/`; Niall 2026-12-29). Replaces the supernovae of intrinsic_20261215 for injection:
+those carry host dust inside (CCM89 E(B-V) uniform 0-0.7, SALT 0-0.5 on top of an observed colour c) and AB peaks
+0.1 mag fainter than meant. Here every object has host_ebv 0 (meta.json `host_dust`: none, the observation adds it),
+peaks in Vega B (sncosmo bessellb) and late_fade 'per colour'. 1856 objects:
+
+- `libin_supernova_*`, 12 per model, 128 models: M uniform over mean +- 1.73 sigma. Normal fixed-shape Ia -19.65
+  (sigma 0.50), 91T -19.90, 91bg -17.2 +- 0.5, super-Chandrasekhar -20.0 +- 0.45; Richardson et al. 2014 Table 1
+  (host-corrected) IIP -16.75 (0.98; also SN II, IIL/P and the II-pec snana-2007ms, for which no value was found), IIL
+  -17.98 (0.86), IIb -16.99 (0.92), Ib -17.45 (1.12), Ic -17.66 (1.18), IIn -18.53 (1.36); Ib/c -17.57 (1.16); Ic-BL and
+  the hypernova -17.9 (0.8, from Drout et al. 2011's V).
+- `libin_snia_salt_*`, 64 per SALT model (5): x1 -3..3, intrinsic colour c_int -0.084 +- 0.073, M = M_int0 - 0.14 x1 +
+  1.98 c_int +- 0.18, M_int0 from Riess et al. 2022's zero point less the dust it holds (Brout & Scolnic 2021
+  population): mean M -19.65 (salt2 family) and -19.64 (salt3).
+- Left out (excluded_sources): 66 plain v19 templates (their host's dust; the -corr twins are in), v19-1987a-corr
+  (87A-like, peak B-V +1.40, no published peak), 8 PopIII, and snemo2, snemo7, snemo15, snf-2011fe (data server
+  answered 403 Forbidden on 2026-12-29).
+- Tail: after a template's last step each wavelength fades at its own rate over the template's last 10 days for 10
+  days, then all together at the total light's rate, to 1e-4 of the peak. Kept for the whole tail, rates per colour
+  drove B-V 1-15 mag from the template's last colour in 64 of 133 models; limited to 10 days, B-V moves a median
+  0.045 mag (at most 0.44), like the templates' own last 10 days (median 0.067).
+
+The derivation of every number is in the tool's docstring (and the manifest's `about`).
+
 ## RR Lyrae RRc at eddy viscosity 0.30 (`lib_rrc_am030_*_fe*`), 2026-12-29
 
 Design `rr_lyrae_20261229` (`python tools/library_grid.py rr_lyrae` -> `queue/rr_lyrae_20261229_NNN.toml`) is
@@ -81,7 +107,7 @@ periods fall below Gaia), which would need a damping that changes with period.
 
 ## RR Lyrae library redesign (`lib_rrab_*_fe*`, `lib_rrc_*_fe*`), 2026-12-22
 
-Designed and tested on the Mac; NOT built (the 543 templates need MESA RSP runs on Wren, 0.5-2 h each). It replaces
+Built on Wren 2026-12-22..29 (all 543; RRc superseded by `lib_rrc_am030_*`, above). It replaces
 the `lib_rrab_*_mh*` / `lib_rrc_*_mh*` grid for new work (review A1, A3, A11, 2026-12-20). `python
 tools/library_grid.py rr_lyrae` writes `queue/rr_lyrae_20261222_NNN.toml` (never overwrites); names
 `lib_rrab_p<P>_fe<[Fe/H]>`, so they cannot collide with the old `_mh` names. Gaia data:

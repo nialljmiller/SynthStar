@@ -29,6 +29,7 @@ DISTANCE_PC = 10.0  # every model's light is as seen from here (absolute)
 SN_WAVE_MIN = 1000.0  # A: a supernova keeps its rest-frame spectrum from here (or its model's start) to WAVE[-1], so
 #                       moved to redshift z it still covers the Argus bands up to z = 3592 A / its first wavelength - 1
 SN_FADE = (0.01, 1e-4)  # a supernova's tail: fades at least 0.01 mag/day, to 1e-4 of its peak light
+SN_COLOUR_DAYS = 10.0  # late_fade 'per colour': days after the model's end that each wavelength keeps its own rate
 BAND_RANGE = (3600.0, 8300.0)  # A: where the Argus beta and rho responses are non-zero
 
 # cgs
@@ -70,13 +71,34 @@ def catalogue():
             for m in _SOURCES.get_loaders_metadata()]
 
 
-def whole_life(time, flux, fade=SN_FADE):
+def late_rates(time, flux, total_rate, fade_min, window=10.0, smooth=51):
+    """Fading rate (mag/day) at each wavelength over a template's last `window` days: a straight-line fit of
+    log10 flux against time, the flux first averaged over `smooth` wavelength steps (255 A at 5 A) so template noise
+    does not set a rate; where that flux is not positive throughout, the rate of the total light; at least fade_min."""
+    from scipy.ndimage import uniform_filter1d
+
+    late = time >= time[-1] - window
+    if late.sum() < 2:
+        return np.full(flux.shape[1], max(total_rate, fade_min))
+    f = uniform_filter1d(flux[late], size=smooth, axis=1, mode="nearest")
+    good = np.all(f > 0, axis=0)
+    log_f = np.log10(np.where(f > 0, f, 1.0))
+    tc = time[late] - time[late].mean()
+    rate = -2.5 * (tc @ (log_f - log_f.mean(axis=0))) / (tc @ tc)
+    return np.maximum(np.where(good, rate, total_rate), fade_min)
+
+
+def whole_life(time, flux, fade=SN_FADE, per_colour=False, colour_days=SN_COLOUR_DAYS):
     """A supernova template's light from explosion until it has faded (one rule for every template, Niall 2026-12-15):
     negative light (template noise at its edges) set to 0; before its first step, a fireball rise from zero,
     L ~ (t - t_explosion)^2 in the first step's spectrum, t_explosion where that rise meets the first step's light and
     its rate of change over the first day (0.25 to 20 days before; none if it starts dark; Riess et al. 1999);
     after its last step, the last step's spectrum fading at the template's rate over its last 10 days (at least fade[0]
-    mag/day) until it is fade[1] of its peak light. (time, flux, t_explosion)."""
+    mag/day) until it is fade[1] of its peak light. That rate is the total light's (2026-12-15 library); with
+    per_colour, each wavelength fades at its own rate (late_rates) for colour_days, the span those rates are measured
+    over, so the colour goes on changing as the template's did, then all together at the total light's rate (a rate
+    per wavelength kept for the whole tail, hundreds of days, drove B-V 1-15 mag away in 64 of 133 models,
+    2026-12-29); steps 0.05 mag apart in the total light. (time, flux, t_explosion)."""
     flux = np.clip(flux, 0.0, None)
     light = flux.sum(axis=1)
     peak = light.max()
@@ -91,14 +113,35 @@ def whole_life(time, flux, fade=SN_FADE):
     slope = -2.5 * np.polyfit(time[keep], np.log10(light[keep]), 1)[0] if keep.sum() > 1 else 0.0
     slope = max(slope, fade[0])  # mag/day
     to_go = -2.5 * np.log10(fade[1] * peak / light[-1]) if light[-1] > fade[1] * peak else 0.0
-    t_fade = time[-1] + np.arange(1, int(np.ceil(to_go / 0.05)) + 1) * 0.05 / slope  # 0.05 mag steps
-    after = 10 ** (-0.4 * slope * (t_fade - time[-1]))[:, None] * flux[-1]
-    return np.r_[t_rise, time, t_fade], np.vstack([before, flux, after]), float(t_exp)
+    if not per_colour:
+        t_fade = time[-1] + np.arange(1, int(np.ceil(to_go / 0.05)) + 1) * 0.05 / slope  # 0.05 mag steps
+        after = 10 ** (-0.4 * slope * (t_fade - time[-1]))[:, None] * flux[-1]
+        return np.r_[t_rise, time, t_fade], np.vstack([before, flux, after]), float(t_exp)
+    rates = late_rates(time, flux, slope, fade[0])
+    spectrum = lambda dt: (flux[-1] * 10 ** (-0.4 * rates * np.minimum(dt, colour_days)[..., None])  # noqa: E731
+                           * 10 ** (-0.4 * slope * np.maximum(dt - colour_days, 0.0))[..., None])
+    dim = lambda dt: float(spectrum(np.asarray(dt)).sum())  # noqa: E731  total light dt days on
+    steps, dt = [], 0.0
+    for k in range(1, int(np.ceil(to_go / 0.05)) + 1):  # each step 0.05 mag fainter in total light (bisection)
+        target = light[-1] * 10 ** (-0.4 * min(0.05 * k, to_go))
+        lo, hi = dt, dt + 0.05 / max(rates.max(), slope)
+        while dim(hi) > target:
+            lo, hi = hi, hi + 2 * (hi - lo)
+        for _ in range(50):
+            mid = 0.5 * (lo + hi)
+            lo, hi = (mid, hi) if dim(mid) > target else (lo, mid)
+        dt = hi
+        steps.append(dt)
+    t_fade = time[-1] + np.asarray(steps)
+    after = spectrum(np.asarray(steps))
+    return np.r_[t_rise, time, t_fade], np.vstack([before, flux, after]).reshape(-1, flux.shape[1]), float(t_exp)
 
 
-def make_sncosmo(out, name, peak_absmag, peak_band="bessellb", magsys="ab", params=None, host_ebv=0.0, version=None):
+def make_sncosmo(out, name, peak_absmag, peak_band="bessellb", magsys="ab", params=None, host_ebv=0.0, version=None,
+                 late_fade="total"):
     """Rest frame at 10 pc: the model's light scaled to peak_absmag in peak_band, through its host galaxy's dust (CCM89,
-    R_V 3.1, rest frame: the host is part of the supernova as it leaves its galaxy), over its whole life (whole_life).
+    R_V 3.1, rest frame: the host is part of the supernova as it leaves its galaxy; host_ebv 0: none, the observation
+    adds it), over its whole life (whole_life; late_fade 'per colour': each wavelength fades at its own rate).
     t0 is the model's phase 0 (B maximum for SALT and Hsiao, the explosion for Nugent). Redshift, distance and Milky Way
     dust are the observation's (argus_image.timed); z = 0 is stored to mark it as extragalactic (movable in redshift)."""
     import sncosmo
@@ -123,10 +166,16 @@ def make_sncosmo(out, name, peak_absmag, peak_band="bessellb", magsys="ab", para
     wave = np.arange(np.ceil(lo / 5.0) * 5.0, hi + 1e-6, 5.0)
     time = np.arange(model.mintime(), model.maxtime() + 1e-9, 0.25)
     negative = float(np.mean(np.asarray(model.flux(time, wave)) < 0))
-    time, flux, t_exp = whole_life(time, np.asarray(model.flux(time, wave), float))
+    if late_fade not in ("total", "per colour"):
+        raise SystemExit(f"late_fade {late_fade!r}: 'total' or 'per colour'")
+    time, flux, t_exp = whole_life(time, np.asarray(model.flux(time, wave), float), per_colour=late_fade == "per colour")
     attrs = dict(kind=kind, model=name, model_version=str(version), reference=reference, z=0.0, distance_pc=DISTANCE_PC,
                  peak_days=float(model.source.peakphase("bessellb")), explosion_days=t_exp,
                  model_days=f"{model.mintime():g} to {model.maxtime():g}", negative_fraction_set_to_0=negative,
+                 peak_absmag=float(peak_absmag), peak_band=peak_band, peak_magsys=magsys, late_fade=late_fade,
+                 host_ebv=float(host_ebv),
+                 host_dust=(f"included: CCM89 E(B-V) {host_ebv:g}, R_V 3.1, rest frame" if host_ebv > 0 else
+                            "none: the light leaves the supernova without host-galaxy dust; the observation adds it"),
                  params=", ".join(f"{k} = {model.get(k):.6g}" for k in model.param_names if k not in ("z", "t0")))
     return write(out, wave, time, flux, attrs)
 

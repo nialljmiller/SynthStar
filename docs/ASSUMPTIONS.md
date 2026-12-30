@@ -206,7 +206,13 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
     (so in hdps's reference coadds) as they are on that night, as a real variable would be.
 - **Transients** (`synthstar/transients.py`): SEDs against time since t0.
   - sncosmo models (supernova templates built from observed spectra; no physics run), placed at a redshift and peak
-    absolute magnitude with sncosmo's default cosmology.
+    absolute magnitude with sncosmo's default cosmology. Library supernovae_20261229 (`libin_supernova_*`,
+    `libin_snia_salt_*`; docs/LIBRARY.md) carries no host-galaxy dust (meta.json `host_dust`: the observation adds it)
+    and Vega B peaks from host-corrected samples; the SALT Ia carry an intrinsic colour only (Brout & Scolnic 2021).
+    The 2026-12-15 supernovae (`libin_sncosmo_*`, `libin_salt_shape_*`) have host dust inside and AB peaks. After a
+    template's last step its light fades by rule (transients.whole_life), not by physics: here each wavelength at the
+    template's own late rate for 10 days, then all together; the colour of the tail is the template's last, so a long
+    tail is an extrapolation. Not checked: whether the snana, s11 and nugent templates were dereddened for their hosts.
   - Two parametric models written in this repo, not from sncosmo: point-lens microlensing (MESA template source), and
     a dwarf-nova outburst (steady accretion disc
     of changing accretion rate plus the white dwarf; no donor, bright spot or lines).
