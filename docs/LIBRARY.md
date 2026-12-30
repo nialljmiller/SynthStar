@@ -67,9 +67,9 @@ gives the change; hsiao and salt3 move by less than 1e-4 mag). Names differ from
 definition); 20261229 is not delivered.
 Built on Wren 2026-12-30 (jobs 8820, 8821): 1844 of 1856, every peak within 1e-4 mag of M. Not built: the 12
 snana-2007ny objects. sncosmo's snana-2007ny model is NaN at every phase and wavelength (its 2D spline; 61,866 of 61,866
-grid values), which the stored-light peak refuses; the 20261229 build, intrinsic_20261215 (`libin_sncosmo_*`) and
-nonmesa_20261020 (`libnm_sncosmo_*`) set its peak with sncosmo's NaN and stored it (12 objects each; the 20261229 ones
-checked NaN, the older ones not opened).
+grid values), which the stored-light peak refuses. Only the (undelivered) 20261229 build stored its NaN light; the 12
+snana-2007ny objects of intrinsic_20261215 and of nonmesa_20261020 are on neither the Lab NAS nor the Wren copy (not
+built then: 2436 of 2448 `libin_sncosmo_*` delivered; checked 2026-12-30 against both folder listings).
 
 ## Supernovae without host dust (`libin_supernova_*`, `libin_snia_salt_*`), 2026-12-29
 
