@@ -105,3 +105,20 @@ def test_star_eddy_viscosity_reaches_every_inlist_stage(tmp_path, monkeypatch, a
     controls = [ln.strip() for ln in rsp.inlist(params, "limit").splitlines() if "RSP_alfam" in ln]
     assert controls == ([] if line is None else [line])
     assert params["alfam"] == (rsp.ALFAM_DEFAULT if alfam is None else alfam)
+
+
+def test_rr_lyrae_design_damps_only_rrc():
+    """Design rr_lyrae_20261229: RRc get eddy viscosity 0.30 and lib_rrc_am030_ names ending in _fe<[Fe/H]>; RRab keep
+    MESA's default (no key) and the rr_lyrae_20261222 names, so their built stars are reused."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import library_grid as L
+    from synthstar import sources
+
+    c, _ = L.rr_lyrae_star("RRc", 0.26013, -0.75)
+    assert c["name"] == "lib_rrc_am030_p02601_fem075" and c["eddy_viscosity"] == 0.30
+    ab, _ = L.rr_lyrae_star("RRab", 0.5859, -1.5)
+    assert ab["name"] == "lib_rrab_p05859_fem150" and "eddy_viscosity" not in ab
+    sources.check(c)
+    sources.check(ab)

@@ -143,8 +143,11 @@ Bailer-Jones et al. (2021) geometric, else Gaia GSP-Phot, else none (the whole c
   first-overtone hot edge near 7200-7300 K, where RSP steps L back and the amplitude falls steeply; lower L leaves the
   long-period cells barely pulsating), as Paxton et al. (2019) found RSP's first-overtone amplitudes "systematically
   too large" against OGLE RRc. A star may now set RSP's eddy viscosity (key `eddy_viscosity`, RSP_alfam; default
-  0.25), which Paxton et al. name as the control that sets the amplitude more than the shape; 0.35 and 0.45 are being
-  tested on the same cells. In the Argus bands a model's blue (beta) amplitude is ~1.3x and its
+  0.25), which Paxton et al. name as the control that sets the amplitude more than the shape. On the same 8 cells
+  (2026-12-29) 0.25, 0.30, 0.35 and 0.45 gave model/Gaia medians 1.18, 0.96, 0.80 and 0.57 (typical cell off by 24%,
+  18%, 32% and 76%; 1, 1, 3 and 0 of 8 inside Gaia's 16-84%): more damping lowers every cell but by 22-51% per 0.1,
+  so the spread between cells stays and the longest periods fall below Gaia. Design rr_lyrae_20261229 gives its RRc
+  0.30 (names lib_rrc_am030_*), so RRc amplitudes are now partly fitted too; its RRab are unchanged (0.25). In the Argus bands a model's blue (beta) amplitude is ~1.3x and its
   red (rho) amplitude ~0.88x its G amplitude. Mass assumptions by class: RR Lyrae from [Fe/H]; classical Cepheids from
   the Bono et al. (2000) mass–luminosity relation; Type II Cepheids 0.55 M☉; HADS from the Gaia FLAME mass, radiative
   (convection off).

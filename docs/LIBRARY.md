@@ -56,6 +56,29 @@ Going forward each design point records the Sobol seed and row it came from (`dr
 `tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
 A new plan must get a new file name; the existing one stays as it is.
 
+## RR Lyrae RRc at eddy viscosity 0.30 (`lib_rrc_am030_*_fe*`), 2026-12-29
+
+Design `rr_lyrae_20261229` (`python tools/library_grid.py rr_lyrae` -> `queue/rr_lyrae_20261229_NNN.toml`) is
+`rr_lyrae_20261222` with every RRc given RSP eddy viscosity 0.30 (`eddy_viscosity`, RSP_alfam; MESA's default 0.25)
+and renamed `lib_rrc_am030_p<P>_fe<[Fe/H]>`; its 354 RRab blocks are identical to rr_lyrae_20261222's, so the built
+RRab are reused (checked block by block against the uploaded 2026-12-22 files). Why: built on Wren at 0.25 the 189
+RRc were 1.23x Gaia DR3's median G peak-to-peak in their cells (20 of 189 inside Gaia's 16-84%). Eight cells at the
+recipe L, model/Gaia median at 0.25 / 0.30 / 0.35 / 0.45: 1.18 / 0.96 / 0.80 / 0.57; per cell G peak-to-peak (mag):
+
+| Cell | 0.25 | 0.30 | 0.35 | 0.45 | Gaia median (16-84%) |
+|---|---|---|---|---|---|
+| 0.260 d, [Fe/H] -0.75 | 0.543 | 0.467 | 0.389 | 0.214 | 0.317 (0.281-0.356) |
+| 0.260 d, -1.25 | 0.454 | 0.340 | 0.222 | 0.212 | 0.406 (0.375-0.429) |
+| 0.299 d, -1.00 | 0.475 | 0.404 | 0.339 | 0.215 | 0.348 (0.309-0.380) |
+| 0.299 d, -1.75 | 0.627 | 0.559 | 0.490 | 0.344 | 0.483 (0.446-0.511) |
+| 0.337 d, -1.25 | 0.378 | 0.309 | 0.251 | 0.125 | 0.359 (0.336-0.382) |
+| 0.343 d, -1.75 | 0.497 | 0.424 | 0.362 | 0.247 | 0.399 (0.362-0.444) |
+| 0.379 d, -1.75 | 0.348 | 0.282 | 0.218 | 0.197 | 0.385 (0.358-0.409) |
+| 0.387 d, -1.75 | 0.313 | 0.241 | 0.178 | 0.180 | 0.387 (0.364-0.416) |
+
+0.30 centres the median; it cannot narrow the spread (short-period metal-rich cells stay too large, the longest
+periods fall below Gaia), which would need a damping that changes with period.
+
 ## RR Lyrae library redesign (`lib_rrab_*_fe*`, `lib_rrc_*_fe*`), 2026-12-22
 
 Designed and tested on the Mac; NOT built (the 543 templates need MESA RSP runs on Wren, 0.5-2 h each). It replaces

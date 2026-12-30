@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The star library: a grid of model stars covering what Gaia DR3 sees, as star files for make_stars.py.
 
-    python tools/library_grid.py rr_lyrae                # -> queue/rr_lyrae_20261222_001.toml, _002, ... (50 stars each)
+    python tools/library_grid.py rr_lyrae                # -> queue/rr_lyrae_20261229_000.toml, _001, ... (50 stars each)
     python tools/library_grid.py rr_lyrae --check        # the grid and its counts; write nothing
 
 RR Lyrae: Gaia DR3's RR Lyrae (vari_rrlyrae, I/358/vrrlyr) with G-band Fourier parameters, binned in period (2% wide,
@@ -18,6 +18,13 @@ Since 2026-12-22 (design rr_lyrae_20261222, names lib_rrab_p*_fe*, lib_rrc_p*_fe
   only by cool models at RSP's red edge, which pulsated 2-3x too weakly (docs/ASSUMPTIONS.md). STRIP_FRACTION is
   CALIBRATED, not predicted: chosen so that Mac RSP models at 0.67-0.80 d match Gaia DR3's median G amplitude in their
   cells (mid-strip, 0.5, gave 0.84-0.86 mag against Gaia's 0.46; docs/LIBRARY.md). RRc keep the recipe's L.
+Since 2026-12-29 (design rr_lyrae_20261229): RRc get RSP eddy viscosity RRC_EDDY_VISCOSITY (0.30; MESA's default,
+kept for the RRab, is 0.25) and the names lib_rrc_am030_p*_fe*, so they cannot be mistaken for the 0.25 RRc of
+rr_lyrae_20261222. Also CALIBRATED: built on Wren, the 189 RRc at 0.25 were 1.23x Gaia DR3's median G peak-to-peak in
+their cells, and 8 test cells at the recipe L gave model/Gaia medians 1.18, 0.96, 0.80 and 0.57 at 0.25, 0.30, 0.35
+and 0.45 (typical cell off by 24%, 18%, 32%, 76%); the spread between cells stays (long periods fall below Gaia), as
+no single value can fix it (docs/ASSUMPTIONS.md). The RRab of rr_lyrae_20261229 are those of rr_lyrae_20261222:
+same names and keys, so the built ones are reused.
 A pilot (queue/rr_lyrae_20261222_000.toml) comes first: for each mode the cells nearest the corners, edge middles and centre of
 the grid in period and [M/H], so failures anywhere in the grid show early. Then the rest, most-populated first, so the
 stars most needed are built first.
@@ -38,12 +45,13 @@ from synthstar.tomlfile import table  # noqa: E402
 
 CACHE = REPO / "data" / "library" / "gaia_rrlyrae_fourier.ecsv"  # (was gaia_rrlyrae_all.ecsv, with no Fourier columns)
 COLUMNS = ["Source", "PF", "P1O", "[M/H]", "phi31G", "e_phi31G", "R21G", "ptpG", "Gmagavg"]
-DESIGN = "rr_lyrae_20261222"
+DESIGN = "rr_lyrae_20261229"
 # Marconi et al. 2015 (ApJ 808, 50) Table 2, sequence A (zero-age level): fundamental blue edge (K) against Z
 FBE_Z = [0.0001, 0.0003, 0.0006, 0.001, 0.004, 0.008, 0.02]
 FBE_T = [6850.0, 6950.0, 6950.0, 7050.0, 7050.0, 7050.0, 6950.0]
 STRIP_FRACTION = 0.75  # calibrated on Gaia DR3 amplitudes (see the docstring)
 L_ABOVE_FLOOR = 0.2  # dex: Marconi's sequence C (evolved, 0.2 dex above the zero-age level)
+RRC_EDDY_VISCOSITY = 0.30  # RSP_alfam for RRc, calibrated on Gaia DR3 amplitudes (see the docstring); RRab keep 0.25
 PERIOD_STEP = 1.02  # adjacent cells' periods differ by 2%
 MH_STEP = 0.25
 PER_FILE = 50
@@ -149,7 +157,8 @@ def strip_log_l(period, mass, z, f=STRIP_FRACTION):
 def rr_lyrae_star(mode, period, mh):
     """The star's TOML keys, and how its L was set."""
     r = gaia.rr_lyrae_recipe(mh)
-    name = f"lib_{mode.lower()}_p{period:.4f}_fe{mh:+.2f}".replace(".", "").replace("+", "p").replace("-", "m")
+    damping = f"_am{round(RRC_EDDY_VISCOSITY * 100):03d}" if mode == "RRc" else ""
+    name = f"lib_{mode.lower()}{damping}_p{period:.4f}_fe{mh:+.2f}".replace(".", "").replace("+", "p").replace("-", "m")
     floor = float(np.log10(rsp.m_bol_to_lsun(r["M_G"])))  # the recipe's L (M_G, bolometric correction ~0)
     log_l, how = floor, f"L {10 ** floor:.1f} Lsun from M_G {r['M_G']:.2f} (RRc: no period term)"
     if mode == "RRab":
@@ -158,8 +167,11 @@ def rr_lyrae_star(mode, period, mh):
         how = (f"log L at strip fraction {STRIP_FRACTION} {mid:.3f}, floor {floor:.3f} (M_G {r['M_G']:.2f}), cap "
                f"{floor + L_ABOVE_FLOOR:.3f} -> "
                f"{log_l:.3f}" + (" (floor)" if mid < floor else " (cap)" if mid > floor + L_ABOVE_FLOOR else ""))
-    return dict(name=name, generator="RR Lyrae", mode=mode, period=round(period, 5), L=round(10 ** log_l, 3),
-                distance=10.0, z=round(r["z"], 7), mass=round(r["mass"], 3), hydrogen=round(r["x"], 5), kap=r["kap"]), how
+    star = dict(name=name, generator="RR Lyrae", mode=mode, period=round(period, 5), L=round(10 ** log_l, 3),
+                distance=10.0, z=round(r["z"], 7), mass=round(r["mass"], 3), hydrogen=round(r["x"], 5), kap=r["kap"])
+    if mode == "RRc":
+        star["eddy_viscosity"] = RRC_EDDY_VISCOSITY
+    return star, how
 
 
 def main():
