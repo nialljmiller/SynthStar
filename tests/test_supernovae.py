@@ -72,7 +72,7 @@ def test_supernova_design():
     jobs, excluded = S.design()
     d = [j["definition"] for j in jobs]
     assert all(x["host_ebv"] == 0.0 and x["magsys"] == "vega" and x["band"] == "bessellb" and x["late_fade"] == "per colour"
-               for x in d)
+               and x["peak_on"] == "stored" for x in d)
     assert not any(x["model"].startswith("v19-") and not x["model"].endswith("-corr") for x in d)
     left_out = {e["model"] for e in excluded}
     assert S.UNREACHABLE | {"v19-1987a-corr"} <= left_out and not left_out & {x["model"] for x in d}
@@ -81,3 +81,20 @@ def test_supernova_design():
         assert len(m) == 64 and abs(np.mean(m) - S.NORMAL_IA) < 0.015
     assert {j["family"] for j in jobs} == {"supernova", "snia_salt"}
     assert all(x["name"].startswith(("libin_supernova_", "libin_snia_salt_")) for x in d)
+
+
+def test_peak_on_stored_meets_M(tmp_path):
+    """v19-2012aw-corr has negative flux near its peak: set to 0, it was 0.35 mag brighter than M (Wren, 2026-12-30)."""
+    import h5py
+    sncosmo = pytest.importorskip("sncosmo")
+    try:
+        sncosmo.get_source("v19-2012aw-corr")
+    except Exception as e:  # no network and not cached
+        pytest.skip(repr(e))
+    for on, off in (("model", 0.30), ("stored", 0.0)):
+        T.make_sncosmo(tmp_path / f"{on}.h5", "v19-2012aw-corr", -16.5, "bessellb", "vega", {}, 0.0, None, "per colour", on)
+        with h5py.File(tmp_path / f"{on}.h5") as h:
+            m = sncosmo.Model(sncosmo.TimeSeriesSource(h["time_days"][:], h["wavelength"][:], h["flux"][:], zero_before=True))
+            with np.errstate(divide="ignore", invalid="ignore"):
+                peak = np.nanmin(m.bandmag("bessellb", "vega", h["time_days"][:]))
+        assert (peak < -16.5 - off) if off else abs(peak + 16.5) < 1e-3

@@ -1,0 +1,418 @@
+# Supernova library supernovae_20261230 (Niall, 2026-12-29): design in data/library/supernovae_20261230.json (tools/supernova_library.py)
+
+[[star]]
+name = "libin_snia_salt_bd828ff930e427"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.633
+params = {x1 = -0.9932, c = -0.1205}
+
+[[star]]
+name = "libin_snia_salt_fe079260bebe38"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.6467
+params = {x1 = 1.1931, c = -0.036}
+
+[[star]]
+name = "libin_snia_salt_e1a42bb517c673"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -20.0857
+params = {x1 = 1.8622, c = -0.1096}
+
+[[star]]
+name = "libin_snia_salt_30bd108615c51e"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.1484
+params = {x1 = -2.0614, c = -0.0521}
+
+[[star]]
+name = "libin_snia_salt_0c360d106655fd"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.2424
+params = {x1 = -2.997, c = -0.0984}
+
+[[star]]
+name = "libin_snia_salt_415ffc56561024"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.965
+params = {x1 = 2.4222, c = -0.0763}
+
+[[star]]
+name = "libin_snia_salt_5fe9334d47c9ca"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.7582
+params = {x1 = 0.6281, c = -0.151}
+
+[[star]]
+name = "libin_snia_salt_6230094a7a802f"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.6201
+params = {x1 = -0.0538, c = -0.0287}
+
+[[star]]
+name = "libin_snia_salt_82148a35763033"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.4987
+params = {x1 = -0.5679, c = -0.1156}
+
+[[star]]
+name = "libin_snia_salt_b18a7fcf4964db"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.7224
+params = {x1 = 0.0173, c = -0.0639}
+
+[[star]]
+name = "libin_snia_salt_a55bfac2bc3524"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -20.1274
+params = {x1 = 2.9334, c = -0.1358}
+
+[[star]]
+name = "libin_snia_salt_35c16fda1fe173"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.2375
+params = {x1 = -2.3832, c = -0.0386}
+
+[[star]]
+name = "libin_snia_salt_a066313e91a9ab"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.6684
+params = {x1 = -1.8168, c = -0.1468}
+
+[[star]]
+name = "libin_snia_salt_a3623b08d9013f"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.6182
+params = {x1 = 1.9925, c = -0.0145}
+
+[[star]]
+name = "libin_snia_salt_b79268f44ff7ad"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.8567
+params = {x1 = 0.9514, c = -0.0852}
+
+[[star]]
+name = "libin_snia_salt_b4bd9ac7ed25cb"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.3708
+params = {x1 = -1.1265, c = -0.071}
+
+[[star]]
+name = "libin_snia_salt_6ff16a134ea15a"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.5628
+params = {x1 = -1.4729, c = -0.091}
+
+[[star]]
+name = "libin_snia_salt_4ed005db244493"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.6182
+params = {x1 = 0.898, c = -0.07}
+
+[[star]]
+name = "libin_snia_salt_66ac4e8d99f515"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -20.0881
+params = {x1 = 2.1508, c = -0.1391}
+
+[[star]]
+name = "libin_snia_salt_70f98bd4e10edf"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.2459
+params = {x1 = -1.5765, c = -0.018}
+
+[[star]]
+name = "libin_snia_salt_55b79a195d6f5c"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.2159
+params = {x1 = -2.5174, c = -0.1325}
+
+[[star]]
+name = "libin_snia_salt_0469c54c31bbac"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -20.1096
+params = {x1 = 2.7172, c = -0.0468}
+
+[[star]]
+name = "libin_snia_salt_e436f4299f2887"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.6837
+params = {x1 = 0.3394, c = -0.1169}
+
+[[star]]
+name = "libin_snia_salt_23d3faa66ae01b"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.578
+params = {x1 = -0.5388, c = -0.0583}
+
+[[star]]
+name = "libin_snia_salt_9fc394879d06f9"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.6881
+params = {x1 = -0.2941, c = -0.1543}
+
+[[star]]
+name = "libin_snia_salt_25ce0a3c3de423"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.6248
+params = {x1 = 0.4698, c = -0.0207}
+
+[[star]]
+name = "libin_snia_salt_400e9f3ef71c13"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.867
+params = {x1 = 2.4755, c = -0.0971}
+
+[[star]]
+name = "libin_snia_salt_c083316cf2d6a4"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.4048
+params = {x1 = -2.6507, c = -0.0818}
+
+[[star]]
+name = "libin_snia_salt_c98c5d459f27aa"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.4028
+params = {x1 = -2.0907, c = -0.1037}
+
+[[star]]
+name = "libin_snia_salt_1b93970ad8a6d1"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.7725
+params = {x1 = 1.5399, c = -0.0531}
+
+[[star]]
+name = "libin_snia_salt_bae55703f82e12"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -20.0164
+params = {x1 = 1.4092, c = -0.1284}
+
+[[star]]
+name = "libin_snia_salt_959bdb73b4a765"
+generator = "supernova"
+model = "salt3-nir"
+version = "1.0"
+band = "bessellb"
+magsys = "vega"
+host_ebv = 0.0
+late_fade = "per colour"
+peak_on = "stored"
+M = -19.3209
+params = {x1 = -0.8591, c = -0.0323}
+

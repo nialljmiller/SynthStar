@@ -56,6 +56,16 @@ Going forward each design point records the Sobol seed and row it came from (`dr
 `tools/nonmesa_library.py` writes the plan file, its sha256 and the point's index into each object's `coverage.json`.
 A new plan must get a new file name; the existing one stays as it is.
 
+## Supernovae with the peak set on the stored light (supernovae_20261230), 2026-12-30
+
+supernovae_20261229 (below) built on Wren 2026-12-30 with 5 models off the M asked, by 0.02-0.52 mag (60 objects):
+v19-1994i-corr and v19-2012aw-corr have negative flux near their peaks, set to 0 when written, which brightened them by
+0.52 and 0.35 mag; for v19-2013am-corr, v19-2006aj-corr and v19-1993j-corr sncosmo's peakphase missed the maximum (0.08,
+0.08, 0.02). The 2026-12-15 supernovae share the cause. supernovae_20261230 is the same design (models, draws, M) with
+peak_on 'stored': the light as written is scaled so its brightest step in Vega B is M (meta.json peak_correction_mag
+gives the change; hsiao and salt3 move by less than 1e-4 mag). Names differ from 20261229's (the key is part of the
+definition); 20261229 is not delivered.
+
 ## Supernovae without host dust (`libin_supernova_*`, `libin_snia_salt_*`), 2026-12-29
 
 Design `supernovae_20261229` (`python tools/supernova_library.py` -> `data/library/supernovae_20261229.json` and

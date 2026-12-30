@@ -138,10 +138,14 @@ def whole_life(time, flux, fade=SN_FADE, per_colour=False, colour_days=SN_COLOUR
 
 
 def make_sncosmo(out, name, peak_absmag, peak_band="bessellb", magsys="ab", params=None, host_ebv=0.0, version=None,
-                 late_fade="total"):
+                 late_fade="total", peak_on="model"):
     """Rest frame at 10 pc: the model's light scaled to peak_absmag in peak_band, through its host galaxy's dust (CCM89,
     R_V 3.1, rest frame: the host is part of the supernova as it leaves its galaxy; host_ebv 0: none, the observation
     adds it), over its whole life (whole_life; late_fade 'per colour': each wavelength fades at its own rate).
+    peak_on 'model': sncosmo's set_peakmag sets the peak (at sncosmo's peakphase, on the model's own flux); 'stored':
+    the light as written (negative flux set to 0) is then scaled so its brightest step in peak_band is peak_absmag. The
+    two differ where the model has negative flux near the peak or sncosmo's peakphase misses the maximum: in
+    2026-12-30's check by 0.45 (v19-1994i-corr), 0.35 (v19-2012aw-corr), 0.08 (v19-2013am-corr, v19-2006aj-corr) mag.
     t0 is the model's phase 0 (B maximum for SALT and Hsiao, the explosion for Nugent). Redshift, distance and Milky Way
     dust are the observation's (argus_image.timed); z = 0 is stored to mark it as extragalactic (movable in redshift)."""
     import sncosmo
@@ -168,9 +172,21 @@ def make_sncosmo(out, name, peak_absmag, peak_band="bessellb", magsys="ab", para
     negative = float(np.mean(np.asarray(model.flux(time, wave)) < 0))
     if late_fade not in ("total", "per colour"):
         raise SystemExit(f"late_fade {late_fade!r}: 'total' or 'per colour'")
+    if peak_on not in ("model", "stored"):
+        raise SystemExit(f"peak_on {peak_on!r}: 'model' or 'stored'")
     time, flux, t_exp = whole_life(time, np.asarray(model.flux(time, wave), float), per_colour=late_fade == "per colour")
+    peak_days, correction = float(model.source.peakphase("bessellb")), 0.0
+    if peak_on == "stored":
+        stored = sncosmo.Model(sncosmo.TimeSeriesSource(time, wave, flux, zero_before=True))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            mags = np.asarray(stored.bandmag(peak_band, magsys, time), float)
+            brightest = int(np.nanargmin(mags))
+            correction = float(peak_absmag - mags[brightest])
+            flux = flux * 10 ** (-0.4 * correction)
+            peak_days = float(time[brightest] if peak_band == "bessellb" else
+                              time[np.nanargmin(np.asarray(stored.bandmag("bessellb", magsys, time), float))])
     attrs = dict(kind=kind, model=name, model_version=str(version), reference=reference, z=0.0, distance_pc=DISTANCE_PC,
-                 peak_days=float(model.source.peakphase("bessellb")), explosion_days=t_exp,
+                 peak_days=peak_days, explosion_days=t_exp, peak_on=peak_on, peak_correction_mag=correction,
                  model_days=f"{model.mintime():g} to {model.maxtime():g}", negative_fraction_set_to_0=negative,
                  peak_absmag=float(peak_absmag), peak_band=peak_band, peak_magsys=magsys, late_fade=late_fade,
                  host_ebv=float(host_ebv),

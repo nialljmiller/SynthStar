@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Design of the supernova library supernovae_20261229 (libin_supernova_*, libin_snia_salt_*): intrinsic supernova
+"""Design of the supernova library supernovae_20261230 (libin_supernova_*, libin_snia_salt_*): intrinsic supernova
 light with no host-galaxy dust, peaks in Vega B from published host-corrected samples (Niall 2026-12-29: options 2 (a),
 3-6). It replaces the supernovae of intrinsic_20261215 (libin_sncosmo_*, libin_salt_shape_*), which carry host dust
 inside (CCM89 E(B-V) uniform 0-0.7, SALT 0-0.5 on top of an observed colour c) and AB peaks; that manifest is left as
 it is. The observation (the image maker) places each supernova and adds its host's dust and the Milky Way's.
+supernovae_20261230 is supernovae_20261229 with peak_on 'stored' (the peak set on the light as written; Wren's build of
+20261229 had 5 models 0.02-0.52 mag off M: negative flux set to 0 near the peak, or sncosmo's peakphase missing the
+maximum); the same models, draws and M.
 
 Every sncosmo model (latest version), except:
 - PopIII (whalen-*): high-redshift pair-instability models need an IGM treatment this optical generator does not have.
@@ -55,7 +58,7 @@ measured over: B-V then moves by a median 0.045 mag, at most 0.44 (the templates
 Not checked: whether the snana-*, s11-* and nugent-* templates were dereddened for their hosts.
 
     python tools/supernova_library.py --dry    # the design and its checks only
-    python tools/supernova_library.py          # also write data/library/supernovae_20261229.json and the star files
+    python tools/supernova_library.py          # also write data/library/supernovae_20261230.json and the star files
 """
 import hashlib
 import json
@@ -72,7 +75,7 @@ from nonmesa_grid import item, samples  # noqa: E402
 from synthstar.tomlfile import table  # noqa: E402
 from synthstar.transients import catalogue  # noqa: E402
 
-TAG = "supernovae_20261229"
+TAG = "supernovae_20261230"
 MANIFEST = REPO / "data/library" / f"{TAG}.json"
 STARS = REPO / "examples/stars" / TAG
 PER_FILE = 32
@@ -135,7 +138,7 @@ def design():
             continue
         seed = int(hashlib.sha256(name.encode()).hexdigest()[:7], 16)
         common = dict(generator="supernova", model=name, version=str(version), band="bessellb", magsys="vega",
-                      host_ebv=0.0, late_fade="per colour")
+                      host_ebv=0.0, late_fade="per colour", peak_on="stored")
         if name in SALT_OFFSET:
             m_int0 = M0B_WMAP9 + SALT_OFFSET[name] + DUST_FREE_SHIFT
             for draw, u in samples(64, 3, seed + 1):
